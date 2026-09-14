@@ -277,10 +277,50 @@ nav.scrolled {
     margin-bottom: 10rem;
 }
 
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    text-align: left;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-card {
+    position: relative;
+    padding-left: 3rem;
+}
+
+.contact-card:first-child {
+    padding-left: 0;
+}
+
+.contact-card:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    bottom: 0.3em;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
 .contact-name {
     font-size: clamp(1.75rem, 3vw, 2.25rem);
     font-weight: 600;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.contact-role {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 1.25rem;
+}
+
+.contact-label {
+    display: inline-block;
+    min-width: 5.5em;
+    color: rgba(255, 255, 255, 0.5);
 }
 
 .contact-footer {
@@ -366,6 +406,23 @@ nav.scrolled {
 
     .contact-section {
         padding: 4rem 2rem 3rem;
+    }
+
+    .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .contact-card {
+        padding-left: 0;
+    }
+
+    .contact-card:not(:first-child)::before {
+        content: none;
+    }
+
+    .contact-label {
+        min-width: 4.5em;
     }
 }
 
