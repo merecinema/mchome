@@ -141,25 +141,6 @@ section {
    Hero Section
    ========================================================================== */
 
-.teaser-section {
-    padding: 0;
-    background-color: #000;
-}
-
-.teaser-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-@media (max-width: 768px) {
-    .teaser-section {
-        height: auto;
-        aspect-ratio: 16 / 9;
-    }
-}
-
 .hero {
     position: relative;
 }
@@ -278,6 +259,20 @@ section {
     background-color: var(--color-black-alt);
 }
 
+/* 티저 이미지 섹션 (Housewife) */
+.teaser-section {
+    padding: 0;
+    /* 이미지 가장자리 종이색과 맞춰 레터박스가 티 나지 않게 함 */
+    background-color: #f4efe4;
+}
+
+.teaser-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
 .film-section-with-video {
     position: relative;
     overflow: hidden;
@@ -314,16 +309,6 @@ section {
     pointer-events: none;
     border: none;
     z-index: 0;
-}
-
-/* 모바일 대응 */
-@media (max-width: 768px) {
-    .film-youtube-video {
-        width: 177.77777778vh;
-        height: 100vh;
-        min-width: 100vw;
-        transform: translate(-50%, -50%) scale(1.5);
-    }
 }
 
 .film-container {
@@ -636,13 +621,53 @@ section {
         text-align: center;
     }
 
+    /* 작품 섹션은 화면 높이 대신 가로 16:9 비율 유지 (한 화면에 여러 작품 노출) */
+    .teaser-section,
+    .film-section {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    /* 섹션 자체가 16:9이므로 영상을 그대로 채움 */
+    .film-youtube-video {
+        width: 100%;
+        height: 100%;
+        transform: translate(-50%, -50%);
+    }
+
     .film-container {
         justify-content: center;
         text-align: center;
     }
-    
+
     .film-content {
         max-width: 100%;
+    }
+
+    /* 낮아진 16:9 섹션 높이에 맞춘 작품 텍스트 크기 */
+    .film-category {
+        font-size: 0.55rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .film-title {
+        font-size: 1.25rem;
+        margin-bottom: 0.125rem;
+    }
+
+    .film-title-korean {
+        font-size: 11px;
+        margin-bottom: 0.25rem;
+    }
+
+    .film-director {
+        font-size: 0.7rem;
+    }
+
+    .film-awards {
+        font-size: 0.6rem;
+        line-height: 1.4;
+        margin-top: 0.25rem;
     }
     
     .footer-container {
