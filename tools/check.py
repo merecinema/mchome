@@ -265,19 +265,22 @@ def run_checks():
     refs |= {w["thumb"] for w in works if w.get("thumb")}
     variants = {build.variant_path(s, x) for s, ws in build.IMAGE_VARIANTS.items() for x in ws}
     js_all = "\n".join(js_sources())
+    waiting = []   # 아직 어떤 페이지도 안 쓰는 축소본(개편 템플릿에서 사용 예정)
     for f in sorted((ROOT / "images").iterdir()):
         rel = "images/" + f.name
-        if f.name == ".DS_Store":
-            continue
+        if f.name == ".DS_Store" or f.is_dir():
+            continue   # images/_src/ = 받은 원본(PNG 등) 보관, git 제외
         if " " in f.name:
             warn("파일 이름에 공백: " + rel)
         if rel in variants:
             if rel not in refs:
-                warn("축소본(개편 템플릿에서 사용 예정): " + rel)
-        elif rel in build.IMAGE_VARIANTS and any(build.variant_path(rel, x) in refs for x in build.IMAGE_VARIANTS[rel]):
-            continue   # 축소본의 원본(build 재료) — 페이지는 축소본을 쓴다
+                waiting.append(rel)
+        elif rel in build.IMAGE_VARIANTS:
+            continue   # 축소본의 원본(build 재료)
         elif rel not in refs and f.name not in js_all:
             warn("미사용 이미지: " + rel)
+    if waiting:
+        warn("축소본 %d개는 개편 템플릿에서 사용 예정(현재 페이지 미사용)" % len(waiting))
 
     for w_ in warns:
         print("경고  " + w_)
