@@ -14,7 +14,7 @@
   --c-text-60: rgba(255,255,255,.6);
   --c-text-50: rgba(255,255,255,.5);   /* 글자 최저 밝기(대비 5.3:1) */
   --c-line: rgba(255,255,255,.2);      /* 1px 테두리(필터 칩)만 */
-  --c-backdrop: rgba(0,0,0,.95);   /* 검수(11-30): .92에서 뒤 첫 화면 문장이 팝업 크레딧과 겹쳐 보여 올림 */
+  --c-backdrop: #000;   /* 사용자(11-30): 팝업 중 뒤 페이지 완전히 가림(반투명이면 첫 화면 문장이 크레딧과 겹쳐 보임) */
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-logo: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --container: 1400px;

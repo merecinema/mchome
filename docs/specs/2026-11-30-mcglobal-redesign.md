@@ -928,4 +928,4 @@
 
 > **11-30 코디네이터 메모(카드 표기):** Casting 작품도 카드 둘째 줄은 촬영지만(예: "South Africa"). "Casting ·" 접두어 삭제 — 셋째 줄 "Korean talent casting"으로 충분(사용자 지시).
 
-> **11-30 구현·검수 메모:** 개편 디자인을 사이트에 구현(mcglobal.html·css/mcglobal.css·js/mcglobal.js, build `grid`·`brands` 템플릿). 이전 디자인 백업 = git 태그 `mcglobal-legacy-2026-11-30` + `docs/backup/mcglobal-legacy-2026-11-30/`. Designy 검수 반영: 사무실 사진 `height:auto`(4:3 유지), 브랜드 띠 줄 첫머리 점 숨김(JS `row-start`), 연락처 라벨 칸 7.5em, 팝업 배경 .92→.95. 팝업 닫자마자 다시 열면 영상이 비던 문제 수정.
+> **11-30 구현·검수 메모:** 개편 디자인을 사이트에 구현(mcglobal.html·css/mcglobal.css·js/mcglobal.js, build `grid`·`brands` 템플릿). 이전 디자인 백업 = git 태그 `mcglobal-legacy-2026-11-30` + `docs/backup/mcglobal-legacy-2026-11-30/`. Designy 검수 반영: 사무실 사진 `height:auto`(4:3 유지), 브랜드 띠 줄 첫머리 점 숨김(JS `row-start`), 연락처 라벨 칸 7.5em, 팝업 배경 완전 검정(#000, 사용자 결정). 팝업 닫자마자 다시 열면 영상이 비던 문제 수정.
