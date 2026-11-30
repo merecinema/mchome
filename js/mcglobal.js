@@ -69,6 +69,7 @@
     }
     set("p-title", title);
     set("p-note", text(a, "card-note"));
+    set("p-dop", d.dop ? "DOP: " + d.dop : "");
     set("p-credits", d.credits || "");
     set("p-meta", text(a, "card-meta"));
     set("p-count", (list.indexOf(a) + 1) + " / " + list.length);

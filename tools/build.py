@@ -130,6 +130,8 @@ def render_works_grid(works, ind):
             data = ' data-yt="%s"' % attr(w["youtube"])
         else:
             href, data = w["thumb"], ""
+        if w.get("dop"):
+            data += ' data-dop="%s"' % attr(w["dop"])
         data += ' data-credits="%s"' % attr(w["credits"])
         if w["format"] == "vertical":
             data += ' data-format="vertical"'
