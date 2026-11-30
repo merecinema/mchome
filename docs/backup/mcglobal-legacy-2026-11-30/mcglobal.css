@@ -1,0 +1,452 @@
+/* ==============================================
+   MC Global (mcglobal.html 전용, 구 logosha.css)
+   ============================================== */
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ==============================================
+   Navigation
+   ============================================== */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+    padding: 0 2rem;
+}
+
+nav.scrolled {
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-text {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.logo-text:hover {
+    opacity: 0.8;
+}
+
+.nav-description {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+    margin: 0 2rem;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+}
+
+.nav-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: #999;
+}
+
+.mobile-menu-button {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobile-menu-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ==============================================
+   Hero Section
+   ============================================== */
+.hero-section {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 2rem 6rem;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.mobile-break {
+    display: none;
+}
+
+/* Shorts Section (Vertical Videos) */
+.shorts-section .hero-title {
+    white-space: nowrap;
+}
+
+.hero-subtitle {
+    font-size: 0.875rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-credits {
+    font-size: 0.875rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.05em;
+}
+
+/* Video Background */
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.video-background iframe,
+.video-background video,
+.video-background img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    object-fit: cover;
+}
+
+/* Ensure video covers the entire section */
+@media (min-aspect-ratio: 16/9) {
+    .video-background iframe,
+    .video-background video,
+    .video-background img {
+        height: 56.25vw;
+    }
+}
+
+@media (max-aspect-ratio: 16/9) {
+    .video-background iframe,
+    .video-background video,
+    .video-background img {
+        width: 177.78vh;
+    }
+}
+
+/* Lazy Loading Video Placeholder */
+.video-background.lazy-video {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-background.lazy-video::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==============================================
+   Contact Section
+   ============================================== */
+.contact-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    padding: 6rem 3rem 4rem;
+}
+
+.contact-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-title {
+    font-size: clamp(3rem, 6vw, 8rem);
+    font-weight: 200;
+    letter-spacing: -0.03em;
+    margin-bottom: 8rem;
+    color: #fff;
+}
+
+.contact-info {
+    font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 2.2;
+    margin-bottom: 10rem;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    text-align: left;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-card {
+    position: relative;
+    padding-left: 3rem;
+}
+
+.contact-card:first-child {
+    padding-left: 0;
+}
+
+.contact-card:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    bottom: 0.3em;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.contact-name {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.contact-role {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 1.25rem;
+}
+
+.contact-label {
+    display: inline-block;
+    min-width: 5.5em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.contact-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+}
+
+.copyright {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==============================================
+   Scrollbar
+   ============================================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ==============================================
+   Responsive Design
+   ============================================== */
+@media (max-width: 1024px) {
+    .nav-description {
+        white-space: normal;
+        font-size: 0.65rem;
+        margin: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-description {
+        display: none;
+    }
+
+    nav {
+        padding: 0 1rem;
+    }
+
+    /* 작품 섹션은 화면 높이 대신 가로 16:9 비율 유지 (한 화면에 여러 작품 노출) */
+    .hero-section {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        padding: 0 1rem 0.75rem;
+    }
+
+    /* 섹션 자체가 16:9이므로 영상/이미지를 그대로 채움 */
+    .video-background iframe,
+    .video-background video,
+    .video-background img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .video-background.lazy-video::after {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* 낮아진 16:9 섹션 높이에 맞춘 작품 텍스트 크기 */
+    .hero-title {
+        font-size: 1rem;
+        line-height: 1.2;
+        margin-bottom: 0.25rem;
+        white-space: normal;
+    }
+
+    .mobile-break {
+        display: inline;
+    }
+
+    .hero-subtitle {
+        font-size: 0.65rem;
+        margin-bottom: 0.125rem;
+    }
+
+    .hero-credits {
+        font-size: 0.6rem;
+        margin-bottom: 0;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .mobile-menu-button {
+        display: block;
+    }
+
+    .contact-title {
+        font-size: 2rem;
+        margin-bottom: 6rem;
+    }
+
+    .contact-section {
+        padding: 4rem 2rem 3rem;
+    }
+
+    .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .contact-card {
+        padding-left: 0;
+    }
+
+    .contact-card:not(:first-child)::before {
+        content: none;
+    }
+
+    .contact-label {
+        min-width: 4.5em;
+    }
+}

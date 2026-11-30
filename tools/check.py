@@ -230,6 +230,11 @@ def run_checks():
         if w.get("start") is not None and not isinstance(w["start"], int):
             err("%s: start는 정수(초)" % tag)
         heroes += bool(w.get("hero"))
+    order = build.load_brand_order()
+    for b in sorted({w.get("brand") for w in works if w.get("brand")} - set(order)):
+        err("7 brand_order에 없는 브랜드(브랜드 띠에 안 나옴): %s" % b)
+    for b in sorted(set(order) - {w.get("brand") for w in works}):
+        warn("brand_order에만 있고 작품이 없는 브랜드: %s" % b)
     if heroes != 1:
         err("7 hero 작품은 1개여야 함(지금 %d)" % heroes)
     print("작품 %d개 — %s" % (len(works), " · ".join("%s %d" % (k, v) for k, v in counts.items())))

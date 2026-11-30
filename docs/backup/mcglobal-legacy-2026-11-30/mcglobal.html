@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- @partial head -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="images/favicon_MC.jpeg">
+    <!-- /@partial -->
+    <title>MC Global</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/mcglobal.css?v=03353b84">
+    <link rel="stylesheet" href="css/office.css?v=83018ee7">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#" class="logo-text" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">MC GLOBAL</a>
+            </div>
+            <p class="nav-description">Seoul-Based Production Service, Driving Global Campaigns</p>
+            <ul class="nav-menu">
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-button">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 작품 목록: data/works.json → tools/build.py가 채움(직접 고치지 않음) -->
+    <!-- @works legacy -->
+    <!-- JUNGKOOK x CHANEL BEAUTY -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="BXXSw5SZmcw"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">JUNGKOOK x CHANEL BEAUTY</h1>
+            <p class="hero-subtitle">Directed by Ray YI</p>
+            <p class="hero-credits">CHANEL / Keystone Films (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- HERMÈS TWILLY - EAU POIVRÉE -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="KnHxKPyN99Q"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">HERMÈS TWILLY -<br class="mobile-break"> EAU POIVRÉE</h1>
+            <p class="hero-subtitle">Directed by Arnaud UYTTENHOVE</p>
+            <p class="hero-credits">HERMÈS / Publicis EtNous / Cavia Paris / Keystone Films (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- HYUNDAI TUCSON - The Empowered -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="UncMCxNtAE4"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">HYUNDAI TUCSON -<br class="mobile-break"> The Empowered</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">Hyundai / INNOCEAN / LOVEANDMONEY / MAMMA TEAM (Almeria, Spain)</p>
+        </div>
+    </section>
+
+    <!-- BIBIGO - Korea Everywhere -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="BI5cyA6le5o"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BIBIGO -<br class="mobile-break"> Korea Everywhere</h1>
+            <p class="hero-subtitle">Directed by Jean-François ASSELIN</p>
+            <p class="hero-credits">Bibigo / Rethink / cinélande / Keystone Films (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG - Galaxy AI -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="8GLGDYD_oKY" data-start="73" id="samsung-section"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG -<br class="mobile-break"> Galaxy AI</h1>
+            <p class="hero-subtitle">Korean talent casting</p>
+            <p class="hero-credits">SAMSUNG / Stink Films US (Spain)</p>
+        </div>
+    </section>
+
+    <!-- 2025 KIA EV Day - Infinite Possibilities -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="BSgEsOn02A4"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">2025 KIA EV Day -<br class="mobile-break"> Infinite Possibilities</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">KIA / INNOCEAN / LOVEANDMONEY / Master Key (LA, Seoul, Poland, Norway)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG Galaxy S25 Ultra - BTS of 'We Are Ocean' -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="W9T9iw152t0"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG Galaxy S25 Ultra -<br class="mobile-break"> BTS of 'We Are Ocean'</h1>
+            <p class="hero-subtitle">Directed by Janghoon KIM</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Hana Productions (Hawaii)</p>
+        </div>
+    </section>
+
+    <!-- COS - Spring Summer 2026 -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="DV6BjAUTdxs"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">COS -<br class="mobile-break"> Spring Summer 2026</h1>
+            <p class="hero-subtitle">Live directed by Mathieu BRECHOIRE</p>
+            <p class="hero-credits">COS / Bureau Future / Keystone Films (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- ASIANA AIRLINES - Today Paris -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="9RGXG4pEseQ"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">ASIANA AIRLINES -<br class="mobile-break"> Today Paris</h1>
+            <p class="hero-subtitle">Directed by Hyunjin RAH</p>
+            <p class="hero-credits">ASIANA AIRLINES / TBWA / LOVEANDMONEY / Keystone Films (Paris)</p>
+        </div>
+    </section>
+
+    <!-- RANGE ROVER - EVOQUE -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="MgoVhVhlhmE"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">RANGE ROVER -<br class="mobile-break"> EVOQUE</h1>
+            <p class="hero-subtitle">Directed by Boo GEORGE</p>
+            <p class="hero-credits">LAND ROVER / Accenture Song / NM Productions (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG PRIVACY - The Vault -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="kBCJJu8drQc"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG PRIVACY -<br class="mobile-break"> The Vault</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Keystone Films / TF7 (Madrid)</p>
+        </div>
+    </section>
+
+    <!-- KIA Tasman - Break the original -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="Oy3ltygWPL4"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">KIA Tasman -<br class="mobile-break"> Break the original</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">KIA / INNOCEAN / LOVEANDMONEY / Master Key (LA, Nevada)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG VISION AI - Click to Search -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="WStZl_6QavE"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG VISION AI -<br class="mobile-break"> Click to Search</h1>
+            <p class="hero-subtitle">Directed by MC JANG</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films (Georgia)</p>
+        </div>
+    </section>
+
+    <!-- RALPH LAUREN - Polo EST.67 -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="bblD370eL-Q"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">RALPH LAUREN - Polo EST.67</h1>
+            <p class="hero-subtitle">Directed by Fabien CONSTANT</p>
+            <p class="hero-credits">Ralph Lauren / Cadence Films / Keystone Films (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- KIA PV5 - Ground of Innovation -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="1gp_1umxBUY"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">KIA PV5 -<br class="mobile-break"> Ground of Innovation</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">Kia / INNOCEAN / LOVEANDMONEY / Master Key / The Film Place (Seoul, LA, Poland, Norway)</p>
+        </div>
+    </section>
+
+    <!-- SHINSEGAE POIRET - Journey to find myself -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="Ros5vDt8_Fg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SHINSEGAE POIRET -<br class="mobile-break"> Journey to find myself</h1>
+            <p class="hero-subtitle">Directed by Liukh</p>
+            <p class="hero-credits">SHINSEGAE / MAT / Keystone Films / TFP (Poland) &amp; Watchmen (Swiss)</p>
+        </div>
+    </section>
+
+    <!-- BOUCHERON - Quatre -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="rQzyPnRnaFA"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BOUCHERON -<br class="mobile-break"> Quatre</h1>
+            <p class="hero-credits">Boucheron / Publicis Luxe / Keystone Films (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG PRIVACY - Security and Privacy Dashboard -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="KMVCTfx4wkI"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG PRIVACY -<br class="mobile-break"> Security and Privacy Dashboard</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Keystone Films / TF7 (Barcelona)</p>
+        </div>
+    </section>
+
+    <!-- CENTRUM - Double up -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="sA497Z98evM"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">CENTRUM -<br class="mobile-break"> Double up</h1>
+            <p class="hero-subtitle">Korean talent casting</p>
+            <p class="hero-credits">CENTRUM / Publicis USA / Partizan US (South Africa)</p>
+        </div>
+    </section>
+
+    <!-- KIA EV9 - The first experience -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="IHcBdLgahrQ"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">KIA EV9 -<br class="mobile-break"> The first experience</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">KIA / INNOCEAN / LOVEANDMONEY / Keystone Films (Romania)</p>
+        </div>
+    </section>
+
+    <!-- NIKE SNKRS - NEWS STAND -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="WUjwmnJE-C0"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">NIKE SNKRS -<br class="mobile-break"> NEWS STAND</h1>
+            <p class="hero-subtitle">Directed by Jonah GEORGE</p>
+            <p class="hero-credits">NIKE SNKRS / Recess Studios / LOVEANDMONEY (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG Galaxy S24 - One UI 6 -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="v2KVHkaKhfE"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG Galaxy S24 -<br class="mobile-break"> One UI 6</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Keystone Films / La Casa (Argentina)</p>
+        </div>
+    </section>
+
+    <!-- KIA EV4 - Your Edge in Motion -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="6gr44AajVEY"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">KIA EV4 -<br class="mobile-break"> Your Edge in Motion</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">Kia / INNOCEAN / LOVEANDMONEY / Master Key / Boy Blue Media (LA, Chicago)</p>
+        </div>
+    </section>
+
+    <!-- SAMYANG - Buldak Rider -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="-Z-0QDjkjAM"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMYANG -<br class="mobile-break"> Buldak Rider</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">SAMYANG / Cheil Worldwide / LOVEANDMONEY / Boy Blue Media (Chicago)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG Members -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="uS5Sgbis560"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG Members</h1>
+            <p class="hero-subtitle">Directed by Janghoon KIM</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / TFP (Poland)</p>
+        </div>
+    </section>
+
+    <!-- DIOR - #CHINUP -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="iDYXPq-bmCQ"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">DIOR -<br class="mobile-break"> #CHINUP</h1>
+            <p class="hero-credits">DIOR / Capisco / Keystone Films (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- MALTO - Wonyoung MV -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="O5rIwX4GYyU"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">MALTO -<br class="mobile-break"> Wonyoung MV</h1>
+            <p class="hero-subtitle">Directed by Hangyeol LEE</p>
+            <p class="hero-credits">MALTO / Cheil Worldwide / LOVEANDMONEY / echo Films (Vietnam)</p>
+        </div>
+    </section>
+
+    <!-- 2024 KIA EV Day -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="WqiTJqrwjEg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">2024 KIA EV Day</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">KIA / INNOCEAN / LOVEANDMONEY / Keystone Films / TF7 (Spain)</p>
+        </div>
+    </section>
+
+    <!-- BUDWEISER - CHEER FOR A BEER -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="d7bSoIiwHwQ"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BUDWEISER -<br class="mobile-break"> CHEER FOR A BEER</h1>
+            <p class="hero-subtitle">Directed by Chris FAITH</p>
+            <p class="hero-credits">BUDWEISER / Lucky Generals / MindsEyes (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- 2025 KIA EV Day - Turning the Tide -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="U4PGuw_BrNA"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">2025 KIA EV Day -<br class="mobile-break"> Turning the Tide</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">KIA / INNOCEAN / LOVEANDMONEY / Master Key (LA)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG VISION AI - Universal Gestures -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="bgROt4ZtTZw"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG VISION AI -<br class="mobile-break"> Universal Gestures</h1>
+            <p class="hero-subtitle">Directed by MC JANG</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films (Georgia)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG VISION AI - Live Translate -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="1fsLjL3uWUA"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG VISION AI -<br class="mobile-break"> Live Translate</h1>
+            <p class="hero-subtitle">Directed by MC JANG</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films (Georgia)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG VISION AI - Generative Wallpaper -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="MGCHBwz2RG0"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG VISION AI -<br class="mobile-break"> Generative Wallpaper</h1>
+            <p class="hero-subtitle">Directed by MC JANG</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films (Georgia)</p>
+        </div>
+    </section>
+
+    <!-- KIA EV4 - Various Thoughtful Features -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="puCutr99NrM"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">KIA EV4 -<br class="mobile-break"> Various Thoughtful Features</h1>
+            <p class="hero-subtitle">Directed by Hanki GOH</p>
+            <p class="hero-credits">Kia / INNOCEAN / LOVEANDMONEY / Master Key / Boy Blue Media (LA, Chicago)</p>
+        </div>
+    </section>
+
+    <!-- BOUCHERON - Serpent Bohème -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="8Obn3eWaB9M"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BOUCHERON -<br class="mobile-break"> Serpent Bohème</h1>
+            <p class="hero-credits">Boucheron / Publicis Luxe / Keystone Films (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- NIKE SNKRS - BREAK THE NEWS -->
+    <section class="hero-section">
+        <div class="video-background lazy-video" data-youtube-id="a9rEAsBYOVY"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">NIKE SNKRS -<br class="mobile-break"> BREAK THE NEWS</h1>
+            <p class="hero-subtitle">Directed by Jonah GEORGE</p>
+            <p class="hero-credits">NIKE SNKRS / Recess Studios / LOVEANDMONEY (Seoul)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG - Bespoke AI Jet Ultra -->
+    <section class="hero-section shorts-section">
+        <div class="video-background lazy-video" data-youtube-id="gGH0sxhG964"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG -<br> Bespoke AI Jet Ultra</h1>
+            <p class="hero-subtitle">Directed by Hyunjin RAH</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / ORBIS (Italy)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG - Bespoke AI Jet Ultra -->
+    <section class="hero-section shorts-section">
+        <div class="video-background lazy-video" data-youtube-id="v9MYLKkMjSU"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG -<br> Bespoke AI Jet Ultra</h1>
+            <p class="hero-subtitle">Directed by Hyunjin RAH</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Keystone films (Romania)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG - Ultra Unfolds -->
+    <section class="hero-section shorts-section">
+        <div class="video-background lazy-video" data-youtube-id="Qn8l7pon2gg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG -<br> Ultra Unfolds</h1>
+            <p class="hero-subtitle">Directed by Hyunjin RAH</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / CENTRAL films (Dubai)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG - Ultra Unfolds -->
+    <section class="hero-section shorts-section">
+        <div class="video-background lazy-video" data-youtube-id="7MuGucq3U4g"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG -<br> Ultra Unfolds</h1>
+            <p class="hero-subtitle">Directed by Hyunjin RAH</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / CENTRAL films (Dubai)</p>
+        </div>
+    </section>
+
+    <!-- SAMSUNG - Ultra Unfolds -->
+    <section class="hero-section shorts-section">
+        <div class="video-background lazy-video" data-youtube-id="rXKxNJEAdjI"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">SAMSUNG -<br> Ultra Unfolds</h1>
+            <p class="hero-subtitle">Directed by Hyunjin RAH</p>
+            <p class="hero-credits">SAMSUNG / Cheil Worldwide / LOVEANDMONEY / CENTRAL films (Dubai)</p>
+        </div>
+    </section>
+    <!-- /@works -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <h2 class="contact-title">CONTACT</h2>
+            <div class="contact-info contacts-grid">
+                <div class="contact-card">
+                    <p class="contact-name">Logos HA</p>
+                    <p class="contact-role">Executive Producer</p>
+                    <p><span class="contact-label">Languages</span> Korean / English / French</p>
+                    <p><span class="contact-label">Mob.</span> +82 10 3782 7769</p>
+                    <p><span class="contact-label">Email</span> logos.ha37@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <p class="contact-name">K. Jonathan PARK</p>
+                    <p class="contact-role">Executive Producer</p>
+                    <p><span class="contact-label">Languages</span> Korean / English</p>
+                    <p><span class="contact-label">Mob.</span> +82 10 6742 1195 / +1 949 775 9980</p>
+                    <p><span class="contact-label">Email</span> k.jonathan.park@gmail.com</p>
+                </div>
+            </div>
+            <div class="office-grid office-grid--3" aria-label="Our office in Seoul">
+                <img src="images/Office01-800.jpg" srcset="images/Office01-800.jpg 800w, images/Office01-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 33vw" alt="MereCinema office in Seoul" class="office-photo" loading="lazy" decoding="async" width="800" height="600">
+                <img src="images/Office02-800.jpg" srcset="images/Office02-800.jpg 800w, images/Office02-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 33vw" alt="MereCinema office in Seoul" class="office-photo" loading="lazy" decoding="async" width="800" height="600">
+                <img src="images/Office03-800.jpg" srcset="images/Office03-800.jpg 800w, images/Office03-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 33vw" alt="MereCinema office in Seoul" class="office-photo" loading="lazy" decoding="async" width="800" height="600">
+            </div>
+            <div class="contact-footer">
+                <p class="copyright"><!-- @partial copyright -->&copy; 2026 MereCinema, Inc. All rights reserved.<!-- /@partial --></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu button - scroll to contact
+        document.querySelector('.mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Lazy video loading
+        const lazyVideos = document.querySelectorAll('.lazy-video');
+        const loadedVideos = new Set();
+        let samsungPlayer = null;
+
+        function loadYouTubeVideo(element) {
+            const videoId = element.dataset.youtubeId;
+            if (loadedVideos.has(videoId)) return;
+            loadedVideos.add(videoId);
+
+            const isSamsungSection = element.id === 'samsung-section';
+            const start = element.dataset.start ? `&start=${element.dataset.start}` : '';
+
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1${isSamsungSection ? '&enablejsapi=1' : ''}${start}`;
+            iframe.frameBorder = '0';
+            iframe.allow = 'autoplay; encrypted-media';
+            iframe.allowFullscreen = true;
+            if (isSamsungSection) iframe.id = 'samsung-video';
+
+            element.innerHTML = '';
+            element.appendChild(iframe);
+            element.classList.remove('lazy-video');
+
+            if (isSamsungSection && typeof YT !== 'undefined') initSamsungPlayer();
+        }
+
+        function loadVimeoVideo(element) {
+            const videoId = element.dataset.vimeoId;
+            if (loadedVideos.has('vimeo-' + videoId)) return;
+            loadedVideos.add('vimeo-' + videoId);
+
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://player.vimeo.com/video/${videoId}?autoplay=1&muted=1&loop=1&background=1&quality=auto`;
+            iframe.frameBorder = '0';
+            iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+            iframe.allowFullscreen = true;
+
+            element.innerHTML = '';
+            element.appendChild(iframe);
+            element.classList.remove('lazy-video');
+        }
+
+        // Intersection Observer for lazy loading (preload 200px before viewport)
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.dataset.vimeoId
+                        ? loadVimeoVideo(entry.target)
+                        : loadYouTubeVideo(entry.target);
+                    videoObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '200px' });
+
+        lazyVideos.forEach(video => videoObserver.observe(video));
+
+        // YouTube IFrame API (used for Samsung Galaxy AI custom loop)
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(tag);
+
+        function initSamsungPlayer() {
+            if (samsungPlayer) return;
+            setTimeout(function() {
+                try {
+                    samsungPlayer = new YT.Player('samsung-video', {
+                        events: {
+                            'onReady': function() {
+                                setInterval(function() {
+                                    try {
+                                        if (samsungPlayer.getCurrentTime() >= 90) {
+                                            samsungPlayer.seekTo(73, true);
+                                        }
+                                    } catch(e) {}
+                                }, 500);
+                            },
+                            'onStateChange': function(event) {
+                                if (event.data === YT.PlayerState.ENDED) {
+                                    samsungPlayer.seekTo(73, true);
+                                    samsungPlayer.playVideo();
+                                }
+                            }
+                        }
+                    });
+                } catch(e) {}
+            }, 1000);
+        }
+
+        // Called when YouTube API is ready - init Samsung player if its iframe already exists
+        window.onYouTubeIframeAPIReady = function() {
+            if (document.getElementById('samsung-video')) initSamsungPlayer();
+        };
+    </script>
+</body>
+</html>

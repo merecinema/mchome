@@ -6,8 +6,11 @@
     <!-- @partial head -->         … partials/head.html (charset·viewport·파비콘)
     <!-- /@partial -->
     <!-- @partial copyright -->…<!-- /@partial -->   (한 줄 안에 있으면 한 줄로 채움)
-    <!-- @works legacy -->         … data/works.json → 작품 목록 HTML (템플릿 이름: legacy = 개편 전 화면)
+    <!-- @works grid -->           … data/works.json → 작품 카드 목록 HTML (썸네일 그리드, 2026-11-30 개편)
     <!-- /@works -->
+    <!-- @works brands -->         … data/works.json brand_order → 브랜드 이름 띠
+    <!-- /@works -->
+    (개편 전 화면의 legacy 템플릿: git 태그 mcglobal-legacy-2026-11-30)
 
 그 밖에 하는 일
 - 로컬 CSS·JS 링크의 ?v= 값을 파일 내용 해시(앞 8자리)로 맞춘다(캐시 버스팅 — 손으로 올리지 않는다).
@@ -65,11 +68,8 @@ OUR_CHANNEL = "https://www.youtube.com/@Logosha_Seoul"
 CATEGORIES = ("seoul", "worldwide", "casting")
 FORMATS = ("landscape", "vertical")
 
-# 개편 전 화면(legacy) 전용 — 현재 공개 화면을 그대로 재현하기 위한 예외. 개편 템플릿으로 바꿀 때 함께 삭제
-LEGACY_NO_BREAK = {"bblD370eL-Q"}   # 제목 " - " 뒤 모바일 줄바꿈이 없던 작품
-LEGACY_CREDITS = {                  # 크레딧 줄이 "credits (location)" 형태가 아니던 작품
-    "Ros5vDt8_Fg": "SHINSEGAE / MAT / Keystone Films / TFP (Poland) & Watchmen (Swiss)",
-}
+# 카드 썸네일이 화면에서 차지하는 폭(css/mcglobal.css 그리드: 휴대폰 2열, 그 밖 3열, 최대 1400px)
+CARD_SIZES = "(max-width: 768px) 50vw, (max-width: 1400px) 33vw, 450px"
 
 PARTIAL_RE = re.compile(r"<!-- @partial ([\w-]+) -->(.*?)<!-- /@partial -->", re.S)
 WORKS_RE = re.compile(r"<!-- @works ([\w-]+) -->(.*?)<!-- /@works -->", re.S)
@@ -93,40 +93,67 @@ def attr(s):
     return html.escape(str(s), quote=True)
 
 
-def legacy_title(w):
-    t = esc(w["title"])
-    if w.get("youtube") in LEGACY_NO_BREAK or " - " not in t:
-        return t
-    br = "<br>" if w["format"] == "vertical" else '<br class="mobile-break">'
-    return t.replace(" - ", " -" + br + " ", 1)
+def load_brand_order():
+    return json.loads(WORKS_FILE.read_text(encoding="utf-8")).get("brand_order", [])
 
 
-def render_works_legacy(works, ind):
-    """개편 전 화면: 작품마다 전체 화면 섹션 1개. 현재 공개 화면과 같아야 한다(check.py --same-dom으로 확인)."""
+def card_thumb(w, cache):
+    """카드 썸네일 <img> 속성. thumb 지정 → 우리 이미지 축소본, 아니면 YouTube 썸네일(maxres 있으면 srcset)"""
+    if w.get("thumb"):
+        t = w["thumb"]
+        ws = IMAGE_VARIANTS.get(t, ())
+        src = variant_path(t, min(ws)) if ws else t
+        srcset = ", ".join("%s %dw" % (variant_path(t, x), x) for x in sorted(ws))
+        size = (1280, 720)
+    else:
+        base = "https://i.ytimg.com/vi/%s/" % w["youtube"]
+        src = base + "hqdefault.jpg"
+        if cache.get(w["youtube"], {}).get("maxres", True):
+            srcset, size = "%shqdefault.jpg 480w, %smaxresdefault.jpg 1280w" % (base, base), (1280, 720)
+        else:
+            srcset, size = "", (480, 360)
+    a = 'src="%s"' % attr(src)
+    if srcset:
+        a += ' srcset="%s" sizes="%s"' % (attr(srcset), CARD_SIZES)
+    if w.get("thumb_zoom"):
+        a += ' style="--z:%s"' % w["thumb_zoom"]
+    return '<img %s alt="" loading="lazy" decoding="async" width="%d" height="%d">' % (a, size[0], size[1])
+
+
+def render_works_grid(works, ind):
+    """작품 카드(썸네일 그리드). 누르면 js/mcglobal.js가 팝업으로 재생, JS가 없으면 YouTube로 이동."""
+    cache = load_cache()["videos"]
     out = []
     for w in works:
-        cls = "hero-section shorts-section" if w["format"] == "vertical" else "hero-section"
-        credits = LEGACY_CREDITS.get(w.get("youtube")) or "%s (%s)" % (w["credits"], w["location"])
-        lines = ["<!-- %s -->" % esc(w["title"]), '<section class="%s">' % cls]
         if w.get("youtube"):
-            extra = ' data-start="%d" id="samsung-section"' % w["start"] if w.get("start") else ""
-            lines.append('    <div class="video-background lazy-video" data-youtube-id="%s"%s></div>' % (attr(w["youtube"]), extra))
+            href = "https://www.youtube.com/watch?v=" + w["youtube"]
+            data = ' data-yt="%s"' % attr(w["youtube"])
         else:
-            lines += ['    <div class="video-background">',
-                      '        <img src="%s" alt="%s">' % (attr(w["thumb"]), attr(w["title"])),
-                      "    </div>"]
-        lines += ['    <div class="hero-content">',
-                  '        <h1 class="hero-title">%s</h1>' % legacy_title(w)]
+            href, data = w["thumb"], ""
+        data += ' data-credits="%s"' % attr(w["credits"])
+        if w["format"] == "vertical":
+            data += ' data-format="vertical"'
+        if w.get("start"):
+            data += ' data-start="%d"' % w["start"]
+        lines = ['<li id="w-%s" data-cat="%s">' % (attr(w["id"]), w["category"]),
+                 '  <a class="card" href="%s"%s>' % (attr(href), data),
+                 '    <span class="thumb">%s<span class="icon" aria-hidden="true"></span></span>' % card_thumb(w, cache),
+                 '    <span class="card-text">',
+                 '      <span class="card-title">%s</span>' % esc(w["title"]),
+                 '      <span class="card-meta">%s</span>' % esc(w["location"])]
         if w.get("note"):
-            lines.append('        <p class="hero-subtitle">%s</p>' % esc(w["note"]))
-        lines += ['        <p class="hero-credits">%s</p>' % esc(credits),
-                  "    </div>",
-                  "</section>"]
+            lines.append('      <span class="card-note">%s</span>' % esc(w["note"]))
+        lines += ['    </span>', '  </a>', '</li>']
         out.append("\n".join(ind + l for l in lines))
-    return "\n\n".join(out)
+    return "\n".join(out)
 
 
-WORK_TEMPLATES = {"legacy": render_works_legacy}
+def render_brands(works, ind):
+    """브랜드 이름 띠 — brand_order(글로벌 인지도 순)"""
+    return "\n".join('%s<li>%s</li>' % (ind, esc(b)) for b in load_brand_order())
+
+
+WORK_TEMPLATES = {"grid": render_works_grid, "brands": render_brands}
 
 
 # ---------------- 표시 주석 채우기 ----------------

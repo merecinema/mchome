@@ -28,7 +28,9 @@ Cloudflare Pages는 올리지 않을 파일을 고르는 기능이 없어 루트
 페이지의 표시 주석 사이는 build.py가 채우는 영역이라 직접 고치지 않는다.
 ```html
 <!-- @partial head -->…<!-- /@partial -->
-<!-- @works legacy -->…<!-- /@works -->      (mcglobal.html 작품 목록, legacy = 개편 전 화면 템플릿)
+<!-- @works grid -->…<!-- /@works -->        (mcglobal.html 작품 카드)
+<!-- @works brands -->…<!-- /@works -->      (mcglobal.html 브랜드 띠, brand_order 순)
+(개편 전 디자인: git 태그 mcglobal-legacy-2026-11-30, 사본 docs/backup/mcglobal-legacy-2026-11-30/)
 ```
 1. `partials/` 또는 `data/works.json`을 고친다.
 2. `python3 tools/build.py` — 표시 주석 영역, CSS·JS `?v=`(파일 내용 해시, 손으로 올리지 않음), 이미지 축소본, YouTube 캐시를 맞춘다.

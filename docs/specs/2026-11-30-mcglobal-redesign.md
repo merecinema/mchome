@@ -927,3 +927,5 @@
 > **11-30 코디네이터 메모(썸네일 크기):** 와이드(시네마스코프) 영상 7편은 YouTube 썸네일 안에 검은 띠가 있어 작게 보였음 → 띠 높이를 재서 data/works.json `thumb_zoom`(1.07~1.33)로 확대해 띠를 잘라 모든 카드가 같은 크기로 보이게 함. 구현 때 build 템플릿이 `style="--z:<thumb_zoom>"`을 넣고 CSS는 `transform: scale(var(--z,1))`(호버는 ×1.03). Budweiser는 띠가 아니라 어두운 장면이라 제외.
 
 > **11-30 코디네이터 메모(카드 표기):** Casting 작품도 카드 둘째 줄은 촬영지만(예: "South Africa"). "Casting ·" 접두어 삭제 — 셋째 줄 "Korean talent casting"으로 충분(사용자 지시).
+
+> **11-30 구현·검수 메모:** 개편 디자인을 사이트에 구현(mcglobal.html·css/mcglobal.css·js/mcglobal.js, build `grid`·`brands` 템플릿). 이전 디자인 백업 = git 태그 `mcglobal-legacy-2026-11-30` + `docs/backup/mcglobal-legacy-2026-11-30/`. Designy 검수 반영: 사무실 사진 `height:auto`(4:3 유지), 브랜드 띠 줄 첫머리 점 숨김(JS `row-start`), 연락처 라벨 칸 7.5em, 팝업 배경 .92→.95. 팝업 닫자마자 다시 열면 영상이 비던 문제 수정.

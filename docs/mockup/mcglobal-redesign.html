@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>[MOCKUP] MC Global — Production Service in Seoul & Worldwide</title>
 <!--
+  ※ 2026-11-30 실제 사이트(mcglobal.html·css/mcglobal.css·js/mcglobal.js)로 구현 완료. 이 시안은 참고용으로 고정 — 이후 수정은 사이트에서.
   디자인 시안 (Designy, 2026-11-30) — 기획서 docs/specs/2026-11-30-mcglobal-redesign.md "디자인 명세 (Designy)"
   - 사이트 파일이 아님. 배포 제외 경로(docs/). 실제 구현은 css/mcglobal.css + tools/build.py grid 템플릿(Programmy).
   - 작품 목록은 시안 편의상 아래 JS 배열로 그림(실제는 build가 정적 HTML 생성). 데이터 = data/works.json 38편 그대로.
@@ -148,7 +149,7 @@ img { display: block; max-width: 100%; }
 .row dd a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .row dd a:hover { text-decoration: underline; }
 .office { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: 24px; align-items: start; }
-.office img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.office img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; font-size: .8125rem; font-weight: 300; color: var(--c-text-50); }
 .foot a { color: var(--c-text-80); text-underline-offset: 3px; text-decoration: underline; text-decoration-thickness: 1px; }
 .foot a:hover { color: #fff; }
