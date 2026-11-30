@@ -122,11 +122,12 @@ img { display: block; max-width: 100%; }
 /* ===== 브랜드 이름 띠 ===== */
 .clients { background: var(--c-surface); padding: 56px 0; text-align: center; }
 .clients-label { font-size: .6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--c-text-50); margin-bottom: 16px; }
-.clients-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; max-width: 1100px; margin: 0 auto; }
-.clients-list li { font-size: .9375rem; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--c-text-80); white-space: nowrap; }
-.clients-list li + li::before { content: "·"; margin: 0 14px; color: var(--c-text-50); }
-.clients-list li.row-start::before { content: none; }   /* 줄 첫머리 점 없음 — js/mcglobal.js가 표시 */
-@media (max-width: 768px) { .clients { padding: 40px 0; } .clients-list li { font-size: .75rem; } .clients-list li + li::before { margin: 0 8px; } }
+.clients-list { --sep: 14px; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px calc(var(--sep) * 2); max-width: 1100px; margin: 0 auto; }
+.clients-list li { position: relative; font-size: .9375rem; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--c-text-80); white-space: nowrap; }
+/* 점(·)은 브랜드 사이 간격 한가운데에 떠 있게(자리 차지 안 함) — 줄 첫머리 점을 숨겨도 줄바꿈이 바뀌지 않는다 */
+.clients-list li + li::before { content: "·"; position: absolute; left: calc(var(--sep) * -1); transform: translateX(-50%); letter-spacing: 0; color: var(--c-text-50); }
+.clients-list li.row-start::before { display: none; }   /* 줄 첫머리 점 없음 — js/mcglobal.js가 표시 */
+@media (max-width: 768px) { .clients { padding: 40px 0; } .clients-list { --sep: 8px; } .clients-list li { font-size: .75rem; } }
 
 /* ===== Contact ===== */
 .contact { padding: var(--section-y) 0 48px; }
