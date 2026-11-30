@@ -68,8 +68,8 @@
       media.appendChild(img);
     }
     set("p-title", title);
-    set("p-note", text(a, "card-note"));
-    set("p-dop", d.dop ? "DOP: " + d.dop : "");
+    var note = text(a, "card-note"), dop = d.dop ? "DOP: " + d.dop : "";
+    set("p-note", note && dop ? note + " (" + dop + ")" : note || dop);   /* 예: Directed by Hanki GOH (DOP: Jan METTLER) */
     set("p-credits", d.credits || "");
     set("p-meta", text(a, "card-meta"));
     set("p-count", (list.indexOf(a) + 1) + " / " + list.length);

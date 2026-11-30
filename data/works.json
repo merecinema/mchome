@@ -8,7 +8,7 @@
     "      thumb(선택, 썸네일 직접 지정 — 비우면 YouTube 썸네일) · hero(선택, true = 첫 화면 작품 표시, 1개만 — 첫 화면 이미지는 images/chanel-kv-2026.jpg 고정, 이 작품 썸네일과 별개)",
     "brand_order: 'Brands we've worked with' 띠 순서(글로벌 인지도 순, 사용자 11-30) — 새 브랜드가 생기면 여기에도 추가",
     "thumb_zoom(선택): YouTube 썸네일에 와이드 영상의 검은 띠가 들어간 작품 — 썸네일을 이 배율로 확대해 띠를 잘라 다른 카드와 같은 크기로 보이게 함(11-30, 띠 높이 측정값으로 계산)",
-    "dop: 촬영감독(선택) — 팝업에 'DOP: 이름' 줄로 표시. 이름은 성 대문자(예: Hanvit KANG). 출처 = YouTube 영상 설명"
+    "dop: 촬영감독(선택) — 팝업 감독 줄 뒤에 '(DOP: 이름)'으로 표시. 이름은 성 대문자(예: Hanvit KANG). 출처 = YouTube 영상 설명"
   ],
   "brand_order": [
     "SAMSUNG",
