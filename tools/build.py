@@ -49,6 +49,10 @@ PAGES = {
 # 원본 → 폭별 축소본(파일명-<폭>.jpg). 원본 자체가 가장 큰 웹용 버전을 겸한다.
 IMAGE_VARIANTS = {
     "images/chanel-kv-2026.jpg": (1280, 640),
+    # 사무실 사진(원본 4032px·6~7MB) — mcglobal Contact는 축소본만 쓴다(원본 직접 사용 금지)
+    "images/Office01.jpg": (1600, 800),
+    "images/Office02.jpg": (1600, 800),
+    "images/Office03.jpg": (1600, 800),
 }
 JPEG_QUALITY = 80
 

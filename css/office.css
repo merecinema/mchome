@@ -15,6 +15,22 @@
     gap: 0.4rem;
 }
 
+/* films: 사진 3장 — 첫 장은 위에 크게, 나머지 2장은 아래 나란히 */
+.office-grid--feature .office-photo:first-child {
+    grid-column: 1 / -1;
+}
+
+/* mcglobal Contact: 사진 3장 한 줄(모바일은 1열) */
+.office-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;   /* 사진이 행 높이로 늘어나지 않게 — 4:3 유지 */
+    margin-top: 2rem;
+}
+
+.office-grid--3 .office-photo {
+    height: auto;
+}
+
 .office-photo {
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -35,7 +51,8 @@
 }
 
 @media (max-width: 768px) {
-    .office-section {
+    .office-section,
+    .office-grid--3 {
         grid-template-columns: 1fr;
     }
 

@@ -272,7 +272,10 @@ def run_checks():
         if " " in f.name:
             warn("파일 이름에 공백: " + rel)
         if rel in variants:
-            warn("축소본(개편 템플릿에서 사용 예정): " + rel)
+            if rel not in refs:
+                warn("축소본(개편 템플릿에서 사용 예정): " + rel)
+        elif rel in build.IMAGE_VARIANTS and any(build.variant_path(rel, x) in refs for x in build.IMAGE_VARIANTS[rel]):
+            continue   # 축소본의 원본(build 재료) — 페이지는 축소본을 쓴다
         elif rel not in refs and f.name not in js_all:
             warn("미사용 이미지: " + rel)
 
