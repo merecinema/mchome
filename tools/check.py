@@ -202,7 +202,9 @@ def run_checks():
             counts[w["category"]] += 1
         if w.get("format") not in build.FORMATS:
             err("%s: format 값 %r" % (tag, w.get("format")))
-        if w["id"] in seen_id:
+        if not w.get("id"):
+            err("%s: id 없음(영상 없는 작품은 id 직접 지정 — 카드 주소 #w-<id>)" % tag)
+        elif w["id"] in seen_id:
             err("%s: id 중복 %s" % (tag, w["id"]))
         seen_id.add(w["id"])
         yt = w.get("youtube")
@@ -225,6 +227,8 @@ def run_checks():
                 warn("채널 업로드 대기: %s %s" % (yt, w["title"]))
         elif not w.get("thumb"):
             err("%s: youtube도 thumb도 없음" % tag)
+        if w.get("popup_image") and not (ROOT / w["popup_image"]).is_file():
+            err("%s: popup_image 파일 없음 %s" % (tag, w["popup_image"]))
         if w.get("thumb") and not (ROOT / w["thumb"]).is_file():
             err("%s: thumb 파일 없음 %s" % (tag, w["thumb"]))
         if w.get("start") is not None and not isinstance(w["start"], int):

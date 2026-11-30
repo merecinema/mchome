@@ -57,6 +57,7 @@ IMAGE_VARIANTS = {
     "images/kia-pv5.jpg": (1280, 640),          # KIA PV5 썸네일(원본 PNG → 양옆 잘라 16:9)
     "images/kia-ev4-edge.jpg": (1280, 640),     # KIA EV4 Your Edge 썸네일
     "images/kia-ev4-features.jpg": (1280, 640), # KIA EV4 Features 썸네일
+    "images/YSL-Beauty_Rose.jpg": (1280, 640),  # YSL Beauty Cushion 키비주얼(영상 공개 전 — Coming soon)
     # 사무실 사진(원본 4032px·6~7MB) — mcglobal Contact는 축소본만 쓴다(원본 직접 사용 금지)
     "images/Office01.jpg": (1600, 800),
     "images/Office02.jpg": (1600, 800),
@@ -128,8 +129,10 @@ def render_works_grid(works, ind):
         if w.get("youtube"):
             href = "https://www.youtube.com/watch?v=" + w["youtube"]
             data = ' data-yt="%s"' % attr(w["youtube"])
-        else:
-            href, data = w["thumb"], ""
+        else:   # 영상 없는 작품: 누르면 사진 팝업(popup_image가 있으면 그 사진)
+            href, data = w.get("popup_image") or w["thumb"], ""
+        if w.get("coming_soon"):
+            data += ' data-soon="1"'
         if w.get("dop"):
             data += ' data-dop="%s"' % attr(w["dop"])
         data += ' data-credits="%s"' % attr(w["credits"])
@@ -137,9 +140,11 @@ def render_works_grid(works, ind):
             data += ' data-format="vertical"'
         if w.get("start"):
             data += ' data-start="%d"' % w["start"]
+        badge = ('<span class="soon">Coming soon</span>' if w.get("coming_soon")
+                 else '<span class="icon" aria-hidden="true"></span>')
         lines = ['<li id="w-%s" data-cat="%s">' % (attr(w["id"]), w["category"]),
                  '  <a class="card" href="%s"%s>' % (attr(href), data),
-                 '    <span class="thumb">%s<span class="icon" aria-hidden="true"></span></span>' % card_thumb(w, cache),
+                 '    <span class="thumb">%s%s</span>' % (card_thumb(w, cache), badge),
                  '    <span class="card-text">',
                  '      <span class="card-title">%s</span>' % esc(w["title"]),
                  '      <span class="card-meta">%s</span>' % esc(w["location"])]

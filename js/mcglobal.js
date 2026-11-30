@@ -66,6 +66,12 @@
       img.src = a.getAttribute("href");
       img.alt = title;
       media.appendChild(img);
+      if (d.soon) {   /* 영상 공개 전 작품: 사진 위에 Coming soon */
+        var s = document.createElement("span");
+        s.className = "soon";
+        s.textContent = "Coming soon";
+        media.appendChild(s);
+      }
     }
     set("p-title", title);
     var note = text(a, "card-note"), dop = d.dop ? "DOP: " + d.dop : "";

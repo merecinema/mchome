@@ -185,3 +185,5 @@ Ultra Unfolds 3편은 대표를 앞에 두지 않음: 세로 영상이라 가로
 | 2 | 2줄 첫 칸 | **Bibigo**(2026 신작 3편을 모두 첫 두 줄에) | Dior(브랜드 힘 우선 — 이 경우 Bibigo는 8번으로, 나머지 그대로) |
 
 > **11-30 추가(마케티 검토):** Boucheron Spring Summer 2026 2편 — Awareness는 22번(8줄, 서울 1편 규칙), Consideration은 38번(같은 캠페인 2편째는 뒤로, 세로 쇼츠 앞). 제목은 채널 표기를 살려 괄호(Awareness/Consideration). 가로 38편이 되어 VISION AI 3편·쇼츠 줄 맞춤이 어긋남 — 다음 가로 작품 추가 때 재정렬.
+
+> **11-30 추가(마케티 검토):** YSL Beauty - CUSHION(영상 공개 전, Coming soon) — 25번(9줄 첫 칸, KIA EV4 다음). 1~5줄에 재생 안 되는 카드를 두지 않고 줄마다 서울 1편 유지. 영상 공개되면 COS(8번)와 맞바꿔 3줄로.
