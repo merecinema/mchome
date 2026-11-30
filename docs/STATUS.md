@@ -25,6 +25,7 @@
 | 영상·썸네일 위에 작품 글자 겹치지 않기, 작품 데이터 단일 소스 | 사용자 |
 | 서비스 3개·분류: Seoul 11 · Worldwide 23 · Casting 2 | 사용자 |
 | 영어만 / 연락처 그대로 / 브랜드는 이름 글자만 / 작품 순서 현재 그대로 | 사용자 |
+| 셀럽 이름 별도 노출 안 함 — 셀럽 띠·팝업 Talent 줄 없음(마케티 검토: 과시·오인·퍼블리시티권 위험). 작품 제목 속 공식 캠페인명은 유지 (11-30) | 사용자 |
 | 작품 데이터 → build가 정적 HTML 생성, 팝업 = `<dialog>` + 클릭 시 `youtube-nocookie` iframe, 필터 = `aria-pressed` 버튼 | Programmy(P1·P3) |
 | 공통 부분 단일 소스: head·© 문구(5페이지 전환 완료). © = "© 2026 MereCinema, Inc. All rights reserved."(scenaverse ", Inc." 추가) | Programmy(P2) |
 | CSS·JS `?v=` = 파일 내용 해시 자동, `css/logosha.css` → `css/mcglobal.css` | Programmy(P8·캐시) |
