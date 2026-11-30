@@ -100,9 +100,6 @@ img { display: block; max-width: 100%; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); filter: brightness(.88); transition: transform .4s var(--ease), filter .4s var(--ease); }
 .icon { position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; opacity: .85; transition: opacity .2s ease; }
 .icon::before { content: ""; width: 14px; height: 14px; background: #fff; -webkit-mask: var(--play) center / contain no-repeat; mask: var(--play) center / contain no-repeat; }
-/* 영상 공개 전 작품(coming_soon): 카드 재생 아이콘 자리·팝업 사진 위 표시 */
-.soon { position: absolute; left: 12px; bottom: 12px; z-index: 1; padding: 7px 14px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font: 500 .6875rem/1 var(--font); text-transform: uppercase; letter-spacing: .1em; }
-.p-media .soon { left: 50%; top: 16px; bottom: auto; transform: translateX(-50%); font-size: .75rem; padding: 9px 16px; }   /* 사진이 정사각형이라도 사진 위에 오게 가운데 위 */
 .card-text { display: block; margin-top: 12px; }
 .card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9375rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
 .card-meta { display: block; margin-top: 6px; font-size: .6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-60); }
@@ -116,7 +113,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 768px) {
   .icon { left: 8px; bottom: 8px; width: 32px; height: 32px; }
   .icon::before { width: 12px; height: 12px; }
-  .soon { left: 8px; bottom: 8px; padding: 5px 10px; font-size: .5625rem; }
   .card-text { margin-top: 8px; }
   .card-title { font-size: .8125rem; }
   .card-meta { font-size: .625rem; margin-top: 4px; }
@@ -170,6 +166,8 @@ img { display: block; max-width: 100%; }
 .p-body.vertical { --vw: min(calc((100dvh - 220px) * 9 / 16), calc(100vw - 32px)); width: clamp(320px, var(--vw), 480px); }
 .p-media { position: relative; width: var(--mw); aspect-ratio: 16 / 9; background: #000; margin: 0 auto; }
 .p-body.vertical .p-media { width: var(--vw); aspect-ratio: 9 / 16; }
+/* 영상 공개 전 작품(coming_soon): 팝업 사진 위 가운데 위에만 표시(카드는 다른 작품과 같게) */
+.soon { position: absolute; left: 50%; top: 16px; z-index: 1; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font: 500 .75rem/1 var(--font); text-transform: uppercase; letter-spacing: .1em; }
 .p-media iframe, .p-media img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
 .p-info { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; margin-top: 20px; }
 .p-title { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }

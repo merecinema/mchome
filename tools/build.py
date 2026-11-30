@@ -140,11 +140,9 @@ def render_works_grid(works, ind):
             data += ' data-format="vertical"'
         if w.get("start"):
             data += ' data-start="%d"' % w["start"]
-        badge = ('<span class="soon">Coming soon</span>' if w.get("coming_soon")
-                 else '<span class="icon" aria-hidden="true"></span>')
         lines = ['<li id="w-%s" data-cat="%s">' % (attr(w["id"]), w["category"]),
                  '  <a class="card" href="%s"%s>' % (attr(href), data),
-                 '    <span class="thumb">%s%s</span>' % (card_thumb(w, cache), badge),
+                 '    <span class="thumb">%s<span class="icon" aria-hidden="true"></span></span>' % card_thumb(w, cache),
                  '    <span class="card-text">',
                  '      <span class="card-title">%s</span>' % esc(w["title"]),
                  '      <span class="card-meta">%s</span>' % esc(w["location"])]
