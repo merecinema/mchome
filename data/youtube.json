@@ -1,0 +1,250 @@
+{
+  "_readme": "tools/build.py·check.py --youtube가 만드는 캐시. 직접 고치지 않는다.",
+  "videos": {
+    "-Z-0QDjkjAM": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMYANG I Buldak Rider"
+    },
+    "1fsLjL3uWUA": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Vision AI - Live Translate"
+    },
+    "7MuGucq3U4g": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Ultra Unfold - Drive by"
+    },
+    "8GLGDYD_oKY": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Galaxy AI"
+    },
+    "8Obn3eWaB9M": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "BOUCHERON I Serpent Bohème - Han So-hee"
+    },
+    "9RGXG4pEseQ": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "ASIANA AIRLINES I Today Paris"
+    },
+    "BSgEsOn02A4": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "2025 Kia EV Day I Infinite Possibilities"
+    },
+    "DV6BjAUTdxs": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "COS I Spring Summer 2026"
+    },
+    "IHcBdLgahrQ": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "The Kia EV9 I The first experience"
+    },
+    "KMVCTfx4wkI": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG PRIVACY I Security and Privacy Dashboard"
+    },
+    "KnHxKPyN99Q": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "HERMÈS Twilly I Eau Poivrée"
+    },
+    "MGCHBwz2RG0": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Vision AI - Generative Wallpaper"
+    },
+    "MgoVhVhlhmE": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "LAND ROVER Range Rover I Evoque"
+    },
+    "O5rIwX4GYyU": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "Malto X Wonyoung I MV"
+    },
+    "Oy3ltygWPL4": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "The Kia Tasman I Break the Original - Full"
+    },
+    "Qn8l7pon2gg": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Ultra Unfold - Subway"
+    },
+    "Ros5vDt8_Fg": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SHINSEGAE POIRET I Journey to find myself"
+    },
+    "U4PGuw_BrNA": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "2025 Kia EV Day I Turning the Tide"
+    },
+    "W9T9iw152t0": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG Galaxy S25 I BTS of “We Are Ocean” by Jonathan Clay, Filmed with Galaxy"
+    },
+    "WStZl_6QavE": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Vision AI - Click to Search"
+    },
+    "WUjwmnJE-C0": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": false,
+      "status": 200,
+      "title": "NIKE SNKRS I Newsstand"
+    },
+    "WqiTJqrwjEg": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "2024 Kia EV Day I Unveiling Film"
+    },
+    "a9rEAsBYOVY": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": false,
+      "status": 200,
+      "title": "NIKE SNKRS I Break The News"
+    },
+    "bblD370eL-Q": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "RALPH LAUREN POLO EST. 67 I SON Heung-Min"
+    },
+    "bgROt4ZtTZw": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Vision AI - Universal Gestures"
+    },
+    "d7bSoIiwHwQ": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "BUDWEISER I 2018 FIFA World Cup - Cheer for a beer"
+    },
+    "gGH0sxhG964": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Bespoke AI Jet Ultra - Pisa Tower"
+    },
+    "iDYXPq-bmCQ": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "DIOR #ChinUp I Yuna Kim"
+    },
+    "kBCJJu8drQc": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG PRIVACY Galaxy S23 I THE VAULT"
+    },
+    "rQzyPnRnaFA": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "BOUCHERON I Quatre - Han So-hee"
+    },
+    "rXKxNJEAdjI": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Ultra Unfold - Rooftop"
+    },
+    "sA497Z98evM": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "NEW Centrum I Men·Women double up"
+    },
+    "uS5Sgbis560": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "Samsung Members I One idea sparks many Explore together"
+    },
+    "v2KVHkaKhfE": {
+      "author_url": "https://www.youtube.com/@samsunguk",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "One UI 6: Customisation with the Galaxy S24 Series | Samsung"
+    },
+    "v9MYLKkMjSU": {
+      "author_url": "https://www.youtube.com/@Logosha_Seoul",
+      "checked": "2026-11-30",
+      "maxres": true,
+      "status": 200,
+      "title": "SAMSUNG I Bespoke AI Jet Ultra - Landslide"
+    }
+  }
+}

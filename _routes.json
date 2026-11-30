@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/docs", "/docs/*",
+    "/data", "/data/*",
+    "/tools", "/tools/*",
+    "/partials", "/partials/*",
+    "/functions", "/functions/*",
+    "/.claude", "/.claude/*",
+    "/README.md", "/.htaccess", "/.gitignore", "/.gitattributes"
+  ],
+  "exclude": []
+}
