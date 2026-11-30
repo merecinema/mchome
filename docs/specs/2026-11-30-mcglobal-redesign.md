@@ -1,5 +1,5 @@
 # MC Global 페이지 전면 개편
-상태: 기획완료 → **공통 구조 결정완료(Programmy, 11-30 — 맨 끝 "Programmy 결정")** → (Designy) → (Programmy)
+상태: **디자인완료** (기획완료 → 공통 구조 결정완료(Programmy) → 디자인완료(Designy, 11-30 — 맨 끝 "디자인 명세 (Designy)") → (Programmy 구현 대기, 확인 필요 3건 답변 후)
 대상 사이트/파일: MChome/mcglobal.html (공개 주소 https://merecinema.net/mcglobal.html)
 관련 파일: css/logosha.css(mcglobal 전용 CSS), index.html(진입 링크 "Commercial"), videos/, images/
 작성: Planny, 2026-11-30
@@ -11,7 +11,9 @@
 - 2026-11-30 (4차): 사용자 결정 — **자동 재생 없음(PC·모바일 동일).** 첫 화면 = 정지 이미지 + 회사 소개 한 문장, [Watch Reel] 버튼 없음. 영상은 작품 영역에서 작품을 눌러 팝업 재생. A/B 비교를 이 전제로 다시 그리고 권장안을 B → **A**로 변경(3-4).
 - 2026-11-30 (5차): 사용자 결정·정보 반영 — 첫 화면 이미지 = **YouTube 썸네일**(권장 Dior #CHINUP, 3-5), Chanel만 `images/Chanel KV 2026.jpg` 직접 지정(클릭 시 이미지 확대 팝업), 작품 영상 = **@Logosha_Seoul 채널 ID만**(대조 결과 7편이 다른 채널 — 1-4), Land Rover는 채널 영상 `MgoVhVhlhmE`로 교체·mp4 삭제 완료(코디네이터, 미커밋) → 작품 36 = YouTube 35 + Chanel 이미지 1.
 - 2026-11-30 (Programmy): P1~P9 결정·구조 구현(맨 끝). 사용자가 4편을 채널에 올려 ID 교체 — Samsung Members `s8l42hLEFC8`→`uS5Sgbis560`, Ultra Unfolds `XPl2SKEvgcA`→`Qn8l7pon2gg`(Subway)·`JXDwuy64b8U`→`7MuGucq3U4g`(Drive by)·`MIqM-8EnIMc`→`rXKxNJEAdjI`(Rooftop). **채널 업로드 대기는 Galaxy S24 One UI 6(`v2KVHkaKhfE`) 1편만.**
+- 2026-11-30 (Designy): 디자인 명세 추가(맨 끝) + 시안 `docs/mockup/mcglobal-redesign.html`. 확인 필요 3건.
 - 2026-11-30 (6차): 사용자 확정 — 첫 화면 이미지 = **`images/Chanel KV 2026.jpg`**(2560×1440, Dior 권장 철회, 3-5), 작품 영역 **A안(썸네일 그리드)** 확정, 채널 전체 보기 링크 **안 둠**. 코디네이터가 우리 채널 영상으로 교체: Boucheron Quatre `pcWv_CU1_hA` → `rQzyPnRnaFA`, S25 Ultra BTS `sGZrq4EjhEY` → `W9T9iw152t0`. 남은 5편은 브랜드 영상 유지 + **채널 업로드 대기**(1-4). 확인 필요 사항 없음.
+- 2026-11-30 (Designy 검수): 휴대폰 Contact 줄 간격 수정 — 라벨이 세로 배치에서 78px 높이가 되던 문제·링크 44px 줄 높이 제거, 라벨-값 4px / 항목 16px, 터치 44px은 링크 확장 영역으로(2-8, 시안 반영).
 
 ---
 
@@ -230,7 +232,7 @@
 │ SEOUL PRODUCTION SERVICE │ GLOBAL SHOOT COORD. │ KOREAN CASTING │
 │ 한 줄                    │ 한 줄               │ 한 줄            │
 ├──────────────────────────────────────────────────────────────┤
-│ WORK   [All 36] [Seoul 11] [Worldwide 23] [Casting 2]         │
+│ WORK   [All] [Seoul] [Worldwide] [Casting]         │
 │ ┌────────┐ ┌────────┐ ┌────────┐                              │
 │ │YouTube ▶│ │썸네일 ▶ │ │      ▶ │  ← 3열, 클릭 → 팝업 재생      │
 │ └────────┘ └────────┘ └────────┘                              │
@@ -271,7 +273,7 @@
 │ MC GLOBAL                                         WORK  CONTACT│
 │ [정지 이미지 + 한 문장]  /  서비스 3줄                           │ ← A와 같음
 ├──────────────────────────────────────────────────────────────┤
-│ [All 36] [Seoul 11] [Worldwide 23] [Casting 2]  ← 헤더 아래 고정 │
+│ [All] [Seoul] [Worldwide] [Casting]  ← 헤더 아래 고정 │
 │ ┌──────────────────────────────────────────────┐             │
 │ │        작품 1 썸네일 16:9 (크게)  ▶            │ ← 클릭 → 팝업 │
 │ └──────────────────────────────────────────────┘             │
@@ -357,10 +359,10 @@
 | meta description | Seoul-based production service for global campaigns. Chanel, Hermès, Dior, Samsung, KIA. Shoots in Korea and worldwide, Korean talent casting. |
 | 첫 화면 한 문장 | Seoul-Based Production Service, Driving Global Campaigns. (기존 문구 유지) |
 | 첫 화면 이미지 alt | JUNGKOOK x CHANEL BEAUTY — shot in Seoul |
-| 서비스 1 | **Seoul Production Service** — Crew, locations, permits and logistics for international shoots in Korea. |
-| 서비스 2 | **Global Shoot Coordination** — Connecting Korean brands and agencies with trusted local partners, from Madrid to Hawaii. |
+| 서비스 1 | **Seoul Production Service** — Crew, locations, permits and logistics for international shoots in South Korea. |
+| 서비스 2 | **Global Line Production** — Line producing for Korean brands and agencies shooting abroad — budget, schedule and crew, with trusted local partners. (11-30 사용자 확정, 마케티 추천안. 이전: Global Shoot Coordination) |
 | 서비스 3 | **Korean Talent Casting** — Korean cast for productions shooting anywhere in the world. |
-| 필터 | All · Seoul · Worldwide · Casting (개수 표시) |
+| 필터 | All · Seoul · Worldwide · Casting (개수 표시 안 함 — 사용자 11-30) |
 | 더 보기 | Show more (작품이 많아질 때, 선택) |
 | 브랜드 띠 | 제목 없이 이름만, 또는 "Brands we've worked with" (Designy) |
 | Contact 제목 | CONTACT (기존 유지) |
@@ -412,7 +414,7 @@
 | 작품 클릭 | 팝업(어두운 배경 + 가운데 YouTube 플레이어, 소리·컨트롤 있음, `youtube-nocookie.com`). 아래 작품 정보. Esc·✕로 닫기, ←→ 이전/다음(필터 결과 안에서) | 탭 → 같은 팝업, 전체화면 허용. 세로 Shorts는 세로 플레이어 |
 | 팝업 닫기 | 재생 중지 + 플레이어 제거(소리 남지 않게) | 같음 |
 | 썸네일 | YouTube 이미지, 화면에 가까워지면 불러오기(지연 로딩). 마우스 올림 = 밝기·확대 정도 | 2열 |
-| 필터 | 즉시 전환, 개수 표시 | 가로 스크롤 칩 |
+| 필터 | 즉시 전환, 개수 표시 안 함 | 가로 스크롤 칩 |
 | Show more (선택) | 처음 12편 후 | 처음 8편 후 |
 | 헤더 | 스크롤 50px 이후 검정(기존 유지) | ☰ → Work·Contact 메뉴(지금은 Contact 스크롤만) |
 | 연락처 | 이메일 = 메일 앱 | 전화 탭 = 전화 걸기, 메일 탭 = 메일 앱 |
@@ -431,7 +433,7 @@
 - [ ] 썸네일·팝업 영상 위에 작품명·크레딧이 겹치지 않는다(재생 아이콘 제외).
 - [ ] 작품 36개가 현재 순서대로 모두 보이고, 제목·감독·크레딧이 현재와 같다(표기 통일 제외).
 - [ ] 작품 1개 추가 = **작품 목록 파일 한 곳만** 수정 → 목록·필터·브랜드 띠·팝업이 함께 바뀐다.
-- [ ] 필터 All 36 / Seoul 11 / Worldwide 23 / Casting 2가 맞다.
+- [ ] 필터 4개(All·Seoul·Worldwide·Casting)에 숫자가 없다. 작품 38편(Seoul 12·Worldwide 24·Casting 2)이 맞게 걸러진다.
 - [ ] 페이지에 자체 영상 파일이 없다 — 모든 영상은 `youtube-nocookie.com` 팝업.
 - [ ] 팝업을 닫으면 소리가 멈춘다. 키보드로 열기·닫기·이전/다음이 된다.
 - [ ] 모바일(390px) 가로 넘침 없음, 전화·메일이 탭으로 열린다. 담당자 정보가 현재와 같다.
@@ -523,7 +525,7 @@
 | 썸네일 | `i.ytimg.com` 직접 사용. maxres 유무는 build가 미리 확인해 캐시(`data/youtube.json`)에 기록 → 있으면 `maxresdefault.jpg`, 없으면 `hqdefault.jpg`(현재 없음: Nike SNKRS 2편). `loading="lazy"`·`width/height` 지정. 새 ID가 캐시에 없을 때만 브라우저에서 120px 회색 이미지 감지 후 hq로 교체 |
 | 팝업 | 기본 `<dialog>` + `showModal()`(초점 가두기·Esc·배경 비활성 기본 제공). 열 때 iframe 생성 `https://www.youtube-nocookie.com/embed/ID?autoplay=1&rel=0&playsinline=1&start=N`, 닫을 때 iframe 제거(소리 정지), 초점은 누른 카드로 복귀. ←/→ 키·버튼 = 현재 필터 결과 안에서 앞뒤. Chanel = 같은 틀에 `<img>`(srcset) |
 | 세로 영상 | `format: "vertical"` 5편 → 팝업에 세로(9:16) 플레이어 클래스. 그리드 썸네일은 YouTube 썸네일이 가로 이미지라 비율 처리 필요(Designy) |
-| 필터 | `<button aria-pressed>` 4개(개수는 build가 넣음), 카드에 `hidden` 토글. JS 없으면 필터 버튼 숨김·전체 표시 |
+| 필터 | `<button aria-pressed>` 4개(개수 표시 없음), 카드에 `hidden` 토글. JS 없으면 필터 버튼 숨김·전체 표시 |
 | YouTube API | iframe_api 스크립트 안 씀(start는 주소 값으로 충분) |
 
 ### 바뀐 파일 구조
@@ -550,3 +552,378 @@
 - 수정 경로: CSS는 `css/mcglobal.css`(이름 변경됨).
 
 > **11-30 코디네이터 메모:** 사용자 요청으로 Contact 카드 아래에 사무실 사진 3장(Office01~03, 축소본 800/1600px, 4:3, 모바일 1열)을 현재 페이지에 추가함 — 개편 디자인의 Contact 섹션에도 포함할 것.
+
+---
+
+## 디자인 명세 (Designy)
+
+작성: Designy, 2026-11-30 · 시안: **`docs/mockup/mcglobal-redesign.html`** (브라우저로 열기 → 오른쪽 아래 "휴대폰 390px로 보기" 버튼으로 모바일 확인. 영상 재생까지 보려면 MChome 폴더에서 `python3 -m http.server 8000` 후 `http://localhost:8000/docs/mockup/mcglobal-redesign.html` — 파일을 직접 열면 YouTube가 재생을 막을 수 있음)
+상태: 디자인 명세는 **문서·시안에만 있음** — 사이트(mcglobal.html·css)는 아직 그대로. Programmy 구현 때 반영.
+
+### 한 쪽 요약 (사람용)
+
+**한 줄로:** 지금의 검정 바탕·흰 글자·굵은 대문자 톤은 그대로 두고, 글자는 사진·영상 **밖**에만, 장식은 거의 없이 작품 썸네일이 주인공이 되게 했습니다.
+
+| 부분 | 이렇게 보입니다 |
+|---|---|
+| 헤더 | 왼쪽 MC GLOBAL, 오른쪽 WORK · CONTACT. **휴대폰도 햄버거(☰) 없이 두 단어를 그대로** 보여 줌(메뉴가 2개뿐이라 숨길 이유 없음). 헤더의 소개 문장은 첫 화면으로 옮김 |
+| 첫 화면 | Chanel KV에서 위아래 검정 띠를 잘라내고 **3컷 사진만** 화면 폭 가득. 사진 **아래** 검정 바탕에 소개 문장 한 줄(가운데). 휴대폰은 **가운데 컷(향수병 클로즈업)만** 크게 |
+| 서비스 | 작은 굵은 대문자 이름 + 한 줄 설명 × 3. PC는 가로 3칸, 휴대폰은 세로 |
+| 작품 | 큰 제목 WORK + 오른쪽에 필터 4개(알약 모양, 누른 것만 흰 바탕). PC·태블릿 3열, 휴대폰·작은 태블릿 2열. 썸네일 아래에 제목(최대 2줄) · 지역 · 감독 |
+| 쇼츠 5편 | **다른 카드와 같은 16:9 칸**에 그대로 둠. YouTube가 세로 영상 썸네일을 "가운데 세로 화면 + 양옆 흐린 배경"으로 이미 만들어 줘서 따로 손댈 필요 없음(직접 확인). 누르면 팝업은 **세로 플레이어** |
+| 썸네일 위 | 글자 없음. 왼쪽 아래 작은 동그라미 아이콘 하나만(▶ 재생 / Chanel은 ⤢ 확대) |
+| 팝업 | 화면을 거의 검게 덮고 가운데 영상. 영상 **아래**에 제목·감독·크레딧·지역, 오른쪽에 "3 / 36". 오른쪽 위 ✕, 양옆 ‹ › 화살표. 휴대폰은 전체 화면, 화살표는 아래쪽 |
+| 브랜드 띠 | 살짝 밝은 검정 띠 위에 "Brands we've worked with" + 브랜드 16개 이름을 점(·)으로 이어 가운데 정렬. 움직이지 않음 |
+| Contact | 큰 제목 CONTACT(WORK와 같은 모양) → 담당자 카드 2개(살짝 밝은 검정 바탕, 선 없음) → 사무실 사진 3장 → 아랫줄에 MereCinema 홈 링크와 © |
+| 움직임 | 마우스를 올리면 썸네일이 살짝 밝아지고 3% 커짐. 필터를 누르면 0.2초 흐릿하게 나타남. 팝업 열 때 0.2초. "움직임 줄이기" 설정이면 전부 꺼짐 |
+| 선·테두리 | **강조선 없음.** 선은 필터 버튼의 1px 회색 테두리(사방 같음)뿐. 구분은 간격과 배경 밝기 차이로 |
+
+**확인 필요 3건(아래 8장):** ① 휴대폰 첫 화면 가운데 컷만(기본) ② 쇼츠도 같은 16:9 칸(기본) ③ 브랜드 띠 제목 문구 표시(기본).
+
+---
+
+### 금지 스타일 (다시 적음 — 검수 때 가장 먼저 확인)
+- 박스·카드·안내·인용·표 행·메뉴 활성 상태·목록 항목 **어디에도 강조선(엣지) 금지 — 위·아래·왼쪽·오른쪽 모든 방향.** `border-top/bottom/left/right`·`border-inline-*`·`border-block-*` 2px 이상, `box-shadow: inset` 2px 이상 모두 금지.
+- 테두리가 필요하면 **1px 회색 한 가지 굵기, 사방 동일**(이 페이지에서는 필터 칩만). 강조·구분은 배경색·굵은 글자·아이콘으로.
+- 필터 활성 = **흰 바탕 + 검정 글자**(밑줄·아래선 아님). 메뉴 현재 위치 표시 없음.
+- 지금 CSS에서 개편 때 함께 없어지는 선: `.contact-card:not(:first-child)::before`(담당자 사이 1px 세로선 → 간격으로 대체), `.contact-footer { border-top: 1px }`(→ 간격으로 대체), `.lazy-video::after` 스피너(`border-top-color` — 자동 재생 삭제와 함께 제거).
+- 예외 1개: 키보드 포커스 링 `outline: 2px solid #fff`(사방 같음, Tab으로 이동할 때만 보임). 접근성 필수라 유지 — 강조선이 아니라 상태 표시.
+
+### 1. 기준 토큰
+
+`css/mcglobal.css` 맨 위 `:root`에 둔다. 이름은 `films.css`(`--color-*`)와 같은 계열.
+
+**1-1. 색** (현재 톤 유지 — 검정 바탕, 흰 글자. 포인트 색 없음)
+
+| 토큰 | 값 | 근거·쓰임 | 검정 위 대비 |
+|---|---|---|---|
+| `--c-bg` | `#000` | 현재 body | — |
+| `--c-surface` | `#0a0a0a` | films.css `--color-black-alt` 재사용. 브랜드 띠·담당자 카드 바탕 | — |
+| `--c-thumb` | `#111` | 썸네일 로딩 전 자리 | — |
+| `--c-text` | `#fff` | 제목·본문 | 21:1 |
+| `--c-text-80` | `rgba(255,255,255,.8)` | 서비스 설명, 브랜드 이름, 팝업 감독 줄(현재 `.nav-description`·films `--color-white-80`) | 13:1 |
+| `--c-text-60` | `rgba(255,255,255,.6)` | 카드 지역·감독, 팝업 크레딧(현재 `.contact-role`) | 7.4:1 |
+| `--c-text-50` | `rgba(255,255,255,.5)` | 라벨·©·개수 — **글자 최저 밝기**(이보다 흐리게 쓰지 않음) | 5.3:1 |
+| `--c-line` | `rgba(255,255,255,.2)` | 필터 칩 1px 테두리만 | — |
+| `--c-backdrop` | `rgba(0,0,0,.92)` | 팝업 뒤 어둡게(거의 검정 — 극장 느낌, 뒤 썸네일이 비쳐 산만하지 않게) | — |
+
+**1-2. 글꼴** — 본문 `Inter`(현재), 로고만 `Helvetica Neue` 700(현재 그대로). Google Fonts 요청 굵기를 `300;400;500;600`으로 줄임(700·900 안 씀 — 전송량 절약).
+
+| 쓰임 | 크기 (PC → 휴대폰) | 굵기 | 자간 | 행간 | 대소문자 |
+|---|---|---|---|---|---|
+| 로고 MC GLOBAL | 24px → 20px | 700 (Helvetica Neue) | .03em | 1 | 원문 |
+| 메뉴 | 14px → 12px | 500 | .1em | 1 | 대문자(현재 그대로) |
+| 첫 화면 문장 (`h1`) | `clamp(20px, 2.2vw, 32px)` | 400 | -.02em | 1.3 | 원문 |
+| 섹션 제목 WORK·CONTACT (`h2`) | `clamp(32px, 3.5vw, 48px)` | 600 | -.02em | 1 | 대문자 |
+| 서비스 이름 | 13px | 600 | .1em | 1.4 | 대문자 |
+| 서비스 설명 | 15px | 300 | 0 | 1.6 | 원문 |
+| 필터 칩 | 13px → 12px (개수는 400, `--c-text-50`) | 500 | .08em | 1 | 대문자 |
+| 카드 제목 | 15px → 13px, **최대 2줄**(넘치면 …) | 600 | -.01em | 1.35 | 원문(데이터 표기 그대로) |
+| 카드 지역(캡션) | 11px → 10px | 500 | .08em | 1.4 | 대문자 |
+| 카드 감독 줄 | 13px, 1줄(넘치면 …) · **휴대폰 숨김** | 400 | 0 | 1.5 | 원문 |
+| 브랜드 이름 띠 | 15px → 12px | 500 | .12em | 1.6 | 대문자 |
+| 담당자 이름 | `clamp(24px, 2.4vw, 32px)` | 600 | -.01em | 1.2 | 원문 |
+| 담당자 라벨 / 값 | 12px 500 대문자 `--c-text-50` / 16px 300 | — | .08em / 0 | 1.9 | — |
+| 팝업 제목 / 감독 / 크레딧 / 지역 | 18 / 14 / 13 / 11px | 600 / 400 / 400 / 500 | -.01em / 0 / 0 / .08em | 1.3~1.5 | 지역만 대문자 |
+| © · 푸터 문장 | 13px | 300 | 0 | 1.6 | 원문 |
+
+새 값 이유: 현재 페이지는 "작품 1개 = 화면 1개"라 제목이 40px였지만, 그리드 카드에서는 3열 폭(약 440px)에 맞춰 15px로 줄임. 섹션 제목은 지금 CONTACT(가는 200, 최대 128px)와 작품 제목(굵은 600)이 서로 달라 **굵은 600 대문자 하나로 통일**("Inter 굵은 대문자" 현재 톤).
+
+**1-3. 간격** — 8px 단위(4px 보조): 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96.
+
+| 토큰 | PC (>1024) | 태블릿 (769~1024) | 휴대폰 (≤768) | 근거 |
+|---|---|---|---|---|
+| `--container` | 1400px | 1400px | — | 현재 `.nav-container` |
+| `--pad` (좌우 여백) | 32px | 32px | 16px | 현재 `nav { padding: 0 2rem }` / 768 이하 1rem |
+| `--nav-h` | 80px | 80px | **64px** | 현재 80. 휴대폰은 첫 화면 사진을 위해 16px 줄임 |
+| `--gap-x` / `--gap-y` (그리드) | 24 / 40px | 16 / 32px | 12 / 28px | 카드 아래 글자 2~3줄이 있어 세로 간격을 더 줌 |
+| `--section-y` (섹션 위아래) | 96px | 96px | 64px | 현재 contact 6rem/4rem |
+
+**1-4. 브레이크포인트** — 현재 값 그대로 `1024px`·`768px`(max-width). 첫 화면 자르기에만 `480px` 추가(films.css에 이미 있는 값).
+
+**1-5. 모서리·그림자** — 모서리 0(사진·카드·팝업 모두 각진 그대로, 현재 톤). 예외: 필터 칩 `999px`(알약 — 버튼임을 알아보게), 아이콘 원·팝업 버튼 원 `50%`. **그림자 없음.**
+
+**1-6. 호버·포커스 공통**
+- 링크 글자 호버: 메뉴 = `#999`(현재 그대로), 연락처·푸터 링크 = 밑줄 1px(`text-underline-offset: 4px`) — 글자 장식이라 박스 선 아님.
+- 포커스: `:focus-visible { outline: 2px solid #fff; outline-offset: 3px }`(카드는 offset 4px). 마우스 클릭 때는 안 보임.
+- 이징 `--ease: cubic-bezier(.2,.6,.2,1)`.
+
+### 2. 섹션별 레이아웃
+
+**화면 그림 — 데스크톱 1440×900**
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ MC GLOBAL                                              WORK   CONTACT │ 80px, 투명 → 스크롤 50px 후 검정 90%
+├──────────────────────────────────────────────────────────────────────┤
+│┌────────────────────┬────────────────────┬──────────────────────────┐│
+││  컷1 (의자, 컬러)   │  컷2 (향수병 클로즈업) │  컷3 (흑백)               ││ 1440×600 (2.4:1)
+││                    │                    │                          ││ 위아래 검정 띠는 잘라냄
+│└────────────────────┴────────────────────┴──────────────────────────┘│
+│                                                                      │ 48px
+│        Seoul-Based Production Service, Driving Global Campaigns.     │ h1, 가운데
+│                                                                      │ 64px
+│  SEOUL PRODUCTION SERVICE   GLOBAL SHOOT COORDINATION  KOREAN TALENT… │ 13px 굵은 대문자
+│  Crew, locations, permits…  Connecting Korean brands…  Korean cast…   │ 15px 가는 글씨
+├ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ (선 없음, 96px 간격) ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤
+│  WORK                        (All 36) (Seoul 11) (Worldwide 23) (Casting 2)│
+│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐                    │
+│  │ Chanel KV    │ │ YouTube 썸네일 │ │              │  16:9, 약 443px 폭   │
+│  │(⤢)           │ │(▶)           │ │(▶)           │                    │
+│  └──────────────┘ └──────────────┘ └──────────────┘                    │
+│  JUNGKOOK x CHANEL BEAUTY  RANGE ROVER - EVOQUE  HERMÈS TWILLY - EAU…  │ 15px 600, 2줄까지
+│  SEOUL                     SEOUL                 SEOUL                 │ 11px 대문자
+│                            Directed by Boo GEORGE Directed by Arnaud…  │ 13px
+│  … 12줄 (쇼츠 5편도 같은 16:9 칸, 순서 그대로 맨 끝) …                     │
+├──────────────────────────────────────────────────────────────────────┤ #0a0a0a 띠
+│                    BRANDS WE'VE WORKED WITH                          │
+│   CHANEL · LAND ROVER · HERMÈS · BOUCHERON · RALPH LAUREN · DIOR · COS │
+│   · NIKE · BUDWEISER · SAMSUNG · CENTRUM · SHINSEGAE · KIA · SAMYANG …│
+├──────────────────────────────────────────────────────────────────────┤
+│  CONTACT                                                             │
+│  ┌──────────────────────────────┐ ┌──────────────────────────────┐  │ #0a0a0a, 선 없음
+│  │ Logos HA                      │ │ K. Jonathan PARK              │  │
+│  │ Executive Producer            │ │ Executive Producer            │  │
+│  │ LANGUAGES  Korean / English / │ │ LANGUAGES  Korean / English   │  │
+│  │ MOB.       +82 10 3782 7769   │ │ MOB.       +82 10 6742 1195 / │  │
+│  │ EMAIL      logos.ha37@gmail…  │ │ EMAIL      k.jonathan.park@…  │  │
+│  └──────────────────────────────┘ └──────────────────────────────┘  │
+│  [사무실 1 4:3]   [사무실 2 4:3]   [사무실 3 4:3]                        │
+│  MC Global is the commercial production service of MereCinema, Inc.  © 2026 MereCinema, Inc. …│
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+**화면 그림 — 휴대폰 390×844**
+```
+┌──────────────────────────┐
+│ MC GLOBAL    WORK CONTACT│ 64px, ☰ 없음
+├──────────────────────────┤
+│┌────────────────────────┐│
+││                        ││
+││  가운데 컷만            ││ 390×490 (425:534)
+││  (향수병 클로즈업)       ││
+││                        ││
+│└────────────────────────┘│
+│ Seoul-Based Production   │ h1 20px, 왼쪽 정렬
+│ Service, Driving Global  │
+│ Campaigns.               │
+│ SEOUL PRODUCTION SERVICE │ 서비스 세로 3개
+│ Crew, locations, …       │
+│ …                        │
+│ WORK                     │
+│ (All 36)(Seoul 11)(World…│ → 가로로 밀어서 보기
+│ ┌──────────┐┌──────────┐ │ 2열, 카드 폭 약 173px
+│ │   (▶)    ││   (▶)    │ │
+│ └──────────┘└──────────┘ │
+│ RANGE ROVER  HERMÈS TWIL…│ 13px 2줄까지
+│ SEOUL        SEOUL       │ 10px (감독 줄 숨김)
+│ …                        │
+│ BRANDS WE'VE WORKED WITH │
+│ CHANEL · LAND ROVER · …  │
+│ CONTACT                  │
+│ [Logos HA 카드]           │ 1열, 전화·메일 줄 높이 44px
+│ [K. Jonathan PARK 카드]   │
+│ [사무실 1] [2] [3] 세로    │
+│ MC Global is … / ©       │
+└──────────────────────────┘
+```
+
+**2-1. 헤더 (`#navbar`)**
+- 현재 구조·동작 유지: 고정, 높이 80px(휴대폰 64px), 투명 → 스크롤 50px 후 `rgba(0,0,0,.9)` + `blur(10px)`.
+- 왼쪽 로고(누르면 맨 위), 오른쪽 `WORK` `CONTACT`(간격 40px, 휴대폰 20px). 각 링크 높이 44px(터치 영역).
+- **삭제:** `.nav-description`(문장은 첫 화면 `h1`로 이동 — 중복 방지), `.mobile-menu-button`(☰). 휴대폰도 두 단어를 그대로 표시 — 390px에서 로고(약 120px) + 메뉴(약 130px)가 여유 있게 들어감. 메뉴 2개를 햄버거로 숨기면 한 번 더 눌러야 해서 손해.
+- 섹션 이동 시 제목이 헤더에 가리지 않게 `#work`·`#contact`·카드 앵커(`#w-<id>`)에 `scroll-margin-top: var(--nav-h)`.
+
+**2-2. 첫 화면 (`#intro`)**
+- KV 이미지 구성(1280 축소본에서 측정): 전체 1280×720 중 **위 0~93px·아래 627~720px가 검정 띠**, 사진 영역 1280×534 = **약 2.4:1**. 3컷 폭 427 / 425 / 428px.
+- **PC·태블릿(>480px):** 사진 상자 `aspect-ratio: 2.4 / 1`, `object-fit: cover` → 이미지 속 검정 띠만 잘려 3컷이 빠짐없이 화면 폭 가득. 상자는 헤더 아래에서 시작(`padding-top: var(--nav-h)`) → 헤더가 사진을 덮지 않음.
+  - 낮은 화면 대비: 상자 폭 = `min(100%, (100svh − nav − 160px) × 2.4)`, 가운데 정렬. 노트북 1440×800에서도 문장이 첫 화면 안에 보임(남는 양옆은 검정).
+  - 이유: 이미지 속 검정 띠 위에 글자를 얹으면 "이미지 위 글자"가 되고 화면 크기에 따라 사진과 겹칠 위험 → 띠를 잘라내고 문장은 **진짜 페이지 배경**에 둠. 띠의 검정이 `#000`이 아니어도 경계가 안 생김.
+  - Programmy 참고: 띠 위치는 2560 원본에서 다시 재서 비율이 2.4에서 크게 다르면(±0.02 이상) 값 조정.
+- **문장 (`h1`):** 사진 바로 아래, 위 48px·아래 64px(휴대폰 24/40px), 가운데 정렬(≤480px 왼쪽 정렬 — 3줄로 꺾이면 왼쪽이 읽기 쉬움). 사진 위에는 글자 0개.
+- **휴대폰(≤480px):** **가운데 컷만** 보여 줌 — 상자 `aspect-ratio: 425 / 534`(약 4:5), 이미지 폭 301.2%를 가운데 정렬(시안 CSS 참고). 390px에서 390×490 → 헤더·문장까지 한 화면(약 700px)에 들어감. 3컷 전체를 그대로 줄이면 390×163으로 인물이 손톱만 해짐.
+  - 대안(Programmy 판단): CSS 대신 가운데 컷만 잘라 낸 파일(`chanel-kv-2026-center-800.jpg`, 원본에서 가운데 850×1068을 `sips -c`로 자르면 정확히 가운데 컷)을 `<picture>`로 — 휴대폰 전송량이 더 작음. 어느 쪽이든 보이는 결과는 같아야 함.
+- 이미지 `alt`: "JUNGKOOK x CHANEL BEAUTY — shot in Seoul"(기획 4-1).
+
+**2-3. 서비스 (`#services`)**
+- 첫 화면 문장 바로 아래(위 32px, 아래 96px). 제목 없음.
+- PC(>1024): 3칸 같은 폭, 칸 사이 48px, 설명 최대 36자 폭. ≤1024: 1칸 세로 3개, 사이 24px.
+- 선·번호·아이콘 없음. 이름(13px 굵은 대문자) + 설명(15px 가는 글씨)만.
+
+**2-4. 필터 바**
+- `WORK` 제목과 같은 줄 오른쪽(아래끝 맞춤), 아래 32px 뒤 그리드. ≤768: 제목 아래 줄, 가로 스크롤(스크롤바 숨김, 화면 끝까지 밀리게 좌우 여백 상쇄).
+- 칩: 높이 44px, 좌우 18px(휴대폰 14px), 칩 사이 8px. 글자 "SEOUL" + 개수 "11"(옅게).
+- 상태: 기본 = 투명 + 1px `--c-line` 테두리(사방) + `--c-text-80` 글자 / 호버 = 글자 흰색, 테두리 `rgba(255,255,255,.5)` / **선택(`aria-pressed="true"`) = 흰 바탕 + 검정 글자**(개수 `rgba(0,0,0,.6)`) / 포커스 = 1-6.
+- JS가 꺼지면 필터 바 숨김(Programmy P3) — 제목 WORK만 남음.
+
+**2-5. 작품 그리드** — 열 수
+
+| 화면 폭 | 열 | 카드 폭(대략) | 간격 가로/세로 |
+|---|---|---|---|
+| 1440 | 3 | 443px | 24 / 40 |
+| 1024 | 3 | 304px | 16 / 32 |
+| 768 | 2 | 360px | 12 / 28 |
+| 390 | 2 | 173px | 12 / 28 |
+
+- 1400px 이상 넓은 화면도 컨테이너가 1400에서 멈춰 카드는 **최대 약 445px**. Nike SNKRS 2편(480×360 저해상도 → 16:9로 잘라 480×270)이 1배 화면에서 거의 원래 크기라 흐림이 티 나지 않음. 1열로 크게 보여 주는 폭은 만들지 않음(768도 2열).
+- 순서 = `data/works.json` 순서. 필터는 카드 숨김만(재배치 애니메이션 없음).
+- **쇼츠 5편 처리 — 권장: 같은 16:9 칸에 넣기(기본안).**
+  - 근거(직접 확인, 11-30): 세로 영상의 YouTube `maxresdefault.jpg`는 1280×720 가로 이미지이고, **가운데에 세로 화면 + 양옆은 같은 장면을 흐리게 늘린 배경**으로 이미 만들어져 있음(`Qn8l7pon2gg`, `gGH0sxhG964` 확인). 16:9 칸에 `cover`로 넣으면 세로 영상이 가운데에 자연스럽게 보임 → 추가 처리 0.
+  - 별도 9:16 칸·별도 줄로 모으면: 그리드 줄 높이가 깨지고(9:16 칸은 16:9 칸보다 3.2배 높음), "현재 순서 그대로" 원칙과 충돌, 필터별로 줄 구성이 달라짐 → 채택 안 함.
+  - 카드에 "세로 영상" 표시는 하지 않음(팝업에서 세로 플레이어로 열리면 충분).
+- 썸네일 상자 `aspect-ratio: 16/9`, `object-fit: cover`, 바탕 `--c-thumb`. hqdefault(4:3, 위아래 검은 띠 포함)도 `cover`로 띠가 정확히 잘림.
+
+**2-6. 카드 구성** (카드 전체가 링크 1개 — Programmy P3의 `<a>`)
+```
+┌────────────────────┐
+│                    │  썸네일 16:9 (글자 없음)
+│ (▶)                │  ← 왼쪽 아래 12px(휴대폰 8px)에 아이콘 원 40px(32px)
+└────────────────────┘
+ 12px (휴대폰 8px)
+ RANGE ROVER - EVOQUE        ← 제목 15px 600, 최대 2줄
+ SEOUL                       ← 지역 11px 대문자 --c-text-60 (6px 위)
+ Directed by Boo GEORGE      ← note 13px --c-text-60, 1줄 (2px 위, 휴대폰 숨김)
+```
+- 지역 줄: `location` 그대로(모든 작품 동일). ~~Casting 접두어~~ — 11-30 사용자 지시로 삭제: Casting은 셋째 줄 "Korean talent casting"으로 드러남.
+- `note` 없는 작품(Chanel·Boucheron 2·Dior)은 감독 줄 없음 → 카드 높이가 조금 달라도 그리드는 위 맞춤이라 문제없음.
+- 크레딧(긴 회사 목록)은 카드에 넣지 않고 **팝업에만**.
+- 아이콘 원: `rgba(0,0,0,.55)` 바탕 + 흰 ▶(14px). Chanel은 ⤢(확대, 대각선 화살표 2개). `aria-hidden`.
+- `pending` 작품(S24 One UI 6)은 화면상 차이 없음.
+
+**2-7. 브랜드 이름 띠 (`#clients`)**
+- 전체 폭 `--c-surface` 띠, 위아래 56px(휴대폰 40px), 가운데 정렬, 최대 폭 1100px.
+- 위에 라벨 "Brands we've worked with"(11px 대문자 `--c-text-50`, 확인 필요 ③), 아래 브랜드 이름을 `·`(`--c-text-50`, 좌우 14px/휴대폰 8px)로 이어 여러 줄로 감김. 이름 하나는 줄바꿈 안 함.
+- 목록 = `works.json`의 `brand` 처음 나온 순서, 중복 제거 → 현재 16개: CHANEL, LAND ROVER, HERMÈS, BOUCHERON, RALPH LAUREN, DIOR, COS, NIKE, BUDWEISER, SAMSUNG, CENTRUM, SHINSEGAE, KIA, SAMYANG, ASIANA AIRLINES, MALTO.
+- 흐르는 띠(마키) 안 씀 — 움직임 최소, 16개는 한눈에 읽힘.
+
+**2-8. Contact (`#contact`) + 푸터**
+- 제목 `CONTACT` = WORK와 같은 `h2` 스타일, 왼쪽 정렬(현재 가운데 큰 가는 글씨에서 변경 — 1-2 이유).
+- 담당자 카드 2개: PC 2열(사이 24px), ≤768 1열. 카드 = `--c-surface` 바탕, 안쪽 32px(휴대폰 24px), **선·그림자 없음**. 이름 → 직함(`--c-text-60`, 아래 20px) → 라벨/값 줄(라벨 폭 6.5em).
+  - 전화·메일은 링크(`tel:`·`mailto:`). Jonathan 전화 2개는 각각 링크. 휴대폰(≤768)에서는 라벨 위·값 아래로 쌓는다: **라벨-값 사이 4px, 항목 사이 16px, 줄 높이 1.5**(값 24px). 라벨의 `flex: 0 0 6.5em`은 세로 배치에서 높이(78px)로 바뀌므로 휴대폰에서는 `flex: none`. **터치 영역 44px은 링크 줄 높이를 키우지 말고** 링크에 투명 확장 영역(위아래 10px, `::after`)을 얹어 확보 — 줄 간격은 그대로. (라벨을 값 왼쪽 한 줄로 두는 안은 390px에서 값 칸이 약 220px라 Jonathan 전화 2개가 줄바꿈되어 채택 안 함.)
+  - 정보 내용은 현재 그대로(개인 gmail·휴대폰).
+- 사무실 사진 3장: 카드 아래 24px, 기존 `office.css`의 `.office-grid--3` 그대로(4:3, 사이 0.4rem, ≤768 1열). office.css는 films와 공용이라 **고치지 않음** — 간격 차이가 필요하면 mcglobal.css에서 덮어씀.
+- 아랫줄(사진 아래 64px, 휴대폰 40px): 왼쪽 "MC Global is the commercial production service of **MereCinema, Inc.**"(링크 → `index.html`, 같은 탭, 밑줄 1px) / 오른쪽 © (`partials/copyright.html`). 13px `--c-text-50`. 휴대폰은 위아래로.
+- 현재 `.contact-section { min-height: 100vh }` 삭제(내용 높이만큼).
+
+### 3. 팝업 (`<dialog>`, 영상·Chanel 이미지 공용)
+
+**화면 그림 — 데스크톱**
+```
+┌──────────────────────────────────────────────────────────────────┐
+│ (뒤 페이지 92% 검게)                                          (✕) │ ✕ 48px 원, 위·오른쪽 16px
+│                                                                  │
+│ (‹)     ┌────────────────────────────────────────────┐      (›)  │ ‹ › 48px 원, 좌우 24px, 세로 가운데
+│         │                                            │           │
+│         │        YouTube 플레이어 16:9 (최대 1280)      │           │
+│         │                                            │           │
+│         └────────────────────────────────────────────┘           │
+│          HERMÈS TWILLY - EAU POIVRÉE                      3 / 36  │ 영상 아래 20px
+│          Directed by Arnaud UYTTENHOVE                            │
+│          HERMÈS / Publicis EtNous / Cavia Paris / Keystone Films  │
+│          SEOUL                                                    │
+└──────────────────────────────────────────────────────────────────┘
+세로 영상: 플레이어 9:16(높이 = 화면 높이 − 220px), 정보 폭 320~480px, 가운데
+```
+**휴대폰(≤768)**
+```
+┌──────────────────────────┐
+│                      (✕) │ 56px 윗줄
+│┌────────────────────────┐│
+││ 플레이어 16:9 (폭 가득)  ││ 세로 영상은 높이 = 화면 − 56 − 72 − 150px
+│└────────────────────────┘│
+│ 제목 / 감독 / 크레딧 / 지역 │ 좌우 16px
+│                          │
+│ (‹)       3 / 36     (›) │ 아래 고정 72px
+└──────────────────────────┘
+```
+- 크기: 가로 영상 폭 = `min(1280px, 100vw − 192px, (100dvh − 220px) × 16/9)`. 세로 영상 폭 = `min((100dvh − 220px) × 9/16, 100vw − 32px)`. 220px = 위 버튼 여백 + 아래 작품 정보 자리.
+- 플레이어 상자 바탕 `#000`, 모서리 0. Chanel은 같은 상자(16:9)에 `<img>` `object-fit: contain`, 두 손가락 확대 허용.
+- 작품 정보: **영상 밖, 아래**. 제목(18px 600) + 오른쪽 "현재 / 필터 결과 수"(12px `--c-text-50`), 감독(`--c-text-80`), 크레딧(`--c-text-60`), 지역 캡션(카드와 같은 규칙 — 접두어 없음).
+- 닫기 ✕: 48px 원(투명, 호버 `rgba(255,255,255,.1)`), `aria-label="Close"`. Esc. **PC는 어두운 배경 클릭으로도 닫힘, 휴대폰은 안 닫힘**(스크롤하다 잘못 닫히지 않게).
+- 이전/다음 ‹ ›: 48px 원 `rgba(255,255,255,.06)` → 호버 `.16`. 키보드 ←/→. 필터 결과 안에서 순환.
+- 배경: `::backdrop` `rgba(0,0,0,.92)`. 휴대폰은 팝업 자체를 `#000` 전체 화면(배경이 안 보이게).
+- 열려 있는 동안 뒤 페이지 스크롤 잠금(`html:has(dialog[open]) { overflow: hidden }` 또는 JS — Programmy).
+- 로딩 중: 플레이어 상자는 검정. Programmy 참고 — 가능하면 iframe 뒤에 그 작품 썸네일을 깔아 두면 빈 검정 시간이 덜 어색함(선택).
+
+### 4. 상호작용·모션
+
+| 대상 | 동작 | 속도·이징 | 움직임 줄이기 설정 |
+|---|---|---|---|
+| 썸네일 호버 (마우스 기기만, `@media (hover: hover)`) | 밝기 `brightness(.88)` → `1`, 크기 `scale(1.03)`(상자 밖으로 안 넘침), 아이콘 `opacity .85 → 1` | .4s `--ease` | 크기 변화 없음, 밝기만 |
+| 카드 누름(`:active`) | 밝기 `.75` | 즉시 | 같음 |
+| 필터 전환 | 카드 숨김/표시는 즉시, 그리드 전체가 `opacity 0 → 1` | .2s ease-out | 없음(즉시) |
+| 필터 칩 상태 | 색·테두리·바탕 전환 | .2s ease | 같음 |
+| 팝업 열기 | `opacity 0→1` + `scale(.98→1)` | .2s ease-out | 없음 |
+| 팝업 닫기 | 즉시(iframe 제거로 소리 정지) | — | — |
+| 헤더 바탕 | 투명 → 검정 90% | .3s ease(현재 그대로) | 같음 |
+| 메뉴 클릭 이동 | 부드러운 스크롤 | 브라우저 기본 | `scroll-behavior` 끔 |
+
+- 키보드: Tab 순서 = 메뉴 → 필터 4개 → 카드(순서대로) → 연락처 링크 → 푸터 링크. 카드 포커스 = 카드 전체 흰 링(offset 4px). 팝업 안 Tab은 ✕ · ‹ · 플레이어 · › 안에서만(`showModal` 기본), 닫으면 누른 카드로 돌아감.
+
+### 5. 반응형 규칙 요약·접근성
+
+| 폭 | 헤더 | 첫 화면 | 서비스 | 그리드 | Contact | 팝업 |
+|---|---|---|---|---|---|---|
+| >1024 | 80px | 3컷 2.4:1, 문장 가운데 | 3칸 | 3열 | 카드 2열·사진 3열 | 가운데 상자 + 양옆 화살표 |
+| 769~1024 | 80px | 같음 | 1칸 | 3열 | 같음 | 같음 |
+| 481~768 | 64px, 메뉴 12px | 3컷 2.4:1 | 1칸 | 2열, 감독 줄 숨김 | 카드·사진 1열 | 전체 화면, 화살표 아래 |
+| ≤480 | 같음 | **가운데 컷 425:534**, 문장 왼쪽 | 같음 | 2열 | 같음 | 같음 |
+
+- 390px에서 가로 넘침 0(필터 줄은 자기 안에서만 가로 스크롤).
+- 대비: 모든 글자 4.5:1 이상(최저 `--c-text-50` = 5.3:1). 선택된 칩 흰 바탕·검정 글자 21:1. 칩 테두리(.2)는 장식 — 버튼은 글자로 식별됨.
+- 터치 영역 44px 이상: 메뉴 링크, 필터 칩, 팝업 버튼(48px), 휴대폰 전화·메일 링크. 카드는 충분히 큼.
+- 대체 텍스트 규칙:
+  - 첫 화면 KV: "JUNGKOOK x CHANEL BEAUTY — shot in Seoul".
+  - **카드 썸네일: `alt=""`** — 같은 링크 안에 제목 글자가 바로 있어 화면 읽기 프로그램이 제목을 두 번 읽지 않게. 링크 이름 = 제목 + 지역 + 감독.
+  - 아이콘: `aria-hidden="true"`.
+  - 팝업: `aria-labelledby` = 팝업 제목, iframe `title` = "<작품 제목> — video", Chanel 확대 이미지 `alt` = 작품 제목.
+  - 사무실 사진: 현재 alt 그대로("MereCinema office in Seoul"), 묶음에 `aria-label="Our office in Seoul"`.
+- 필터: `role="group" aria-label="Filter work"` 안의 `<button aria-pressed>`.
+- `prefers-reduced-motion: reduce`에서 4장 표대로 움직임 끔.
+
+### 6. 에셋·성능 제약 + Programmy 구현 메모
+
+**에셋 규격**
+
+| 자산 | 쓰는 곳 | 파일 | `sizes`·속성 |
+|---|---|---|---|
+| Chanel KV | 첫 화면 | `chanel-kv-2026-640/-1280.jpg`·`chanel-kv-2026.jpg`(2560) srcset | `(max-width: 480px) 302vw, 100vw`, `fetchpriority="high"`, **lazy 아님**, `width="2560" height="1440"` |
+| Chanel KV | Chanel 카드 | 640 / 1280 srcset | 카드와 같은 sizes, lazy |
+| Chanel KV | 팝업 | 1280 / 2560 srcset | `sizes="100vw"`, 열 때만 |
+| YouTube 썸네일(maxres 있음 33편) | 카드 | `hqdefault.jpg 480w, maxresdefault.jpg 1280w` srcset | `(max-width: 768px) 50vw, (max-width: 1400px) 33vw, 450px`, `loading="lazy" decoding="async"`, `width="1280" height="720"` |
+| YouTube 썸네일(maxres 없음 — Nike 2편) | 카드 | `hqdefault.jpg` 하나 | 같음, `width="480" height="360"` |
+| 사무실 사진 | Contact | 현재 800/1600 그대로 | 현재 그대로 |
+
+- 썸네일 srcset 이유: 휴대폰 2열(약 173px)에서 1280px 이미지(약 100KB)를 36장 받을 필요 없음 → 2배 화면 휴대폰은 hq(약 25KB)를 받음. hq는 4:3(위아래 검은 띠)이지만 `cover`로 정확히 잘림.
+- 목표(Programmy P4와 같음): 페이지 열 때 YouTube iframe·스크립트 0건, 첫 화면 KV LCP 2.5초 이내(4G), 스크롤 전 전송량 1MB 이하(1440 화면: KV 2560 약 504KB + 폰트 + CSS).
+- 아이콘 ▶ ⤢ ✕ ‹ ›: 인라인 SVG 또는 CSS 한 곳 정의(36장 카드에 같은 SVG 복사가 싫으면 CSS `mask`로 한 번만) — 방식 Programmy.
+
+**Programmy 구현 메모**
+- 수정 파일: **`css/mcglobal.css`**(전면 교체), `mcglobal.html`의 헤더·정적 섹션, `tools/build.py`의 `grid` 템플릿(카드 마크업), 팝업 JS. **`css/office.css`는 고치지 않음**(films 공용).
+- 클래스 이름은 Programmy가 템플릿에 맞춰 정함. 시안 클래스(`.card`, `.thumb`, `.p-media` 등)는 예시. 값(크기·색·간격)은 이 명세와 시안 CSS가 기준.
+- `mcglobal.css`에서 삭제: `.nav-description`, `.mobile-menu-button`, `.hero-section`·`::before`, `.hero-content/title/subtitle/credits`, `.mobile-break`, `.shorts-section`, `.video-background` 전부, `.lazy-video` 스피너·`@keyframes spin`, 16:9 `@media (min/max-aspect-ratio)` 블록, `.contact-card::before`, `.contact-footer` border, `.contact-info`의 `margin-bottom: 10rem`, `.contact-section` `min-height: 100vh`.
+- 유지: reset, 스크롤바 스타일, nav 고정·`.scrolled`.
+- `<html lang="en">`, Google Fonts 굵기 `300;400;500;600`.
+- 표기 통일(Keystone Films·Galaxy S25 Ultra·Wonyoung)은 `works.json`에서 — 시안 데이터에는 미리 반영해 둠.
+- 구현 후 Designy 검수: 1440·1024·768·390 캡처 + 팝업(가로·세로·Chanel) 캡처.
+
+### 7. 시안
+- **`docs/mockup/mcglobal-redesign.html`** — 데스크톱은 그대로, 휴대폰은 오른쪽 아래 "휴대폰 390px로 보기"(같은 파일을 390×844 틀에 띄움).
+- 실제 데이터: `works.json` 36편 전부, 실제 YouTube 썸네일(`i.ytimg.com`), 실제 KV·사무실 사진(`../../images/`). 필터·팝업·이전/다음·Esc 동작함.
+- 시안은 한 파일(공통 헤더·푸터가 여러 페이지에 복사되는 구조 아님). 작품 목록은 시안 편의상 JS로 그림 — 실제 사이트는 build가 정적 HTML로(P1).
+
+### 8. 확인 필요 사항 (사용자)
+
+| # | 질문 | 기본안(답 없으면 이대로) | 다른 선택 |
+|---|---|---|---|
+| ① | 휴대폰 첫 화면 사진 | **가운데 컷(향수병 클로즈업)만 크게** — 인물이 잘 보임 | 3컷 전체를 작게(390px에서 높이 163px, 인물 작음) |
+| ② | 쇼츠 5편 카드 모양 | **다른 작품과 같은 가로 칸** — YouTube 썸네일이 세로 화면을 가운데 두고 양옆을 흐리게 채워 줌. 줄이 가지런함 | 세로(9:16) 칸으로 따로 — 줄 높이가 들쭉날쭉해지고 순서 유지가 어려움 |
+| ③ | 브랜드 띠 위 제목 | **"Brands we've worked with" 작게 표시** | 제목 없이 이름만 |
+
+
+> **11-30 코디네이터 메모:** ① 'Brands we've worked with' 띠는 글로벌 인지도 순(data/works.json `brand_order`). ② 필터 옆 숫자 삭제. ③ 작품 정렬 순서는 Marketty 검토 중(docs/specs/2026-11-30-mcglobal-order-review.md).
+
+> **11-30 코디네이터 메모(작품 순서):** Marketty 권장 순서 적용(사용자 승인), 둘째 줄 첫 칸 Bibigo, COS SS26은 2026 작품이라 3줄로 올리고 Dior(2021)는 8줄로. 작품 연도 출처 = `/Volumes/HMH&MC Global Backup/MC Global/01 국내·02 해외`(연도별 폴더). data/works.json 순서 변경, 시안 목록은 works.json에서 다시 생성.
+
+> **11-30 코디네이터 메모(썸네일 크기):** 와이드(시네마스코프) 영상 7편은 YouTube 썸네일 안에 검은 띠가 있어 작게 보였음 → 띠 높이를 재서 data/works.json `thumb_zoom`(1.07~1.33)로 확대해 띠를 잘라 모든 카드가 같은 크기로 보이게 함. 구현 때 build 템플릿이 `style="--z:<thumb_zoom>"`을 넣고 CSS는 `transform: scale(var(--z,1))`(호버는 ×1.03). Budweiser는 띠가 아니라 어두운 장면이라 제외.
+
+> **11-30 코디네이터 메모(카드 표기):** Casting 작품도 카드 둘째 줄은 촬영지만(예: "South Africa"). "Casting ·" 접두어 삭제 — 셋째 줄 "Korean talent casting"으로 충분(사용자 지시).

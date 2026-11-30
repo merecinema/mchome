@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[MOCKUP] MC Global — Production Service in Seoul & Worldwide</title>
+<!--
+  디자인 시안 (Designy, 2026-11-30) — 기획서 docs/specs/2026-11-30-mcglobal-redesign.md "디자인 명세 (Designy)"
+  - 사이트 파일이 아님. 배포 제외 경로(docs/). 실제 구현은 css/mcglobal.css + tools/build.py grid 템플릿(Programmy).
+  - 작품 목록은 시안 편의상 아래 JS 배열로 그림(실제는 build가 정적 HTML 생성). 데이터 = data/works.json 38편 그대로.
+  - 영상 재생 확인: 파일을 직접 열면(file://) YouTube가 재생을 막을 수 있음 →
+    MChome 폴더에서 `python3 -m http.server 8000` 후 http://localhost:8000/docs/mockup/mcglobal-redesign.html
+-->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 토큰 (명세 1장) ===== */
+:root {
+  --c-bg: #000;
+  --c-surface: #0a0a0a;          /* films.css --color-black-alt 재사용: 브랜드 띠·담당자 카드 */
+  --c-thumb: #111;               /* 썸네일 로딩 자리 */
+  --c-text: #fff;
+  --c-text-80: rgba(255,255,255,.8);
+  --c-text-60: rgba(255,255,255,.6);
+  --c-text-50: rgba(255,255,255,.5);   /* 글자 최저 밝기(대비 5.3:1) */
+  --c-line: rgba(255,255,255,.2);      /* 1px 테두리(필터 칩)만 */
+  --c-backdrop: rgba(0,0,0,.92);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-logo: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --container: 1400px;
+  --pad: 32px;
+  --nav-h: 80px;
+  --gap-x: 24px;
+  --gap-y: 40px;
+  --section-y: 96px;
+  --ease: cubic-bezier(.2,.6,.2,1);
+}
+@media (max-width: 1024px) { :root { --gap-x: 16px; --gap-y: 32px; } }
+@media (max-width: 768px)  { :root { --pad: 16px; --nav-h: 64px; --gap-x: 12px; --gap-y: 28px; --section-y: 64px; } }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+html:has(dialog[open]) { overflow: hidden; }
+body { font-family: var(--font); background: var(--c-bg); color: var(--c-text); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }   /* 사방 같은 포커스 링 — 강조선 아님(명세 1-6) */
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--pad); }
+#work, #contact { scroll-margin-top: var(--nav-h); }
+
+/* ===== 헤더 ===== */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 100; transition: background-color .3s ease; }
+.nav.scrolled { background: rgba(0,0,0,.9); backdrop-filter: blur(10px); }
+.nav-inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: var(--font-logo); font-size: 1.5rem; font-weight: 700; letter-spacing: .03em; transition: opacity .3s ease; }
+.logo:hover { opacity: .8; }
+.menu { display: flex; gap: 40px; list-style: none; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; transition: color .3s ease; }
+.menu a:hover { color: #999; }
+@media (max-width: 768px) {
+  .logo { font-size: 1.25rem; }
+  .menu { gap: 20px; }
+  .menu a { font-size: .75rem; }
+}
+
+/* ===== 첫 화면 ===== */
+.intro { padding-top: var(--nav-h); }
+.intro-media { position: relative; width: min(100%, calc((100svh - var(--nav-h) - 160px) * 2.4)); margin: 0 auto; aspect-ratio: 2.4 / 1; overflow: hidden; background: #000; }  /* 낮은 화면에서도 문장이 첫 화면 안에 */
+.intro-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }  /* 이미지 속 위아래 검정 띠를 잘라내고 3컷만 */
+.intro-line { padding: 48px var(--pad) 64px; text-align: center; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.3; }
+@media (max-width: 768px) { .intro-line { padding: 24px var(--pad) 40px; } }
+@media (max-width: 480px) {
+  /* 휴대폰: 가운데 컷만 (4:5에 가까운 425:534) */
+  .intro-media { width: 100%; aspect-ratio: 425 / 534; }
+  .intro-media img { position: absolute; left: 50%; top: 50%; width: 301.2%; max-width: none; height: auto; transform: translate(-50%, -50%); object-fit: initial; }
+  .intro-line { text-align: left; }
+}
+
+/* ===== 서비스 3줄 ===== */
+.services { padding: 32px 0 var(--section-y); }
+.services ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.svc-name { font-size: .8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+.svc-desc { font-size: .9375rem; font-weight: 300; color: var(--c-text-80); line-height: 1.6; max-width: 36ch; }
+@media (max-width: 1024px) { .services ul { grid-template-columns: 1fr; gap: 24px; } .svc-desc { max-width: 60ch; } }
+
+/* ===== 작품: 제목 + 필터 ===== */
+.section-title { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; text-transform: uppercase; letter-spacing: -.02em; line-height: 1; }
+.work-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.filters { display: flex; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--c-line); background: transparent; color: var(--c-text-80); font: 500 .8125rem/1 var(--font); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; white-space: nowrap; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
+.chip .n { font-weight: 400; color: var(--c-text-50); letter-spacing: 0; }
+.chip:hover { color: #fff; border-color: rgba(255,255,255,.5); }
+.chip[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+.chip[aria-pressed="true"] .n { color: rgba(0,0,0,.6); }
+@media (max-width: 768px) {
+  .work-head { flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 20px; }
+  .filters { overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { padding: 0 14px; font-size: .75rem; }
+}
+
+/* ===== 작품 그리드·카드 ===== */
+.work { padding-bottom: var(--section-y); }
+.grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-y) var(--gap-x); }
+@media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+.grid.fade { animation: fade .2s ease-out; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.card { display: block; }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--c-thumb); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); filter: brightness(.88); transition: transform .4s var(--ease), filter .4s var(--ease); }
+.icon { position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; opacity: .85; transition: opacity .2s ease; }
+.icon svg { width: 14px; height: 14px; fill: #fff; }
+.card-text { display: block; margin-top: 12px; }
+.card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9375rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.card-meta { display: block; margin-top: 6px; font-size: .6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-60); }
+.card-note { display: block; margin-top: 2px; font-size: .8125rem; color: var(--c-text-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) {
+  .card:hover .thumb img { transform: scale(calc(var(--z, 1) * 1.03)); filter: brightness(1); }
+  .card:hover .icon { opacity: 1; }
+}
+.card:active .thumb img { filter: brightness(.75); }
+.card:focus-visible { outline-offset: 4px; }
+@media (max-width: 768px) {
+  .icon { left: 8px; bottom: 8px; width: 32px; height: 32px; }
+  .icon svg { width: 12px; height: 12px; }
+  .card-text { margin-top: 8px; }
+  .card-title { font-size: .8125rem; }
+  .card-meta { font-size: .625rem; margin-top: 4px; }
+  .card-note { display: none; }
+}
+
+/* ===== 브랜드 이름 띠 ===== */
+.clients { background: var(--c-surface); padding: 56px 0; text-align: center; }
+.clients-label { font-size: .6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--c-text-50); margin-bottom: 16px; }
+.clients-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; max-width: 1100px; margin: 0 auto; }
+.clients-list li { font-size: .9375rem; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--c-text-80); white-space: nowrap; }
+.clients-list li + li::before { content: "·"; margin: 0 14px; color: var(--c-text-50); }
+@media (max-width: 768px) { .clients { padding: 40px 0; } .clients-list li { font-size: .75rem; } .clients-list li + li::before { margin: 0 8px; } }
+
+/* ===== Contact ===== */
+.contact { padding: var(--section-y) 0 48px; }
+.contact .section-title { margin-bottom: 40px; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.person { background: var(--c-surface); padding: 32px; }
+.person-name { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.person-role { color: var(--c-text-60); font-size: .875rem; margin: 4px 0 20px; }
+.row { display: flex; gap: 12px; align-items: baseline; font-size: 1rem; font-weight: 300; line-height: 1.9; }
+.row dt { flex: 0 0 6.5em; font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-50); }
+.row dd a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.row dd a:hover { text-decoration: underline; }
+.office { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: 24px; align-items: start; }
+.office img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; font-size: .8125rem; font-weight: 300; color: var(--c-text-50); }
+.foot a { color: var(--c-text-80); text-underline-offset: 3px; text-decoration: underline; text-decoration-thickness: 1px; }
+.foot a:hover { color: #fff; }
+@media (max-width: 768px) {
+  .people, .office { grid-template-columns: 1fr; }
+  .person { padding: 24px; }
+  .row { flex-direction: column; align-items: flex-start; gap: 4px; line-height: 1.5; }
+  .row + .row { margin-top: 16px; }
+  .row dt { flex: none; line-height: 1.5; }  /* 세로 배치에서 6.5em(78px)이 '높이'로 바뀌던 문제 */
+  .row dd a { position: relative; }
+  .row dd a::after { content: ""; position: absolute; inset: -10px 0; }  /* 24px 줄 + 위아래 10px = 터치 44px, 줄 높이는 그대로 */
+  .foot { flex-direction: column; margin-top: 40px; }
+}
+
+/* ===== 팝업 (명세 3장) ===== */
+.player { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: transparent; color: #fff; }
+.player::backdrop { background: var(--c-backdrop); }
+.player[open] { display: grid; place-items: center; }
+@media (prefers-reduced-motion: no-preference) { .player[open] .p-body { animation: pop .2s ease-out; } }
+@keyframes pop { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+.p-body { --mw: min(1280px, calc(100vw - 192px), calc((100dvh - 220px) * 16 / 9)); width: var(--mw); }
+.p-body.vertical { --vw: min(calc((100dvh - 220px) * 9 / 16), calc(100vw - 32px)); width: clamp(320px, var(--vw), 480px); }
+.p-media { position: relative; width: var(--mw); aspect-ratio: 16 / 9; background: #000; margin: 0 auto; }
+.p-body.vertical .p-media { width: var(--vw); aspect-ratio: 9 / 16; }
+.p-media iframe, .p-media img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+.p-info { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; margin-top: 20px; }
+.p-title { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.p-count { font-size: .75rem; color: var(--c-text-50); align-self: start; padding-top: 4px; font-variant-numeric: tabular-nums; }
+.p-note { grid-column: 1 / -1; font-size: .875rem; color: var(--c-text-80); }
+.p-credits { grid-column: 1 / -1; font-size: .8125rem; color: var(--c-text-60); }
+.p-meta { grid-column: 1 / -1; font-size: .6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-60); margin-top: 6px; }
+.p-btn { position: fixed; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.06); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease; }
+.p-btn:hover { background: rgba(255,255,255,.16); }
+.p-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.75; }
+.p-close { top: 16px; right: 16px; background: transparent; }
+.p-close:hover { background: rgba(255,255,255,.1); }
+.p-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+.p-next { right: 24px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 768px) {
+  .player { background: #000; }
+  .player[open] { display: flex; flex-direction: column; justify-content: flex-start; padding: 56px 0 72px; overflow-y: auto; }
+  .p-body { --mw: 100vw; width: 100vw; }
+  .p-body.vertical { --vw: min(calc((100dvh - 56px - 72px - 150px) * 9 / 16), 100vw); width: 100vw; }
+  .p-info { padding: 0 var(--pad); }
+  .p-close { top: 4px; right: 4px; }
+  .p-prev, .p-next { top: auto; bottom: 12px; transform: none; }
+  .p-prev { left: 16px; } .p-next { right: 16px; }
+}
+
+/* ===== 시안 보기 도구 (사이트에 넣지 않음) ===== */
+.mock-tools { position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; gap: 4px; padding: 4px; background: #333; border-radius: 6px; font: 500 12px/1 var(--font); }
+.mock-tools button { border: 0; padding: 8px 10px; border-radius: 4px; background: transparent; color: #ddd; cursor: pointer; font: inherit; }
+.mock-tools button:hover { background: #555; }
+.mock-frame { position: fixed; inset: 0; z-index: 200; background: #3a3a3a; display: none; place-items: center; }
+.mock-frame.on { display: grid; }
+.mock-frame iframe { width: 390px; height: min(844px, calc(100vh - 60px)); border: 0; background: #000; }
+.mock-frame p { position: absolute; top: 10px; left: 0; right: 0; text-align: center; color: #ccc; font: 12px var(--font); }
+.mock-frame button { position: absolute; top: 8px; right: 12px; }
+.in-frame .mock-tools { display: none; }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="navbar" aria-label="Main">
+  <div class="container nav-inner">
+    <a class="logo" href="#top">MC GLOBAL</a>
+    <ul class="menu">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="intro" aria-label="Introduction">
+    <div class="intro-media">
+      <img src="../../images/chanel-kv-2026-1280.jpg"
+           srcset="../../images/chanel-kv-2026-640.jpg 640w, ../../images/chanel-kv-2026-1280.jpg 1280w, ../../images/chanel-kv-2026.jpg 2560w"
+           sizes="(max-width: 480px) 302vw, 100vw" width="2560" height="1440" fetchpriority="high"
+           alt="JUNGKOOK x CHANEL BEAUTY — shot in Seoul">
+    </div>
+    <h1 class="intro-line">Seoul-Based Production Service, Driving Global Campaigns.</h1>
+  </section>
+
+  <section class="services" aria-label="Services">
+    <div class="container">
+      <ul>
+        <li><p class="svc-name">Seoul Production Service</p><p class="svc-desc">Crew, locations, permits and logistics for international shoots in South Korea.</p></li>
+        <li><p class="svc-name">Global Line Production</p><p class="svc-desc">Line producing for Korean brands and agencies shooting abroad — budget, schedule and crew, with trusted local partners.</p></li>
+        <li><p class="svc-name">Korean Talent Casting</p><p class="svc-desc">Korean cast for productions shooting anywhere in the world.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="container">
+      <div class="work-head">
+        <h2 class="section-title" id="work-title">Work</h2>
+        <div class="filters" role="group" aria-label="Filter work">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-f="seoul" aria-pressed="false">Seoul</button>
+          <button class="chip" type="button" data-f="worldwide" aria-pressed="false">Worldwide</button>
+          <button class="chip" type="button" data-f="casting" aria-pressed="false">Casting</button>
+        </div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </div>
+  </section>
+
+  <section class="clients" aria-labelledby="clients-label">
+    <div class="container">
+      <p class="clients-label" id="clients-label">Brands we've worked with</p>
+      <ul class="clients-list" id="clients"></ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <div class="people">
+        <div class="person">
+          <p class="person-name">Logos HA</p>
+          <p class="person-role">Executive Producer</p>
+          <dl>
+            <div class="row"><dt>Languages</dt><dd>Korean / English / French</dd></div>
+            <div class="row"><dt>Mob.</dt><dd><a href="tel:+821037827769">+82 10 3782 7769</a></dd></div>
+            <div class="row"><dt>Email</dt><dd><a href="mailto:logos.ha37@gmail.com">logos.ha37@gmail.com</a></dd></div>
+          </dl>
+        </div>
+        <div class="person">
+          <p class="person-name">K. Jonathan PARK</p>
+          <p class="person-role">Executive Producer</p>
+          <dl>
+            <div class="row"><dt>Languages</dt><dd>Korean / English</dd></div>
+            <div class="row"><dt>Mob.</dt><dd><a href="tel:+821067421195">+82 10 6742 1195</a> / <a href="tel:+19497759980">+1 949 775 9980</a></dd></div>
+            <div class="row"><dt>Email</dt><dd><a href="mailto:k.jonathan.park@gmail.com">k.jonathan.park@gmail.com</a></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="office" aria-label="Our office in Seoul">
+        <img src="../../images/Office01-800.jpg" srcset="../../images/Office01-800.jpg 800w, ../../images/Office01-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 33vw" alt="MereCinema office in Seoul" loading="lazy" decoding="async" width="800" height="600">
+        <img src="../../images/Office02-800.jpg" srcset="../../images/Office02-800.jpg 800w, ../../images/Office02-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 33vw" alt="MereCinema office in Seoul" loading="lazy" decoding="async" width="800" height="600">
+        <img src="../../images/Office03-800.jpg" srcset="../../images/Office03-800.jpg 800w, ../../images/Office03-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 33vw" alt="MereCinema office in Seoul" loading="lazy" decoding="async" width="800" height="600">
+      </div>
+      <div class="foot">
+        <p>MC Global is the commercial production service of <a href="../../index.html">MereCinema, Inc.</a></p>
+        <p>&copy; 2026 MereCinema, Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="player" id="player" aria-labelledby="p-title">
+  <button class="p-btn p-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="p-btn p-prev" type="button" aria-label="Previous work"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="p-body" id="p-body">
+    <div class="p-media" id="p-media"></div>
+    <div class="p-info">
+      <p class="p-title" id="p-title"></p>
+      <p class="p-count" id="p-count"></p>
+      <p class="p-note" id="p-note"></p>
+      <p class="p-credits" id="p-credits"></p>
+      <p class="p-meta" id="p-meta"></p>
+    </div>
+  </div>
+  <button class="p-btn p-next" type="button" aria-label="Next work"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+
+<div class="mock-tools" aria-hidden="true">
+  <button type="button" id="mock-mobile">MOCKUP · 휴대폰 390px로 보기</button>
+</div>
+<div class="mock-frame" id="mock-frame">
+  <p>390 × 844 (iPhone 14 기준) — 시안 보기 도구</p>
+  <button class="mock-tools-close" type="button" id="mock-close" style="background:#555;color:#fff;border:0;padding:8px 12px;border-radius:4px;cursor:pointer">닫기</button>
+  <iframe id="mock-iframe" title="Mobile preview"></iframe>
+</div>
+
+<script>
+/* 시안용 스크립트 — 실제 구현은 Programmy(build 정적 HTML + 팝업 JS). data/works.json 38편 그대로. */
+const W = [
+ ["JUNGKOOK x CHANEL BEAUTY", "CHANEL", "Directed by Ray YI", "CHANEL / Keystone Films", "Seoul", "seoul", "landscape", "BXXSw5SZmcw", null, 0, "../../images/jk-exclusifs-640.jpg"],
+ ["HERMÈS TWILLY - EAU POIVRÉE", "HERMÈS", "Directed by Arnaud UYTTENHOVE", "HERMÈS / Publicis EtNous / Cavia Paris / Keystone Films", "Seoul", "seoul", "landscape", "KnHxKPyN99Q"],
+ ["HYUNDAI TUCSON - The Empowered", "HYUNDAI", "Directed by Hanki GOH", "Hyundai / INNOCEAN / LOVEANDMONEY / MAMMA TEAM", "Almeria, Spain", "worldwide", "landscape", "UncMCxNtAE4"],
+ ["BIBIGO - Korea Everywhere", "BIBIGO", "Directed by Jean-François ASSELIN", "Bibigo / Rethink / cinélande / Keystone Films", "Seoul", "seoul", "landscape", "BI5cyA6le5o"],
+ ["SAMSUNG - Galaxy AI", "SAMSUNG", "Korean talent casting", "SAMSUNG / Stink Films US", "Spain", "casting", "landscape", "8GLGDYD_oKY", null, 73],
+ ["2025 KIA EV Day - Infinite Possibilities", "KIA", "Directed by Hanki GOH", "KIA / INNOCEAN / LOVEANDMONEY / Master Key", "LA, Seoul, Poland, Norway", "worldwide", "landscape", "BSgEsOn02A4", null, 0, "../../images/kia-ev-day-2025-infinite-640.jpg"],
+ ["SAMSUNG Galaxy S25 Ultra - BTS of 'We Are Ocean'", "SAMSUNG", "Directed by Janghoon KIM", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Hana Productions", "Hawaii", "worldwide", "landscape", "W9T9iw152t0"],
+ ["COS - Spring Summer 2026", "COS", "Live directed by Mathieu BRECHOIRE", "COS / Bureau Future / Keystone Films", "Seoul", "seoul", "landscape", "DV6BjAUTdxs"],
+ ["ASIANA AIRLINES - Today Paris", "ASIANA AIRLINES", "Directed by Hyunjin RAH", "ASIANA AIRLINES / TBWA / LOVEANDMONEY / Keystone Films", "Paris", "worldwide", "landscape", "9RGXG4pEseQ"],
+ ["RANGE ROVER - EVOQUE", "LAND ROVER", "Directed by Boo GEORGE", "LAND ROVER / Accenture Song / NM Productions", "Seoul", "seoul", "landscape", "MgoVhVhlhmE"],
+ ["SAMSUNG PRIVACY - The Vault", "SAMSUNG", "Directed by Hanki GOH", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Keystone Films / TF7", "Madrid", "worldwide", "landscape", "kBCJJu8drQc"],
+ ["KIA Tasman - Break the original", "KIA", "Directed by Hanki GOH", "KIA / INNOCEAN / LOVEANDMONEY / Master Key", "LA, Nevada", "worldwide", "landscape", "Oy3ltygWPL4"],
+ ["SAMSUNG VISION AI - Click to Search", "SAMSUNG", "Directed by MC JANG", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films", "Georgia", "worldwide", "landscape", "WStZl_6QavE"],
+ ["RALPH LAUREN - Polo EST.67", "RALPH LAUREN", "Directed by Fabien CONSTANT", "Ralph Lauren / Cadence Films / Keystone Films", "Seoul", "seoul", "landscape", "bblD370eL-Q"],
+ ["KIA PV5 - Ground of Innovation", "KIA", "Directed by Hanki GOH", "Kia / INNOCEAN / LOVEANDMONEY / Master Key / The Film Place", "Seoul, LA, Poland, Norway", "worldwide", "landscape", "1gp_1umxBUY", null, 0, "../../images/kia-pv5-640.jpg"],
+ ["SHINSEGAE POIRET - Journey to find myself", "SHINSEGAE", "Directed by Liukh", "SHINSEGAE / MAT / Keystone Films / TFP & Watchmen", "Poland & Swiss", "worldwide", "landscape", "Ros5vDt8_Fg"],
+ ["BOUCHERON - Quatre", "BOUCHERON", null, "Boucheron / Publicis Luxe / Keystone Films", "Seoul", "seoul", "landscape", "rQzyPnRnaFA"],
+ ["SAMSUNG PRIVACY - Security and Privacy Dashboard", "SAMSUNG", "Directed by Hanki GOH", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Keystone Films / TF7", "Barcelona", "worldwide", "landscape", "KMVCTfx4wkI"],
+ ["CENTRUM - Double up", "CENTRUM", "Korean talent casting", "CENTRUM / Publicis USA / Partizan US", "South Africa", "casting", "landscape", "sA497Z98evM"],
+ ["KIA EV9 - The first experience", "KIA", "Directed by Hanki GOH", "KIA / INNOCEAN / LOVEANDMONEY / Keystone Films", "Romania", "worldwide", "landscape", "IHcBdLgahrQ"],
+ ["NIKE SNKRS - NEWS STAND", "NIKE", "Directed by Jonah GEORGE", "NIKE SNKRS / Recess Studios / LOVEANDMONEY", "Seoul", "seoul", "landscape", "WUjwmnJE-C0", "hq", 0],
+ ["SAMSUNG Galaxy S24 - One UI 6", "SAMSUNG", "Directed by Hanki GOH", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Keystone Films / La Casa", "Argentina", "worldwide", "landscape", "v2KVHkaKhfE"],
+ ["KIA EV4 - Your Edge in Motion", "KIA", "Directed by Hanki GOH", "Kia / INNOCEAN / LOVEANDMONEY / Master Key / Boy Blue Media", "LA, Chicago", "worldwide", "landscape", "6gr44AajVEY", null, 0, "../../images/kia-ev4-edge-640.jpg"],
+ ["SAMYANG - Buldak Rider", "SAMYANG", "Directed by Hanki GOH", "SAMYANG / Cheil Worldwide / LOVEANDMONEY / Boy Blue Media", "Chicago", "worldwide", "landscape", "-Z-0QDjkjAM"],
+ ["SAMSUNG Members", "SAMSUNG", "Directed by Janghoon KIM", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / TFP", "Poland", "worldwide", "landscape", "uS5Sgbis560"],
+ ["DIOR - #CHINUP", "DIOR", null, "DIOR / Capisco / Keystone Films", "Seoul", "seoul", "landscape", "iDYXPq-bmCQ"],
+ ["MALTO - Wonyoung MV", "MALTO", "Directed by Hangyeol LEE", "MALTO / Cheil Worldwide / LOVEANDMONEY / echo Films", "Vietnam", "worldwide", "landscape", "O5rIwX4GYyU"],
+ ["2024 KIA EV Day", "KIA", "Directed by Hanki GOH", "KIA / INNOCEAN / LOVEANDMONEY / Keystone Films / TF7", "Spain", "worldwide", "landscape", "WqiTJqrwjEg"],
+ ["BUDWEISER - CHEER FOR A BEER", "BUDWEISER", "Directed by Chris FAITH", "BUDWEISER / Lucky Generals / MindsEyes", "Seoul", "seoul", "landscape", "d7bSoIiwHwQ"],
+ ["2025 KIA EV Day - Turning the Tide", "KIA", "Directed by Hanki GOH", "KIA / INNOCEAN / LOVEANDMONEY / Master Key", "LA", "worldwide", "landscape", "U4PGuw_BrNA"],
+ ["SAMSUNG VISION AI - Universal Gestures", "SAMSUNG", "Directed by MC JANG", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films", "Georgia", "worldwide", "landscape", "bgROt4ZtTZw"],
+ ["SAMSUNG VISION AI - Live Translate", "SAMSUNG", "Directed by MC JANG", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films", "Georgia", "worldwide", "landscape", "1fsLjL3uWUA"],
+ ["SAMSUNG VISION AI - Generative Wallpaper", "SAMSUNG", "Directed by MC JANG", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films", "Georgia", "worldwide", "landscape", "MGCHBwz2RG0"],
+ ["KIA EV4 - Various Thoughtful Features", "KIA", "Directed by Hanki GOH", "Kia / INNOCEAN / LOVEANDMONEY / Master Key / Boy Blue Media", "LA, Chicago", "worldwide", "landscape", "puCutr99NrM", null, 0, "../../images/kia-ev4-features-640.jpg"],
+ ["BOUCHERON - Serpent Bohème", "BOUCHERON", null, "Boucheron / Publicis Luxe / Keystone Films", "Seoul", "seoul", "landscape", "8Obn3eWaB9M"],
+ ["NIKE SNKRS - BREAK THE NEWS", "NIKE", "Directed by Jonah GEORGE", "NIKE SNKRS / Recess Studios / LOVEANDMONEY", "Seoul", "seoul", "landscape", "a9rEAsBYOVY", "hq", 0],
+ ["SAMSUNG - Bespoke AI Jet Ultra", "SAMSUNG", "Directed by Hyunjin RAH", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / ORBIS", "Italy", "worldwide", "vertical", "gGH0sxhG964"],
+ ["SAMSUNG - Bespoke AI Jet Ultra", "SAMSUNG", "Directed by Hyunjin RAH", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Keystone films", "Romania", "worldwide", "vertical", "v9MYLKkMjSU"],
+ ["SAMSUNG - Ultra Unfolds", "SAMSUNG", "Directed by Hyunjin RAH", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / CENTRAL films", "Dubai", "worldwide", "vertical", "Qn8l7pon2gg"],
+ ["SAMSUNG - Ultra Unfolds", "SAMSUNG", "Directed by Hyunjin RAH", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / CENTRAL films", "Dubai", "worldwide", "vertical", "7MuGucq3U4g"],
+ ["SAMSUNG - Ultra Unfolds", "SAMSUNG", "Directed by Hyunjin RAH", "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / CENTRAL films", "Dubai", "worldwide", "vertical", "rXKxNJEAdjI"]
+].map(a => ({title:a[0],brand:a[1],note:a[2],credits:a[3],location:a[4],cat:a[5],format:a[6],yt:a[7],q:a[8]||"maxres",start:a[9]||0,thumb:a[10]||null}));
+
+/* 와이드 영상 썸네일의 검은 띠를 잘라 같은 크기로 — data/works.json thumb_zoom */
+const THUMB_ZOOM = {"UncMCxNtAE4": 1.33, "WStZl_6QavE": 1.3, "bblD370eL-Q": 1.07, "Ros5vDt8_Fg": 1.24, "WqiTJqrwjEg": 1.33, "U4PGuw_BrNA": 1.31};
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15L20 12z"/></svg>';
+const ZOOM = '<svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2.2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const meta = w => w.location;   /* Casting은 아래 줄 "Korean talent casting"으로 이미 드러나 접두어 없음(사용자 11-30) */
+const thumb = w => w.thumb || (w.yt ? `https://i.ytimg.com/vi/${w.yt}/${w.q === "hq" ? "hqdefault" : "maxresdefault"}.jpg` : "../../images/chanel-kv-2026-640.jpg");
+
+const grid = document.getElementById("grid");
+grid.innerHTML = W.map((w, i) => `
+  <li data-cat="${w.cat}">
+    <a class="card" href="${w.yt ? "https://www.youtube.com/watch?v=" + w.yt : "../../images/chanel-kv-2026.jpg"}" data-i="${i}">
+      <span class="thumb">
+        <img src="${thumb(w)}"${THUMB_ZOOM[w.yt] ? ` style="--z:${THUMB_ZOOM[w.yt]}"` : ""} alt="" loading="lazy" decoding="async" width="${w.q === "hq" ? 480 : 1280}" height="${w.q === "hq" ? 360 : 720}">
+        <span class="icon" aria-hidden="true">${w.yt ? PLAY : ZOOM}</span>
+      </span>
+      <span class="card-text">
+        <span class="card-title">${esc(w.title)}</span>
+        <span class="card-meta">${esc(meta(w))}</span>
+        ${w.note ? `<span class="card-note">${esc(w.note)}</span>` : ""}
+      </span>
+    </a>
+  </li>`).join("");
+
+const BRANDS = ["SAMSUNG", "NIKE", "CHANEL", "HERMÈS", "DIOR", "HYUNDAI", "KIA", "BUDWEISER", "RALPH LAUREN", "LAND ROVER", "BOUCHERON", "COS", "CENTRUM", "ASIANA AIRLINES", "SHINSEGAE", "BIBIGO", "SAMYANG", "MALTO"]; /* data/works.json brand_order — 글로벌 인지도 순 */
+document.getElementById("clients").innerHTML = BRANDS.map(b => `<li>${esc(b)}</li>`).join("");
+
+/* 필터 */
+const chips = document.querySelectorAll(".chip");
+chips.forEach(c => c.addEventListener("click", () => {
+  chips.forEach(x => x.setAttribute("aria-pressed", x === c));
+  const f = c.dataset.f;
+  grid.querySelectorAll("li").forEach(li => li.hidden = !(f === "all" || li.dataset.cat === f));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { grid.classList.remove("fade"); void grid.offsetWidth; grid.classList.add("fade"); }
+}));
+
+/* 헤더 */
+const nav = document.getElementById("navbar");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 50), { passive: true });
+
+/* 팝업 */
+const dlg = document.getElementById("player"), body = document.getElementById("p-body"), media = document.getElementById("p-media");
+let cur = -1, opener = null;
+const visible = () => [...grid.querySelectorAll("li:not([hidden]) .card")].map(a => +a.dataset.i);
+function show(i) {
+  cur = i; const w = W[i], list = visible();
+  body.classList.toggle("vertical", w.format === "vertical");
+  media.innerHTML = w.yt
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&playsinline=1${w.start ? "&start=" + w.start : ""}" title="${esc(w.title)} — video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+    : `<img src="../../images/chanel-kv-2026.jpg" srcset="../../images/chanel-kv-2026-1280.jpg 1280w, ../../images/chanel-kv-2026.jpg 2560w" sizes="100vw" alt="${esc(w.title)}">`;
+  document.getElementById("p-title").textContent = w.title;
+  document.getElementById("p-note").textContent = w.note || "";
+  document.getElementById("p-credits").textContent = w.credits;
+  document.getElementById("p-meta").textContent = meta(w);
+  document.getElementById("p-count").textContent = (list.indexOf(i) + 1) + " / " + list.length;
+}
+function step(d) { const l = visible(); show(l[(l.indexOf(cur) + d + l.length) % l.length]); }
+grid.addEventListener("click", e => {
+  const a = e.target.closest(".card"); if (!a) return;
+  e.preventDefault(); opener = a; show(+a.dataset.i); dlg.showModal();
+});
+dlg.querySelector(".p-close").onclick = () => dlg.close();
+dlg.querySelector(".p-prev").onclick = () => step(-1);
+dlg.querySelector(".p-next").onclick = () => step(1);
+dlg.addEventListener("click", e => { if (e.target === dlg && matchMedia("(min-width: 769px)").matches) dlg.close(); });  /* 어두운 배경 클릭 닫기는 데스크톱만 */
+dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+dlg.addEventListener("close", () => { media.innerHTML = ""; opener && opener.focus(); });
+
+/* 시안 보기 도구 */
+if (window.self !== window.top) document.documentElement.classList.add("in-frame");
+const mf = document.getElementById("mock-frame");
+document.getElementById("mock-mobile").onclick = () => { document.getElementById("mock-iframe").src = location.href.split("#")[0]; mf.classList.add("on"); };
+document.getElementById("mock-close").onclick = () => mf.classList.remove("on");
+</script>
+</body>
+</html>

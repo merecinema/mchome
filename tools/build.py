@@ -49,6 +49,11 @@ PAGES = {
 # 원본 → 폭별 축소본(파일명-<폭>.jpg). 원본 자체가 가장 큰 웹용 버전을 겸한다.
 IMAGE_VARIANTS = {
     "images/chanel-kv-2026.jpg": (1280, 640),
+    "images/jk-exclusifs.jpg": (1280, 640),
+    "images/kia-ev-day-2025-infinite.jpg": (1280, 640),   # 2025 KIA EV Day Infinite 썸네일(원본 PNG 2862×1222 → 양옆 잘라 16:9)
+    "images/kia-pv5.jpg": (1280, 640),          # KIA PV5 썸네일(원본 PNG → 양옆 잘라 16:9)
+    "images/kia-ev4-edge.jpg": (1280, 640),     # KIA EV4 Your Edge 썸네일
+    "images/kia-ev4-features.jpg": (1280, 640), # KIA EV4 Features 썸네일
     # 사무실 사진(원본 4032px·6~7MB) — mcglobal Contact는 축소본만 쓴다(원본 직접 사용 금지)
     "images/Office01.jpg": (1600, 800),
     "images/Office02.jpg": (1600, 800),

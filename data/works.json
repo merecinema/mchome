@@ -5,30 +5,43 @@
     "필드: id(선택, 없으면 youtube 값) · title · brand(브랜드 이름 띠) · note(감독 등 한 줄, 선택) · credits · location",
     "      category(seoul|worldwide|casting) · format(landscape|vertical) · youtube(@Logosha_Seoul 채널 영상 ID, 없으면 null)",
     "      pending(선택, true = 채널 업로드 대기 — 브랜드 채널 영상을 임시 사용) · start(선택, 팝업 재생 시작 초)",
-    "      thumb(선택, 썸네일 직접 지정 — 비우면 YouTube 썸네일) · hero(선택, true = 첫 화면 이미지로 쓰는 작품, 1개만)"
+    "      thumb(선택, 썸네일 직접 지정 — 비우면 YouTube 썸네일) · hero(선택, true = 첫 화면 작품 표시, 1개만 — 첫 화면 이미지는 images/chanel-kv-2026.jpg 고정, 이 작품 썸네일과 별개)",
+    "brand_order: 'Brands we've worked with' 띠 순서(글로벌 인지도 순, 사용자 11-30) — 새 브랜드가 생기면 여기에도 추가",
+    "thumb_zoom(선택): YouTube 썸네일에 와이드 영상의 검은 띠가 들어간 작품 — 썸네일을 이 배율로 확대해 띠를 잘라 다른 카드와 같은 크기로 보이게 함(11-30, 띠 높이 측정값으로 계산)"
+  ],
+  "brand_order": [
+    "SAMSUNG",
+    "NIKE",
+    "CHANEL",
+    "HERMÈS",
+    "DIOR",
+    "HYUNDAI",
+    "KIA",
+    "BUDWEISER",
+    "RALPH LAUREN",
+    "LAND ROVER",
+    "BOUCHERON",
+    "COS",
+    "CENTRUM",
+    "ASIANA AIRLINES",
+    "SHINSEGAE",
+    "BIBIGO",
+    "SAMYANG",
+    "MALTO"
   ],
   "works": [
     {
       "id": "chanel-jungkook",
       "title": "JUNGKOOK x CHANEL BEAUTY",
       "brand": "CHANEL",
+      "note": "Directed by Ray YI",
       "credits": "CHANEL / Keystone Films",
       "location": "Seoul",
       "category": "seoul",
       "format": "landscape",
-      "youtube": null,
-      "thumb": "images/chanel-kv-2026.jpg",
+      "youtube": "BXXSw5SZmcw",
+      "thumb": "images/jk-exclusifs.jpg",
       "hero": true
-    },
-    {
-      "title": "RANGE ROVER - EVOQUE",
-      "brand": "LAND ROVER",
-      "note": "Directed by Boo GEORGE",
-      "credits": "LAND ROVER / Accenture Song / NM Productions",
-      "location": "Seoul",
-      "category": "seoul",
-      "format": "landscape",
-      "youtube": "MgoVhVhlhmE"
     },
     {
       "title": "HERMÈS TWILLY - EAU POIVRÉE",
@@ -41,81 +54,25 @@
       "youtube": "KnHxKPyN99Q"
     },
     {
-      "title": "BOUCHERON - Quatre",
-      "brand": "BOUCHERON",
-      "credits": "Boucheron / Publicis Luxe / Keystone Films",
-      "location": "Seoul",
-      "category": "seoul",
+      "title": "HYUNDAI TUCSON - The Empowered",
+      "brand": "HYUNDAI",
+      "note": "Directed by Hanki GOH",
+      "credits": "Hyundai / INNOCEAN / LOVEANDMONEY / MAMMA TEAM",
+      "location": "Almeria, Spain",
+      "category": "worldwide",
       "format": "landscape",
-      "youtube": "rQzyPnRnaFA"
+      "youtube": "UncMCxNtAE4",
+      "thumb_zoom": 1.33
     },
     {
-      "title": "BOUCHERON - Serpent Bohème",
-      "brand": "BOUCHERON",
-      "credits": "Boucheron / Publicis Luxe / Keystone Films",
+      "title": "BIBIGO - Korea Everywhere",
+      "brand": "BIBIGO",
+      "note": "Directed by Jean-François ASSELIN",
+      "credits": "Bibigo / Rethink / cinélande / Keystone Films",
       "location": "Seoul",
       "category": "seoul",
       "format": "landscape",
-      "youtube": "8Obn3eWaB9M"
-    },
-    {
-      "title": "RALPH LAUREN - Polo EST.67",
-      "brand": "RALPH LAUREN",
-      "note": "Directed by Fabien CONSTANT",
-      "credits": "Ralph Lauren / Cadence Films / Keystone Films",
-      "location": "Seoul",
-      "category": "seoul",
-      "format": "landscape",
-      "youtube": "bblD370eL-Q"
-    },
-    {
-      "title": "DIOR - #CHINUP",
-      "brand": "DIOR",
-      "credits": "DIOR / Capisco / Keystone Films",
-      "location": "Seoul",
-      "category": "seoul",
-      "format": "landscape",
-      "youtube": "iDYXPq-bmCQ"
-    },
-    {
-      "title": "COS - Spring Summer 2026",
-      "brand": "COS",
-      "note": "Live directed by Mathieu BRECHOIRE",
-      "credits": "COS / Bureau Future / Keystone Films",
-      "location": "Seoul",
-      "category": "seoul",
-      "format": "landscape",
-      "youtube": "DV6BjAUTdxs"
-    },
-    {
-      "title": "NIKE SNKRS - NEWS STAND",
-      "brand": "NIKE",
-      "note": "Directed by Jonah GEORGE",
-      "credits": "NIKE SNKRS / Recess Studios / LOVEANDMONEY",
-      "location": "Seoul",
-      "category": "seoul",
-      "format": "landscape",
-      "youtube": "WUjwmnJE-C0"
-    },
-    {
-      "title": "NIKE SNKRS - BREAK THE NEWS",
-      "brand": "NIKE",
-      "note": "Directed by Jonah GEORGE",
-      "credits": "NIKE SNKRS / Recess Studios / LOVEANDMONEY",
-      "location": "Seoul",
-      "category": "seoul",
-      "format": "landscape",
-      "youtube": "a9rEAsBYOVY"
-    },
-    {
-      "title": "BUDWEISER - CHEER FOR A BEER",
-      "brand": "BUDWEISER",
-      "note": "Directed by Chris FAITH",
-      "credits": "BUDWEISER / Lucky Generals / MindsEyes",
-      "location": "Seoul",
-      "category": "seoul",
-      "format": "landscape",
-      "youtube": "d7bSoIiwHwQ"
+      "youtube": "BI5cyA6le5o"
     },
     {
       "title": "SAMSUNG - Galaxy AI",
@@ -129,14 +86,55 @@
       "start": 73
     },
     {
-      "title": "CENTRUM - Double up",
-      "brand": "CENTRUM",
-      "note": "Korean talent casting",
-      "credits": "CENTRUM / Publicis USA / Partizan US",
-      "location": "South Africa",
-      "category": "casting",
+      "title": "2025 KIA EV Day - Infinite Possibilities",
+      "brand": "KIA",
+      "note": "Directed by Hanki GOH",
+      "credits": "KIA / INNOCEAN / LOVEANDMONEY / Master Key",
+      "location": "LA, Seoul, Poland, Norway",
+      "category": "worldwide",
       "format": "landscape",
-      "youtube": "sA497Z98evM"
+      "youtube": "BSgEsOn02A4",
+      "thumb": "images/kia-ev-day-2025-infinite.jpg"
+    },
+    {
+      "title": "SAMSUNG Galaxy S25 Ultra - BTS of 'We Are Ocean'",
+      "brand": "SAMSUNG",
+      "note": "Directed by Janghoon KIM",
+      "credits": "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Hana Productions",
+      "location": "Hawaii",
+      "category": "worldwide",
+      "format": "landscape",
+      "youtube": "W9T9iw152t0"
+    },
+    {
+      "title": "COS - Spring Summer 2026",
+      "brand": "COS",
+      "note": "Live directed by Mathieu BRECHOIRE",
+      "credits": "COS / Bureau Future / Keystone Films",
+      "location": "Seoul",
+      "category": "seoul",
+      "format": "landscape",
+      "youtube": "DV6BjAUTdxs"
+    },
+    {
+      "title": "ASIANA AIRLINES - Today Paris",
+      "brand": "ASIANA AIRLINES",
+      "note": "Directed by Hyunjin RAH",
+      "credits": "ASIANA AIRLINES / TBWA / LOVEANDMONEY / Keystone Films",
+      "location": "Paris",
+      "category": "worldwide",
+      "format": "landscape",
+      "youtube": "9RGXG4pEseQ"
+    },
+    {
+      "title": "RANGE ROVER - EVOQUE",
+      "brand": "LAND ROVER",
+      "note": "Directed by Boo GEORGE",
+      "credits": "LAND ROVER / Accenture Song / NM Productions",
+      "location": "Seoul",
+      "category": "seoul",
+      "format": "landscape",
+      "youtube": "MgoVhVhlhmE"
     },
     {
       "title": "SAMSUNG PRIVACY - The Vault",
@@ -149,6 +147,70 @@
       "youtube": "kBCJJu8drQc"
     },
     {
+      "title": "KIA Tasman - Break the original",
+      "brand": "KIA",
+      "note": "Directed by Hanki GOH",
+      "credits": "KIA / INNOCEAN / LOVEANDMONEY / Master Key",
+      "location": "LA, Nevada",
+      "category": "worldwide",
+      "format": "landscape",
+      "youtube": "Oy3ltygWPL4"
+    },
+    {
+      "title": "SAMSUNG VISION AI - Click to Search",
+      "brand": "SAMSUNG",
+      "note": "Directed by MC JANG",
+      "credits": "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films",
+      "location": "Georgia",
+      "category": "worldwide",
+      "format": "landscape",
+      "youtube": "WStZl_6QavE",
+      "thumb_zoom": 1.3
+    },
+    {
+      "title": "RALPH LAUREN - Polo EST.67",
+      "brand": "RALPH LAUREN",
+      "note": "Directed by Fabien CONSTANT",
+      "credits": "Ralph Lauren / Cadence Films / Keystone Films",
+      "location": "Seoul",
+      "category": "seoul",
+      "format": "landscape",
+      "youtube": "bblD370eL-Q",
+      "thumb_zoom": 1.07
+    },
+    {
+      "title": "KIA PV5 - Ground of Innovation",
+      "brand": "KIA",
+      "note": "Directed by Hanki GOH",
+      "credits": "Kia / INNOCEAN / LOVEANDMONEY / Master Key / The Film Place",
+      "location": "Seoul, LA, Poland, Norway",
+      "category": "worldwide",
+      "format": "landscape",
+      "youtube": "1gp_1umxBUY",
+      "id": "kia-pv5",
+      "thumb": "images/kia-pv5.jpg"
+    },
+    {
+      "title": "SHINSEGAE POIRET - Journey to find myself",
+      "brand": "SHINSEGAE",
+      "note": "Directed by Liukh",
+      "credits": "SHINSEGAE / MAT / Keystone Films / TFP & Watchmen",
+      "location": "Poland & Swiss",
+      "category": "worldwide",
+      "format": "landscape",
+      "youtube": "Ros5vDt8_Fg",
+      "thumb_zoom": 1.24
+    },
+    {
+      "title": "BOUCHERON - Quatre",
+      "brand": "BOUCHERON",
+      "credits": "Boucheron / Publicis Luxe / Keystone Films",
+      "location": "Seoul",
+      "category": "seoul",
+      "format": "landscape",
+      "youtube": "rQzyPnRnaFA"
+    },
+    {
       "title": "SAMSUNG PRIVACY - Security and Privacy Dashboard",
       "brand": "SAMSUNG",
       "note": "Directed by Hanki GOH",
@@ -157,6 +219,36 @@
       "category": "worldwide",
       "format": "landscape",
       "youtube": "KMVCTfx4wkI"
+    },
+    {
+      "title": "CENTRUM - Double up",
+      "brand": "CENTRUM",
+      "note": "Korean talent casting",
+      "credits": "CENTRUM / Publicis USA / Partizan US",
+      "location": "South Africa",
+      "category": "casting",
+      "format": "landscape",
+      "youtube": "sA497Z98evM"
+    },
+    {
+      "title": "KIA EV9 - The first experience",
+      "brand": "KIA",
+      "note": "Directed by Hanki GOH",
+      "credits": "KIA / INNOCEAN / LOVEANDMONEY / Keystone Films",
+      "location": "Romania",
+      "category": "worldwide",
+      "format": "landscape",
+      "youtube": "IHcBdLgahrQ"
+    },
+    {
+      "title": "NIKE SNKRS - NEWS STAND",
+      "brand": "NIKE",
+      "note": "Directed by Jonah GEORGE",
+      "credits": "NIKE SNKRS / Recess Studios / LOVEANDMONEY",
+      "location": "Seoul",
+      "category": "seoul",
+      "format": "landscape",
+      "youtube": "WUjwmnJE-C0"
     },
     {
       "title": "SAMSUNG Galaxy S24 - One UI 6",
@@ -170,44 +262,55 @@
       "pending": true
     },
     {
-      "title": "SHINSEGAE POIRET - Journey to find myself",
-      "brand": "SHINSEGAE",
-      "note": "Directed by Liukh",
-      "credits": "SHINSEGAE / MAT / Keystone Films / TFP & Watchmen",
-      "location": "Poland & Swiss",
-      "category": "worldwide",
-      "format": "landscape",
-      "youtube": "Ros5vDt8_Fg"
-    },
-    {
-      "title": "KIA Tasman - Break the original",
+      "title": "KIA EV4 - Your Edge in Motion",
       "brand": "KIA",
       "note": "Directed by Hanki GOH",
-      "credits": "KIA / INNOCEAN / LOVEANDMONEY / Master Key",
-      "location": "California",
+      "credits": "Kia / INNOCEAN / LOVEANDMONEY / Master Key / Boy Blue Media",
+      "location": "LA, Chicago",
       "category": "worldwide",
       "format": "landscape",
-      "youtube": "Oy3ltygWPL4"
+      "youtube": "6gr44AajVEY",
+      "id": "kia-ev4-edge",
+      "thumb": "images/kia-ev4-edge.jpg"
     },
     {
-      "title": "2025 KIA EV Day - Infinite Possibilities",
-      "brand": "KIA",
+      "title": "SAMYANG - Buldak Rider",
+      "brand": "SAMYANG",
       "note": "Directed by Hanki GOH",
-      "credits": "KIA / INNOCEAN / LOVEANDMONEY / Master Key",
-      "location": "California",
+      "credits": "SAMYANG / Cheil Worldwide / LOVEANDMONEY / Boy Blue Media",
+      "location": "Chicago",
       "category": "worldwide",
       "format": "landscape",
-      "youtube": "BSgEsOn02A4"
+      "youtube": "-Z-0QDjkjAM"
     },
     {
-      "title": "2025 KIA EV Day - Turning the Tide",
-      "brand": "KIA",
-      "note": "Directed by Hanki GOH",
-      "credits": "KIA / INNOCEAN / LOVEANDMONEY / Master Key",
-      "location": "California",
+      "title": "SAMSUNG Members",
+      "brand": "SAMSUNG",
+      "note": "Directed by Janghoon KIM",
+      "credits": "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / TFP",
+      "location": "Poland",
       "category": "worldwide",
       "format": "landscape",
-      "youtube": "U4PGuw_BrNA"
+      "youtube": "uS5Sgbis560"
+    },
+    {
+      "title": "DIOR - #CHINUP",
+      "brand": "DIOR",
+      "credits": "DIOR / Capisco / Keystone Films",
+      "location": "Seoul",
+      "category": "seoul",
+      "format": "landscape",
+      "youtube": "iDYXPq-bmCQ"
+    },
+    {
+      "title": "MALTO - Wonyoung MV",
+      "brand": "MALTO",
+      "note": "Directed by Hangyeol LEE",
+      "credits": "MALTO / Cheil Worldwide / LOVEANDMONEY / echo Films",
+      "location": "Vietnam",
+      "category": "worldwide",
+      "format": "landscape",
+      "youtube": "O5rIwX4GYyU"
     },
     {
       "title": "2024 KIA EV Day",
@@ -217,27 +320,29 @@
       "location": "Spain",
       "category": "worldwide",
       "format": "landscape",
-      "youtube": "WqiTJqrwjEg"
+      "youtube": "WqiTJqrwjEg",
+      "thumb_zoom": 1.33
     },
     {
-      "title": "KIA EV9 - The first experience",
+      "title": "BUDWEISER - CHEER FOR A BEER",
+      "brand": "BUDWEISER",
+      "note": "Directed by Chris FAITH",
+      "credits": "BUDWEISER / Lucky Generals / MindsEyes",
+      "location": "Seoul",
+      "category": "seoul",
+      "format": "landscape",
+      "youtube": "d7bSoIiwHwQ"
+    },
+    {
+      "title": "2025 KIA EV Day - Turning the Tide",
       "brand": "KIA",
       "note": "Directed by Hanki GOH",
-      "credits": "KIA / INNOCEAN / LOVEANDMONEY / Keystone Films",
-      "location": "Romania",
+      "credits": "KIA / INNOCEAN / LOVEANDMONEY / Master Key",
+      "location": "LA",
       "category": "worldwide",
       "format": "landscape",
-      "youtube": "IHcBdLgahrQ"
-    },
-    {
-      "title": "SAMSUNG VISION AI - Click to Search",
-      "brand": "SAMSUNG",
-      "note": "Directed by MC JANG",
-      "credits": "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Half Alien Films",
-      "location": "Georgia",
-      "category": "worldwide",
-      "format": "landscape",
-      "youtube": "WStZl_6QavE"
+      "youtube": "U4PGuw_BrNA",
+      "thumb_zoom": 1.31
     },
     {
       "title": "SAMSUNG VISION AI - Universal Gestures",
@@ -270,54 +375,35 @@
       "youtube": "MGCHBwz2RG0"
     },
     {
-      "title": "SAMYANG - Buldak Rider",
-      "brand": "SAMYANG",
+      "title": "KIA EV4 - Various Thoughtful Features",
+      "brand": "KIA",
       "note": "Directed by Hanki GOH",
-      "credits": "SAMYANG / Cheil Worldwide / LOVEANDMONEY / Boy Blue Media",
-      "location": "Chicago",
+      "credits": "Kia / INNOCEAN / LOVEANDMONEY / Master Key / Boy Blue Media",
+      "location": "LA, Chicago",
       "category": "worldwide",
       "format": "landscape",
-      "youtube": "-Z-0QDjkjAM"
+      "youtube": "puCutr99NrM",
+      "id": "kia-ev4-features",
+      "thumb": "images/kia-ev4-features.jpg"
     },
     {
-      "title": "SAMSUNG Members",
-      "brand": "SAMSUNG",
-      "note": "Directed by Janghoon KIM",
-      "credits": "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / TFP",
-      "location": "Poland",
-      "category": "worldwide",
+      "title": "BOUCHERON - Serpent Bohème",
+      "brand": "BOUCHERON",
+      "credits": "Boucheron / Publicis Luxe / Keystone Films",
+      "location": "Seoul",
+      "category": "seoul",
       "format": "landscape",
-      "youtube": "uS5Sgbis560"
+      "youtube": "8Obn3eWaB9M"
     },
     {
-      "title": "SAMSUNG Galaxy 25 Ultra - BTS of 'We Are Ocean'",
-      "brand": "SAMSUNG",
-      "note": "Directed by Janghoon KIM",
-      "credits": "SAMSUNG / Cheil Worldwide / LOVEANDMONEY / Hana Productions",
-      "location": "Hawaii",
-      "category": "worldwide",
+      "title": "NIKE SNKRS - BREAK THE NEWS",
+      "brand": "NIKE",
+      "note": "Directed by Jonah GEORGE",
+      "credits": "NIKE SNKRS / Recess Studios / LOVEANDMONEY",
+      "location": "Seoul",
+      "category": "seoul",
       "format": "landscape",
-      "youtube": "W9T9iw152t0"
-    },
-    {
-      "title": "ASIANA AIRLINES - Today Paris",
-      "brand": "ASIANA AIRLINES",
-      "note": "Directed by Hyunjin RAH",
-      "credits": "ASIANA AIRLINES / TBWA / LOVEANDMONEY / Keystone Films",
-      "location": "Paris",
-      "category": "worldwide",
-      "format": "landscape",
-      "youtube": "9RGXG4pEseQ"
-    },
-    {
-      "title": "MALTO - Woonyoung MV",
-      "brand": "MALTO",
-      "note": "Directed by Hangyeol LEE",
-      "credits": "MALTO / Cheil Worldwide / LOVEANDMONEY / echo Films",
-      "location": "Vietnam",
-      "category": "worldwide",
-      "format": "landscape",
-      "youtube": "O5rIwX4GYyU"
+      "youtube": "a9rEAsBYOVY"
     },
     {
       "title": "SAMSUNG - Bespoke AI Jet Ultra",

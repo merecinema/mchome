@@ -7,7 +7,7 @@
 
 | 작업 | 단계 | 문서 |
 |---|---|---|
-| mcglobal.html 전면 개편 | 기획완료 → **공통 구조 결정완료(Programmy)** → **Designy 디자인 명세 대기** → Programmy | `docs/specs/2026-11-30-mcglobal-redesign.md` (맨 끝 "Programmy 결정") |
+| mcglobal.html 전면 개편 | 기획완료 → 공통 구조 결정완료(Programmy) → **디자인완료(Designy, 11-30)** → 사용자 확인 3건 → Programmy 구현 | `docs/specs/2026-11-30-mcglobal-redesign.md` (맨 끝 "디자인 명세 (Designy)"), 시안 `docs/mockup/mcglobal-redesign.html` — **문서·시안에만 있음, 사이트 미반영** |
 
 - 배포 = **Cloudflare Pages**(프로젝트 `mchome`, `main` 푸시 → 저장소 루트 그대로 공개). `.htaccess`는 쓰이지 않음.
 - 구조 전환 완료(공개 화면 불변 — 캡처 1440·390 5페이지 픽셀 동일): 작품 원본 `data/works.json` → `tools/build.py`, 공통 `partials/head.html`·`copyright.html`, 점검 `tools/check.py`, 배포 제외 `functions/_middleware.js` + `_routes.json`.
@@ -41,11 +41,14 @@
 2. 저장소 옛 mp4 이력(`.git` 592MB) 정리 여부 — 강제 푸시 필요, 권장: 그대로
 3. 없는 주소가 200 + 홈 화면 → `404.html` 만들지
 4. 미사용 `images/favicon_HA.svg` 삭제 여부
+5. (Designy 11-30) 휴대폰 첫 화면 = 가운데 컷만(기본) / 3컷 전체 축소
+6. (Designy 11-30) 쇼츠 5편 = 다른 작품과 같은 16:9 칸(기본) / 세로 칸 따로
+7. (Designy 11-30) 브랜드 띠 제목 "Brands we've worked with" 표시(기본) / 이름만
 
 - 사용자 할 일: **채널 업로드 대기 1편** — Galaxy S24 One UI 6(`v2KVHkaKhfE`, Samsung UK). 올리면 ID 교체 + `pending` 삭제.
 
 ## 5. 다음 할 일
 
 1. 코디네이터·사용자: 구조 커밋 푸시 → `check.py --live` 확인 → docs/ 커밋
-2. Designy: 디자인 명세(카드 1개·팝업·필터·첫 화면·쇼츠 세로 비율) — 기획서 "Programmy 결정 > Designy에게"
-3. Programmy: `grid` 템플릿·팝업 JS 구현, 구 자동 재생 JS·CSS 삭제
+2. ~~Designy: 디자인 명세~~ 완료(11-30) — 사용자: 시안 보고 4장 5~7번 답변
+3. Programmy: 디자인 명세대로 `css/mcglobal.css` 전면 교체, `grid` 템플릿·팝업 JS 구현, 구 자동 재생 JS·CSS 삭제 → Designy 검수(1440·1024·768·390 + 팝업)
