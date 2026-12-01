@@ -398,7 +398,7 @@ def film_card(f, variant, sizes):
          '  <a class="film" href="%s"%s>' % (attr(film_href(f)), film_link_data(f)),
          '    ' + poster_html(f, sizes)]
     if variant == "a":   # 구획마다 01부터 — 번호는 CSS 카운터
-        L.append('    <span class="film-line"><span class="film-no" aria-hidden="true"></span><span class="film-title">%s</span></span>' % esc(f["title"]))
+        L.append('    <span class="film-line"><span class="film-title">%s</span></span>' % esc(f["title"]))
     else:
         L.append('    <span class="film-title">%s</span>' % esc(f["title"]))
     L.append('    <span class="film-ko" lang="ko">%s</span>' % esc(f["title_ko"]))
