@@ -36,6 +36,7 @@
     "Editing",
     "Music",
     "Sound",
+    "Sound Design",
     "Costume",
     "Make-up & Hair",
     "VFX",
@@ -327,7 +328,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
-          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yunseok", "ko": "남윤석"}, {"en": "BANG Hansol", "ko": "방한솔"}]},
+          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yunseok", "ko": "남윤석"}]},
           {"role": "Co-producer", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
           {"role": "Line Producer", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
           {"role": "Director of Photography", "names": [{"en": "KIM Jihyun", "ko": "김지현"}]},
@@ -536,11 +537,10 @@
             "role": "Sound",
             "names": [
                       {"en": "JEONG Jongho", "ko": "정종호"},
-                      {"en": "GWAK Ginam", "ko": "곽기남"},
-                      {"en": "LEE Ingyu", "ko": "이인규", "org": "C-47 Post Studio"},
-                      {"en": "SUNG Yoonyong", "ko": "성윤용", "org": "C-47 Post Studio"}
+                      {"en": "GWAK Ginam", "ko": "곽기남"}
                     ]
           },
+          {"role": "Sound Design", "names": [{"en": "LEE Ingyu", "ko": "이인규", "org": "C-47 Post Studio"}, {"en": "SUNG Yoonyong", "ko": "성윤용", "org": "C-47 Post Studio"}]},
           {"role": "Costume", "names": [{"en": "JEONG Jinju", "ko": "정진주"}]},
           {"role": "Make-up & Hair", "names": [{"en": "JANG Eunjung", "ko": "장은정"}]},
           {"role": "VFX", "names": [{"en": "KIM Sanghyeuk", "ko": "김상혁", "org": "윈윈픽쳐스"}]}
