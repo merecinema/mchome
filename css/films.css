@@ -12,7 +12,7 @@
   --a-ink: #141311;
   --a-ink-70: #4A4740;
   --a-ink-55: #6B675E;      /* 글자 최저 밝기 — 종이(#EFEBE3) 위에서만 */
-  --a-accent: #8A2A1E;      /* 구획 번호·카드 번호·편수·차기작 라벨(Ongoing Project)·링크 호버 5곳만 */
+  --a-accent: #8A2A1E;      /* 구획 번호·편수·차기작 라벨(Ongoing Project)·링크 호버·작품 제목 호버 5곳만 */
   --a-frame: rgba(20,19,17,.12);
   --a-serif: 'Newsreader', 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
   --a-serif-ko: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
@@ -163,13 +163,13 @@ main [lang="ko"] { font-style: normal; font-synthesis: none; }   /* 한글 기�
 .poster img { width: 100%; height: 100%; object-fit: cover; }
 .poster-wide { aspect-ratio: 16 / 9; }
 .film-line { display: block; margin-top: 16px; }   /* 작품 번호(01·02…) 삭제 — 사용자 12-02 */
-.film-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 22px; font-weight: 400; line-height: 1.15; letter-spacing: -.005em; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.film-title { transition: color .2s ease; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 22px; font-weight: 400; line-height: 1.15; letter-spacing: -.005em; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .film-ko { display: block; margin-top: 4px; font-family: var(--a-serif-ko); font-size: 15px; line-height: 1.45; color: var(--a-ink-70); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .film-meta { display: block; margin-top: 8px; font-family: var(--a-sans); font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; color: var(--a-ink-55); }
 @media (min-width: 769px) { .sec-list > li:first-child .film-title { font-size: 30px; line-height: 1.12; letter-spacing: -.01em; } }
-@media (hover: hover) { .film:hover .film-title { text-decoration-line: underline; } }
+@media (hover: hover) { .film:hover .film-title { text-decoration-line: underline; color: var(--a-accent); } }   /* 카드 번호 대신 강조색 포인트(Designy 12-02) */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .film:hover .poster { transform: translateY(-6px); } }
-@media (prefers-reduced-motion: reduce) { .poster { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .poster, .film-title { transition: none; } }
 .film:active .poster img { opacity: .85; }
 @media (max-width: 768px) {
   .film-line { margin-top: 10px; }
