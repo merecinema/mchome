@@ -750,7 +750,12 @@
       "mc_roles": ["production"],
       "director": [{"en": "HA Minho", "ko": "하민호"}],
       "video": {"youtube": "fIqdYPJwwWg", "kind": "bts"},
-      "poster_source": "@포스터/All/Metaverse.jpg · 1000×1360 sRGB"
+      "poster_source": "@포스터/All/Metaverse.jpg · 1000×1360 sRGB",
+      "cast": [
+          {"en": "JEONG Hadam", "ko": "정하담"},
+          {"en": "Tazan", "ko": ""},
+          {"en": "SON Seungbeom", "ko": "손승범"}
+        ]
     },
     {
       "id": "vanishing",
