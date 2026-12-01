@@ -781,7 +781,7 @@
           {"role": "Producer", "names": [{"en": "Alexis DANTEC", "ko": "알렉시스 단텍"}]},
           {"role": "Director of Photography", "names": [{"en": "Axel COSNEFROY", "ko": "악셀 코스네프로이"}]},
           {"role": "Sound", "names": [{"en": "Xavier DREYFUSS", "ko": "자비에 드레이퍼스"}]},
-          {"role": "Producer (Korea)", "names": [{"en": "NAM Yunseok", "ko": "남윤석"}]}
+          {"role": "Producer (Korea)", "names": [{"en": "NAM Yoonseok", "ko": "남윤석"}, {"en": "HA Minho", "ko": "하민호"}]}
         ],
       "companies": {
           "production": [{"en": "The French Connection", "ko": ""}],
