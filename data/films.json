@@ -1257,7 +1257,6 @@
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "HAN Changseong", "ko": "한창성"}, {"en": "LEE Mooyoung", "ko": "이무영"}]},
           {"role": "Producer", "names": [{"en": "SON Byeoungohk", "ko": "손병옥"}]},
-          {"role": "Executive Producer", "names": [{"en": "SON Byeoungohk", "ko": "손병옥"}, {"en": "LEE Mooyoung", "ko": "이무영"}]},
           {"role": "Co-producer", "names": [{"en": "IM Heechul", "ko": "임희철"}]},
           {"role": "Director of Photography", "names": [{"en": "KIM Yongheung", "ko": "김용흥", "org": "C.G.K"}]},
           {"role": "Lighting", "names": [{"en": "LEE Sunyoung", "ko": "이선영"}]},
