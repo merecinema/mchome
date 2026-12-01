@@ -28,6 +28,7 @@
     "Executive Producer (Korea)",
     "Co-producer",
     "Line Producer",
+    "First Assistant Director",
     "Director of Photography",
     "Lighting Director",
     "Gaffer",
@@ -40,7 +41,8 @@
     "Costume",
     "Make-up & Hair",
     "VFX",
-    "Casting"
+    "Casting",
+    "BTS Director"
   ],
   "company_labels": {
     "production": "Production",
@@ -755,6 +757,13 @@
           {"en": "JEONG Hadam", "ko": "정하담"},
           {"en": "Tazan", "ko": ""},
           {"en": "SON Seungbeom", "ko": "손승범"}
+        ],
+      "key_crew": [
+          {"role": "Line Producer", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
+          {"role": "First Assistant Director", "names": [{"en": "LEE Seri", "ko": "이세리"}]},
+          {"role": "Production Design", "names": [{"en": "SHIN Bokoung", "ko": "신보경"}]},
+          {"role": "Music", "names": [{"en": "KIM Bohmyi", "ko": "김봄이"}]},
+          {"role": "BTS Director", "names": [{"en": "K. Jonathan PARK", "ko": "조나단 박"}]}
         ]
     },
     {
