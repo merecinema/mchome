@@ -328,7 +328,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
-          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yunseok", "ko": "남윤석"}]},
+          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yoonseok", "ko": "남윤석"}]},
           {"role": "Co-producer", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
           {"role": "Line Producer", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
           {"role": "Director of Photography", "names": [{"en": "KIM Jihyun", "ko": "김지현"}]},
@@ -528,7 +528,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "MIN Byungkook", "ko": "민병국"}, {"en": "HA Minho", "ko": "하민호"}]},
-          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yunseok", "ko": "남윤석"}]},
+          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yoonseok", "ko": "남윤석"}]},
           {"role": "Line Producer", "names": [{"en": "LEE Channam", "ko": "이찬남"}]},
           {"role": "Director of Photography", "names": [{"en": "CHOO Kyoungyeob", "ko": "추경엽", "org": "CGK"}]},
           {"role": "Production Design", "names": [{"en": "LEE Heejeong", "ko": "이희정"}]},
@@ -564,7 +564,7 @@
             "entries": [
                         {
                           "role": "Investors",
-                          "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "KIM Taekyun", "ko": "김태균"}, {"en": "NAM Yunseok", "ko": "남윤석"}]
+                          "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "KIM Taekyun", "ko": "김태균"}, {"en": "NAM Yoonseok", "ko": "남윤석"}]
                         },
                         {"role": "Unit Manager", "names": [{"en": "BANG Seongmin", "ko": "방성민"}]},
                         {"role": "Production Department", "names": [{"en": "KIM Yuhwa", "ko": "김유화"}]},
@@ -781,7 +781,8 @@
           {"role": "Producer", "names": [{"en": "Alexis DANTEC", "ko": "알렉시스 단텍"}]},
           {"role": "Director of Photography", "names": [{"en": "Axel COSNEFROY", "ko": "악셀 코스네프로이"}]},
           {"role": "Sound", "names": [{"en": "Xavier DREYFUSS", "ko": "자비에 드레이퍼스"}]},
-          {"role": "Producer (Korea)", "names": [{"en": "NAM Yoonseok", "ko": "남윤석"}, {"en": "HA Minho", "ko": "하민호"}]}
+          {"role": "Producer (Korea)", "names": [{"en": "NAM Yoonseok", "ko": "남윤석"}]},
+          {"role": "Executive Producer (Korea)", "names": [{"en": "HA Minho", "ko": "하민호"}]}
         ],
       "companies": {
           "production": [{"en": "The French Connection", "ko": ""}],
@@ -837,7 +838,7 @@
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "Éric LARTIGAU", "ko": "에릭 라티고"}, {"en": "Thomas BIDEGAIN", "ko": "토마스 비더게인"}]},
           {"role": "Producer", "names": [{"en": "Edouard WEIL", "ko": "에드아르드 웨일"}, {"en": "Alice GIRARD", "ko": "앨리스 지라드"}]},
-          {"role": "Executive Producer (Korea)", "names": [{"en": "NAM Yunseok", "ko": "남윤석"}, {"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Executive Producer (Korea)", "names": [{"en": "NAM Yoonseok", "ko": "남윤석"}, {"en": "HA Minho", "ko": "하민호"}]},
           {"role": "Director of Photography", "names": [{"en": "Laurent TANGY", "ko": "로랑 탕기"}]},
           {"role": "Production Design", "names": [{"en": "CHOI Chiyoul", "ko": "최치열"}]},
           {"role": "Costume", "names": [{"en": "KIM Hakyung", "ko": "김하경"}, {"en": "YI Hyeran", "ko": "이혜란"}]},
