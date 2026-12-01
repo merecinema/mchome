@@ -6,6 +6,7 @@
     python3 tools/check.py --live [URL]     # 공개 주소에서 배포 제외 경로 404·공개 페이지 200 확인 (기본 https://merecinema.net)
     python3 tools/check.py --shots DIR      # 헤드리스 Chrome으로 전 페이지 전체 높이 캡처 (기본 1440·390)
           [--widths 1440,390] [--pages mcglobal,index] [--root 다른_폴더(예: 변경 전 사본)]
+          [--eager]                         # 지연 로딩 이미지(포스터 등)도 모두 불러온 뒤 캡처(검수용 — 전후 비교에는 쓰지 않음)
     python3 tools/check.py --compare A B    # 두 캡처 폴더를 행 단위로 비교해 달라진 구간 출력(--shots PNG끼리만)
     python3 tools/check.py --same-dom DIR   # DIR(변경 전 사본)과 지금 페이지를 주석·?v=·공백 빼고 비교 → 다른 줄 출력
 
@@ -15,6 +16,22 @@
   3. 중복 id                                          8. 배포 제외 목록(functions/_middleware.js ↔ _routes.json ↔ 루트 폴더)
   4. 표시 주석 영역이 원본과 불일치(build.py --check)    9. 영상 파일: videos/ 허용 목록 밖 파일, mcglobal의 자체 영상
   5. 필수 표시 주석 누락(build.PAGES)                  경고(실패 아님): 파일 이름 공백, 미사용 이미지, 채널 업로드 대기 작품
+ 10. films 데이터(data/films.json) 형식·영상 채널(@MereCinema_Seoul)·포스터 파일(이름 규칙·크기·비율·sRGB)·구조화 데이터·페이지 크기
+ 11. mcglobal 보호(films 공개·mcglobal 팝업 전환 전까지): css/mcglobal.css·js/mcglobal.js·css/office.css가 HEAD와 바이트 동일,
+     data/works.json이 HEAD와 같으면 mcglobal.html과 그 build 결과도 HEAD와 바이트 동일. 의도한 mcglobal 작업이면 --allow-mcglobal(경고로)
+ 12. 금지 스타일(디자인 명세 0장): 2px 이상 한쪽 테두리(border-top/bottom/left/right/inline/block), inset 그림자 2px 이상
+     css/films.css(A안)·시안 CSS(docs/mockup/)는 1px 한쪽 선·inset 그림자도 오류(시안 명세 2-4)
+ 시안(build.MOCKUP_PAGES): 원본 docs/mockup/src/*.html을 루트 페이지처럼 1~6번 점검, 보기 파일 docs/mockup/*.html이 build 결과와 같은지(4번)
+
+    python3 tools/check.py --allow-mcglobal  # 11번을 경고로(mcglobal을 일부러 고치는 작업일 때만)
+    python3 tools/check.py --view-shots DIR [--pages films.html] [--sizes 1440x900,390x844] [--film archaeology-of-love]
+          # 화면 단위 캡처: 첫 화면(-1intro) · #films(-2films) · 그 아래 한 화면씩(-3films…) · #about(-6about, 있으면) · 팝업(-9popup) · 전체 길이(-full)
+          # --pages 기본 = films.html(시안이 등록돼 있으면 시안 보기 파일)
+    python3 tools/check.py --autoplay-test [--policy no-user-gesture-required|user-gesture-required|document-user-activation-required]
+          # films 팝업 자동 재생 확인(네트워크 필요): 실제 마우스 클릭·Enter·‹ ›·→ 입력으로 열고 YouTube 상태(<dialog data-yt-state>)를 읽음.
+          # 페이지를 처음 열 때 YouTube 요청 0개, 영상 없는 작품(A Day, Seoul)은 iframe 없음도 확인
+    python3 tools/check.py --popup-shots DIR [--films id,id] [--sizes 1440x900,390x844] [--credits] [--page docs/mockup/films-a.html]
+          # films 팝업 화면 캡처(--page = 다른 페이지의 같은 팝업 — 시안 팝업이 films.html과 같은지 --compare로)(작품마다 열어서 첫 화면, --credits면 정보 영역(-info)·Key Crew(-crew)·Full credits 펼친 위치(-credits)도(있는 작품만)). YouTube는 막고 자리만
 """
 import base64
 import html
@@ -50,12 +67,13 @@ PUBLIC_TOP = {"index.html", "films.html", "financing.html", "mcglobal.html", "sc
 IGNORE_TOP = {".git", ".DS_Store", "__pycache__"}
 ALLOWED_VIDEOS = {"Nature_Water_2K.mp4"}   # 사용자 결정(11-30): 이후 영상 파일 추가 금지 — 영상은 YouTube
 LIVE_PRIVATE_SAMPLES = ["/docs/STATUS.md", "/docs/specs/2026-11-30-mcglobal-redesign.md", "/data/works.json",
+                        "/data/films.json", "/data/company.json",
                         "/tools/build.py", "/partials/head.html", "/functions/_middleware.js",
                         "/README.md", "/.htaccess", "/.gitignore", "/.gitattributes"]
 
 
 def pages():
-    return [ROOT / n for n in build.PAGES]
+    return [ROOT / n for n in build.ALL_PAGES]   # 시안 원본(docs/mockup/src)도 루트 페이지처럼 점검
 
 
 def read(p):
@@ -81,6 +99,8 @@ def html_refs(t):
     t = strip_scripts(strip_comments(t))
     refs = re.findall(r'\s(?:href|src|poster)="([^"]*)"', t)
     for s in re.findall(r'\ssrcset="([^"]*)"', t):
+        if s.startswith("data:"):      # <picture>의 빈 이미지(쉼표가 들어 있어 나누지 않음)
+            continue
         refs += [x.strip().split(" ")[0] for x in s.split(",") if x.strip()]
     return refs
 
@@ -95,10 +115,15 @@ def css_files():
     return seen
 
 
+PROTECTED = ["css/mcglobal.css", "js/mcglobal.js", "css/office.css"]   # 11번: films 작업이 mcglobal을 건드리지 않게
+STYLE_FREE = ("scenaverse/",)                                       # 12번 제외(별도 앱)
+STYLE_STRICT = ("docs/mockup/", "css/films.css")                   # 12번: 1px 한쪽 선도 금지(시안 명세 2-4, A안 채택 후 films.css)
+
+
 def js_sources():
     out = []
-    for p in pages():
-        out += re.findall(r"<script\b[^>]*>(.*?)</script>", read(p), flags=re.S | re.I)
+    for p in pages():   # application/ld+json(구조화 데이터)은 JS가 아니므로 미사용 CSS 판정에서 뺀다
+        out += [b for a, b in re.findall(r"<script\b([^>]*)>(.*?)</script>", read(p), flags=re.S | re.I) if "ld+json" not in a]
         for r in re.findall(r'<script\b[^>]*\ssrc="([^"]+)"', read(p)):
             lr = local_ref(r)
             if lr and (ROOT / lr).is_file():
@@ -126,7 +151,176 @@ def routes_list():
     return json.loads(read(ROOT / "_routes.json")).get("include", [])
 
 
-def run_checks():
+def git_head(rel):
+    r = subprocess.run(["git", "-C", str(ROOT), "show", "HEAD:" + rel], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def og_local(t):
+    m = re.search(r'property="og:image" content="%s/([^"]+)"' % re.escape(build.SITE), t)
+    return m.group(1) if m else None
+
+
+FORMS = ("feature", "short", "series")
+
+
+def check_films(err, warn, cache, seen_yt, page):
+    """10. data/films.json — 형식(오류) · 영상 채널 · 포스터 파일 · 구조화 데이터 · 페이지 크기"""
+    data = json.loads(read(build.FILMS_FILE))
+    films = data.get("films", [])
+    roles, kroles, clabels = data.get("role_labels", {}), data.get("key_crew_roles", []), data.get("company_labels", {})
+    ids, kinds, novideo = set(), {}, 0
+
+    def person_ok(p, tag, what):
+        if isinstance(p, str):
+            ok = bool(p.strip())
+        else:
+            ok = isinstance(p, dict) and set(p) <= {"en", "ko", "org"} and bool((p.get("en") or "").strip() or (p.get("ko") or "").strip())
+        if not ok:
+            err("%s: %s 이름 형식·빈 값 %r" % (tag, what, p))
+
+    for i, f in enumerate(films, 1):
+        tag = "10 films %d(%s)" % (i, f.get("title", "?"))
+        fid = f.get("id", "")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", fid):
+            err("%s: id 형식 %r(소문자·숫자·하이픈)" % (tag, fid))
+        if fid in ids:
+            err("%s: id 중복 %s" % (tag, fid))
+        ids.add(fid)
+        for k in ("title", "title_ko"):
+            if not f.get(k):
+                err("%s: %s 없음" % (tag, k))
+        if f.get("year") is None:
+            warn("films %s: 연도(year) 없음 — 카드에 역할만 표시(사용자 확인 대기)" % fid)
+        elif not isinstance(f["year"], int):
+            err("%s: year는 정수" % tag)
+        if f.get("runtime") is not None and not isinstance(f["runtime"], int):
+            err("%s: runtime은 정수(분)" % tag)
+        if f.get("form") not in FORMS:
+            err("%s: form %r(feature·short·series)" % (tag, f.get("form")))
+        pr = f.get("poster_ratio")
+        if pr is not None and not (isinstance(pr, list) and len(pr) == 2 and all(isinstance(x, int) and x > 0 for x in pr)):
+            err("%s: poster_ratio는 [폭, 높이] 정수" % tag)
+        if not f.get("mc_roles") or any(r not in roles for r in f["mc_roles"]):
+            err("%s: mc_roles %r — role_labels 키(%s)" % (tag, f.get("mc_roles"), ", ".join(roles)))
+        if not f.get("director"):
+            err("%s: director 없음" % tag)
+        for blk in ("director", "cast"):
+            for p in f.get(blk, []):
+                person_ok(p, tag, blk)
+        for e in f.get("key_crew", []):
+            if e.get("role") not in kroles:
+                err("%s: key_crew 역할 %r는 key_crew_roles에 없음" % (tag, e.get("role")))
+            if not e.get("names"):
+                err("%s: key_crew %s 이름 없음" % (tag, e.get("role")))
+            for p in e.get("names", []):
+                person_ok(p, tag, e.get("role"))
+        for k, v in (f.get("companies") or {}).items():
+            if k not in clabels:
+                err("%s: companies 키 %r(company_labels: %s)" % (tag, k, ", ".join(clabels)))
+            for p in v:
+                person_ok(p, tag, "companies." + k)
+        if len(f.get("festivals", [])) > 5:
+            warn("films %s: 영화제 %d개 — 작품당 최대 5개(사용자 결정 U10)" % (fid, len(f["festivals"])))
+        fmt = f.get("format")
+        if fmt is not None and not (isinstance(fmt, str) or (isinstance(fmt, list) and all(isinstance(x, str) and x for x in fmt))):
+            err("%s: format은 문자열 또는 문자열 목록" % tag)
+        for x in f.get("festivals", []):
+            if not isinstance(x.get("year"), int) or not x.get("event") or set(x) - {"year", "event", "section", "award"}:
+                err("%s: festivals 형식 %r" % (tag, x))
+        for d in f.get("full_credits", []):
+            if not d.get("dept") or not d.get("entries"):
+                err("%s: full_credits 부서 형식 %r" % (tag, d.get("dept")))
+            for e in d.get("entries", []):
+                if not e.get("role") or not e.get("names"):
+                    err("%s: full_credits %s 항목 형식" % (tag, d.get("dept")))
+                for p in e.get("names", []):
+                    person_ok(p, tag, e.get("role"))
+        v = f.get("video")
+        if v:
+            yt = v.get("youtube", "")
+            kinds[v.get("kind")] = kinds.get(v.get("kind"), 0) + 1
+            if not re.fullmatch(r"[\w-]{11}", yt):
+                err("%s: YouTube ID 형식 %r" % (tag, yt))
+            if v.get("kind") not in build.FILM_KINDS:
+                err("%s: video.kind %r(trailer·teaser·bts)" % (tag, v.get("kind")))
+            if v.get("start") is not None and not isinstance(v["start"], int):
+                err("%s: video.start는 정수(초)" % tag)
+            if yt in seen_yt:
+                warn("works.json·films.json에 같은 YouTube ID: %s" % yt)
+            meta = cache.get(yt)
+            if meta is None:
+                warn("YouTube 캐시에 없음(build.py 실행): %s" % yt)
+            elif meta.get("status") != 200:
+                err("%s: YouTube %s 재생 불가(oEmbed %s, %s 확인)" % (tag, yt, meta.get("status"), meta.get("checked")))
+            elif meta.get("author_url") != build.FILMS_CHANNEL and not v.get("pending"):
+                err("%s: %s 는 다른 채널(%s) — films 영상은 @MereCinema_Seoul" % (tag, yt, meta.get("author_url")))
+        else:
+            novideo += 1
+        # 포스터
+        pp = ROOT / build.poster_path(fid)
+        if not pp.is_file():
+            if not v:
+                err("%s: 영상도 포스터도 없음(팝업 자리가 빔)" % tag)
+            else:
+                warn("포스터 없음(대체 칸으로 표시 — 받으면 build.py --poster): %s" % build.poster_path(fid))
+            continue
+        size = build.jpeg_size(pp)
+        if not size:
+            err("%s: 포스터가 JPEG가 아님 %s" % (tag, build.poster_path(fid)))
+            continue
+        w, h = size
+        if w < 600:
+            err("%s: 포스터 폭 %dpx(600 미만)" % (tag, w))
+        elif w < 1000:
+            warn("포스터 폭 1000px 미만: %s %dpx" % (build.poster_path(fid), w))
+        rw, rh = build.poster_ratio(f)          # 기본 1000:1360, poster_ratio 있는 작품(T.A.N.K 2 16:9)은 그 비율
+        if abs((h / w) / (rh / rw) - 1) > 0.03:
+            warn("포스터 비율이 %d:%d에서 3%% 넘게 벗어남: %s %d×%d" % (rw, rh, build.poster_path(fid), w, h))
+        prof = subprocess.run(["sips", "-g", "profile", str(pp)], capture_output=True, text=True).stdout
+        if "sRGB" not in prof:
+            err("%s: 포스터가 sRGB가 아님(%s) — build.py --poster로 다시 변환" % (tag, prof.strip().split(": ")[-1]))
+        if not f.get("poster_source"):
+            warn("poster_source 없음(원본 기록): %s" % fid)
+    # 구획(sections): 형식 순서·작품마다 자기 form 구획에 정확히 한 번
+    secs = data.get("sections", [])
+    placed = {}
+    for s in secs:
+        if s.get("form") not in FORMS or not s.get("title") or not s.get("films"):
+            err("10 films sections 형식 %r" % {k: s.get(k) for k in ("form", "title")})
+            continue
+        for x in s["films"]:
+            placed.setdefault(x, []).append(s["form"])
+    byid = {f.get("id"): f for f in films}
+    for x, fs in placed.items():
+        if x not in byid:
+            err("10 films sections: 없는 작품 id %s" % x)
+        elif len(fs) > 1:
+            err("10 films sections: %s가 %d번 들어 있음(작품마다 한 번)" % (x, len(fs)))
+        elif fs[0] != byid[x].get("form"):
+            err("10 films sections: %s(form %s)가 %s 구획에 있음" % (x, byid[x].get("form"), fs[0]))
+    if secs:
+        for x in byid:
+            if x not in placed:
+                err("10 films sections: %s가 어느 구획에도 없음(시안에 안 나옴)" % x)
+    print("films %d편 — 영상 %d (%s), 영상 없음 %d, 포스터 %d"
+          % (len(films), len(films) - novideo, " · ".join("%s %d" % kv for kv in sorted(kinds.items())), novideo,
+             sum(1 for f in films if (ROOT / build.poster_path(f.get("id", ""))).is_file())))
+    # 구조화 데이터·페이지 크기
+    for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            json.loads(blob)
+        except ValueError as e:
+            err("10 films.html 구조화 데이터가 JSON이 아님: %s" % e)
+    if page:
+        raw = page.encode("utf-8")
+        gz = len(zlib.compress(raw, 9))
+        print("films.html %d KB (압축 약 %d KB)" % (len(raw) // 1024, gz // 1024))
+        if gz > 100 * 1024:
+            warn("films.html 압축 크기 100KB 초과 — F-P2 전환 기준(Full credits를 열 때 불러오기) 검토")
+
+
+def run_checks(allow_mcglobal=False):
     errors, warns = [], []
     err = errors.append
     warn = warns.append
@@ -157,20 +351,29 @@ def run_checks():
             lr = local_ref(u)
             if lr and not (ROOT / c).parent.joinpath(lr).exists():
                 err("1 없는 파일: %s → %s" % (c, u))
+    for name, t in all_html.items():
+        og = og_local(t)
+        if og and not (ROOT / og).is_file():
+            err("1 없는 파일(og:image): %s → %s (python3 tools/build.py 실행)" % (name, og))
 
     # 4·5. 표시 주석
     works = build.load_works()
-    for name in build.PAGES:
+    for name in build.ALL_PAGES:
         old, new = build.build_page(name, works)
         if old != new:
             err("4 표시 주석 영역·?v=가 원본과 다름(python3 tools/build.py 실행): " + name)
-        t = all_html[name]
+        t = all_html[Path(name).name]
         have = set(re.findall(r"<!-- @partial ([\w-]+) -->", t)) | ({"works"} if build.WORKS_RE.search(t) else set())
-        for need in build.PAGES[name]:
+        have |= {m.group(1) for m in build.DATA_RE.finditer(t)}
+        for need in build.ALL_PAGES[name]:
             if need not in have:
                 err("5 필수 표시 주석 없음: %s @%s" % (name, need))
+    for out, _ in build.mockup_jobs(works):
+        err("4 시안 보기 파일이 원본 build 결과와 다름(python3 tools/build.py 실행): " + out)
     for s, d, w in build.image_jobs():
         err("4 이미지 축소본 없음(python3 tools/build.py 실행): " + str(d.relative_to(ROOT)))
+    if build.og_job():
+        err("4 films 공유 이미지 없음(python3 tools/build.py 실행): " + str(build.og_job().relative_to(ROOT)))
 
     # 6. 미사용 CSS 클래스
     used = set()
@@ -272,24 +475,73 @@ def run_checks():
     for c in css_files():
         refs |= {local_ref(u) for u in re.findall(r"url\(\s*['\"]?([^'\")]+)", read(ROOT / c))}
     refs |= {w["thumb"] for w in works if w.get("thumb")}
-    variants = {build.variant_path(s, x) for s, ws in build.IMAGE_VARIANTS.items() for x in ws}
+    refs |= {og_local(t) for t in all_html.values()}
+    all_variants = build.image_variants()
+    variants = {build.variant_path(s, x) for s, ws in all_variants.items() for x in ws}
     js_all = "\n".join(js_sources())
     waiting = []   # 아직 어떤 페이지도 안 쓰는 축소본(개편 템플릿에서 사용 예정)
-    for f in sorted((ROOT / "images").iterdir()):
-        rel = "images/" + f.name
+    image_files = [f for f in sorted((ROOT / "images").iterdir())]
+    if (ROOT / "images" / "films").is_dir():
+        image_files += sorted((ROOT / "images" / "films").iterdir())
+    for f in image_files:
+        rel = str(f.relative_to(ROOT))
         if f.name == ".DS_Store" or f.is_dir():
-            continue   # images/_src/ = 받은 원본(PNG 등) 보관, git 제외
+            continue   # images/_src/ = 받은 원본(PNG 등) 보관, git 제외 / images/films/는 위에서 따로 훑음
         if " " in f.name:
             warn("파일 이름에 공백: " + rel)
+        if rel.startswith("images/films/") and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*\.jpg", f.name):
+            err("10 images/films/ 파일 이름 규칙 밖([a-z0-9-] + .jpg): " + rel)
         if rel in variants:
             if rel not in refs:
                 waiting.append(rel)
-        elif rel in build.IMAGE_VARIANTS:
+        elif rel in all_variants:
             continue   # 축소본의 원본(build 재료)
         elif rel not in refs and f.name not in js_all:
             warn("미사용 이미지: " + rel)
     if waiting:
         warn("축소본 %d개는 개편 템플릿에서 사용 예정(현재 페이지 미사용)" % len(waiting))
+
+    # 10. films 데이터
+    if build.FILMS_FILE.is_file():
+        check_films(err, warn, cache, seen_yt, all_html.get("films.html", ""))
+
+    # 11. mcglobal 보호
+    report = warn if allow_mcglobal else err
+    for rel in PROTECTED:
+        head = git_head(rel)
+        if head is None:
+            warn("11 HEAD에서 %s를 읽지 못함(git 없음?) — mcglobal 보호 검사 건너뜀" % rel)
+        elif (ROOT / rel).read_bytes() != head:
+            report("11 mcglobal 보호: %s가 HEAD와 다름(films 작업에서 mcglobal 파일은 고치지 않는다 — 의도한 작업이면 --allow-mcglobal)" % rel)
+    works_head = git_head("data/works.json")
+    if works_head is not None and works_head == build.WORKS_FILE.read_bytes():
+        head = git_head("mcglobal.html")
+        _, built = build.build_page("mcglobal.html", works)
+        if head is not None and (ROOT / "mcglobal.html").read_bytes() != head:
+            report("11 mcglobal 보호: mcglobal.html이 HEAD와 다름(works.json은 그대로)")
+        if head is not None and built.encode("utf-8") != head:
+            report("11 mcglobal 보호: build.py가 만드는 mcglobal.html이 HEAD와 바이트 단위로 다름(build 변경이 mcglobal 생성에 영향)")
+    elif works_head is not None:
+        warn("11 data/works.json이 HEAD와 달라 mcglobal.html 바이트 비교는 건너뜀(작품 데이터 변경 — mcglobal 작업)")
+
+    # 12. 금지 스타일(한쪽 강조선)
+    for c in css_files():
+        if c.startswith(STYLE_FREE):
+            continue
+        css = re.sub(r"/\*.*?\*/", "", read(ROOT / c), flags=re.S)
+        strict = c.startswith(STYLE_STRICT)
+        for m in re.finditer(r"border-(?:top|bottom|left|right|inline(?:-start|-end)?|block(?:-start|-end)?)(?:-width)?\s*:\s*([^;}]+)", css):
+            px = [float(x) for x in re.findall(r"([\d.]+)px", m.group(1))]
+            if strict and not re.fullmatch(r"\s*(0(px)?|none)\s*", m.group(1)):
+                err("12 금지 스타일(시안 — 1px 포함 한쪽 선): %s %s" % (c, m.group(0).strip()))
+            elif any(x >= 2 for x in px) or re.search(r"\b(thick|medium)\b", m.group(1)):
+                err("12 금지 스타일(한쪽 강조선): %s %s" % (c, m.group(0).strip()))
+        for m in re.finditer(r"box-shadow\s*:\s*([^;}]*inset[^;}]*)", css):
+            nums = [float(x) for x in re.findall(r"(-?[\d.]+)px", m.group(1))]
+            if strict:
+                err("12 금지 스타일(시안 — inset 그림자): %s %s" % (c, m.group(0).strip()))
+            elif nums[:2] and any(abs(x) >= 2 for x in nums[:2]):
+                err("12 금지 스타일(inset 그림자 강조선): %s %s" % (c, m.group(0).strip()))
 
     for w_ in warns:
         print("경고  " + w_)
@@ -303,7 +555,7 @@ def run_checks():
 def youtube_all():
     works = build.load_works()
     cache = build.load_cache()
-    ids = [w["youtube"] for w in works if w.get("youtube")]
+    ids = build.all_video_ids(works)          # works.json + films.json(캐시 공용)
     build.update_cache(ids, cache)
     cache["videos"] = {k: v for k, v in cache["videos"].items() if k in ids}   # 목록에서 빠진 ID 정리
     build.save_cache(cache)
@@ -417,10 +669,58 @@ FREEZE_JS = r"""(async () => {
   await new Promise(r => setTimeout(r, 600));
   return Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
 })()"""
+EAGER_JS = r"""(async () => {
+  const imgs = [...document.images];
+  for (const i of imgs) i.loading = 'eager';
+  await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  return imgs.filter(i => !i.naturalWidth).length;
+})()"""
 BLOCKED = ["*youtube.com*", "*youtube-nocookie.com*", "*ytimg.com*", "*googlevideo.com*", "*maps.google.com*", "*google.com/maps*"]
 
 
-def shots(outdir, widths, only, root):
+def launch_chrome(extra=()):
+    """헤드리스 Chrome + DevTools 연결 → (프로세스, Cdp)"""
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    dbg = sock.getsockname()[1]
+    sock.close()
+    prof = tempfile.mkdtemp(prefix="mc-chrome-")
+    chrome = subprocess.Popen([CHROME, "--headless=new", "--remote-debugging-port=%d" % dbg, "--user-data-dir=" + prof,
+                               "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--mute-audio",
+                               "--allow-file-access-from-files", *extra, "about:blank"],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    ws = None
+    for _ in range(100):
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:%d/json/version" % dbg, timeout=2) as r:
+                ws = json.loads(r.read())["webSocketDebuggerUrl"]
+            break
+        except Exception:
+            time.sleep(0.2)
+    return chrome, Cdp(ws)
+
+
+def render_png(url, w, h, out):
+    """url을 w×h 화면으로 열어 PNG 저장(build.py의 films 공유 이미지 생성용)"""
+    chrome, cdp = launch_chrome()
+    try:
+        tid = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+        sid = cdp.call("Target.attachToTarget", {"targetId": tid, "flatten": True})["sessionId"]
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": h, "deviceScaleFactor": 1, "mobile": False}, sid)
+        cdp.call("Page.enable", {}, sid)
+        cdp.call("Page.navigate", {"url": url}, sid)
+        t0 = time.time()
+        while time.time() - t0 < 20 and not any(e.get("method") == "Page.loadEventFired" for e in cdp.events):
+            cdp.call("Runtime.evaluate", {"expression": "1"}, sid)
+            time.sleep(0.2)
+        time.sleep(0.3)
+        shot = cdp.call("Page.captureScreenshot", {"format": "png", "clip": {"x": 0, "y": 0, "width": w, "height": h, "scale": 1}}, sid)
+        Path(out).write_bytes(base64.b64decode(shot["data"]))
+    finally:
+        chrome.kill()
+
+
+def shots(outdir, widths, only, root, eager=False):
     out = Path(outdir)
     out.mkdir(parents=True, exist_ok=True)
     root = Path(root)
@@ -464,6 +764,8 @@ def shots(outdir, widths, only, root):
                     cdp.call("Runtime.evaluate", {"expression": "1"}, sid)
                     time.sleep(0.2)
                 cdp.events = []
+                if eager:
+                    cdp.call("Runtime.evaluate", {"expression": EAGER_JS, "awaitPromise": True, "returnByValue": True}, sid)
                 h = cdp.call("Runtime.evaluate", {"expression": FREEZE_JS, "awaitPromise": True, "returnByValue": True}, sid)["result"]["value"]
                 shot = cdp.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": True,
                                                             "clip": {"x": 0, "y": 0, "width": w, "height": h, "scale": 1}}, sid)
@@ -474,6 +776,275 @@ def shots(outdir, widths, only, root):
     finally:
         chrome.kill()
         srv.shutdown()
+
+
+POPUP_JS = r"""(async (id, mode) => {
+  const s = document.createElement('style');
+  s.textContent = '*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}';
+  document.head.appendChild(s);
+  for (const v of document.querySelectorAll('video')) { v.pause(); }
+  document.querySelector('a.film[data-film="' + id + '"]').dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, detail: 1}));   // 마우스 클릭처럼(키보드 열기와 초점이 다름)
+  const dlg = document.getElementById('player');
+  const art = document.getElementById('fp-' + id);
+  for (const img of document.querySelectorAll('#p-media img')) { if (!img.complete) await new Promise(r => { img.onload = img.onerror = r; }); }
+  if (document.fonts) await document.fonts.ready;
+  const top = el => el.getBoundingClientRect().top - dlg.getBoundingClientRect().top + dlg.scrollTop;
+  const media = document.getElementById('p-media');
+  const below = innerWidth <= 768 && document.getElementById('p-body').classList.contains('has-video') ? 56 + media.offsetHeight + 16 : 72;
+  if (mode === 'info') {
+    const b = art.querySelector('.fp-block');
+    if (b) dlg.scrollTop = top(b) - below;
+  }
+  if (mode === 'crew') {
+    const k = art.querySelector('.cr-key');
+    if (k) dlg.scrollTop = top(k.parentElement) - below;
+  }
+  if (mode === 'credits') {
+    const d = art.querySelector('details');
+    if (d) { d.open = true; await new Promise(r => setTimeout(r, 100)); dlg.scrollTop = top(d) - below; }
+  }
+  await new Promise(r => setTimeout(r, 400));
+  return dlg.open;
+})"""
+
+
+def popup_shots(outdir, ids, sizes, credits, page="films.html"):
+    out = Path(outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(_Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    port = srv.server_address[1]
+    chrome, cdp = launch_chrome()
+    try:
+        for fid in ids:
+            for w, h in sizes:
+                tid = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+                sid = cdp.call("Target.attachToTarget", {"targetId": tid, "flatten": True})["sessionId"]
+                mobile = w < 768 or h < 500
+                cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": h, "deviceScaleFactor": 1, "mobile": mobile}, sid)
+                cdp.call("Network.enable", {}, sid)
+                cdp.call("Network.setBlockedURLs", {"urls": BLOCKED}, sid)
+                cdp.call("Page.enable", {}, sid)
+                cdp.events = []
+                cdp.call("Page.navigate", {"url": "http://127.0.0.1:%d/%s" % (port, page)}, sid)
+                t0 = time.time()
+                while time.time() - t0 < 20 and not any(e.get("method") == "Page.loadEventFired" and e.get("sessionId") == sid for e in cdp.events):
+                    cdp.call("Runtime.evaluate", {"expression": "1"}, sid)
+                    time.sleep(0.2)
+                art = cdp.call("Runtime.evaluate", {"expression": "[!!document.querySelector('#fp-%s .cr-key'), !!document.querySelector('#fp-%s details')]" % (fid, fid),
+                                                    "returnByValue": True}, sid)["result"]["value"]
+                modes = ["top"] + (["info"] + (["crew"] if art[0] else []) + (["credits"] if art[1] else []) if credits else [])
+                for mode in modes:
+                    cdp.call("Runtime.evaluate", {"expression": "(%s)(%s, %s)" % (POPUP_JS, json.dumps(fid), json.dumps(mode)),
+                                                  "awaitPromise": True, "returnByValue": True}, sid)
+                    shot = cdp.call("Page.captureScreenshot", {"format": "png"}, sid)
+                    fn = out / ("popup-%s-%dx%d%s.png" % (fid, w, h, "" if mode == "top" else "-" + mode))
+                    fn.write_bytes(base64.b64decode(shot["data"]))
+                    print(fn.name)
+                cdp.call("Target.closeTarget", {"targetId": tid})
+    finally:
+        chrome.kill()
+        srv.shutdown()
+
+
+# ---------------- 화면 단위 캡처 (--view-shots) ----------------
+OPTION_JS = r"""(async (mode, arg) => {
+  if (mode === 'freeze') {
+    const s = document.createElement('style');
+    s.textContent = '*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}iframe{visibility:hidden!important}';
+    document.head.appendChild(s);
+    for (const v of document.querySelectorAll('video')) { v.pause(); try { v.currentTime = 0; } catch (e) {} }
+    for (const i of document.images) i.loading = 'eager';
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    if (document.fonts) await document.fonts.ready;
+    await new Promise(r => setTimeout(r, 500));
+    return document.documentElement.scrollHeight;
+  }
+  if (mode === 'scroll') {
+    const y = typeof arg === 'number' ? arg : document.querySelector(arg).getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(document.querySelector(arg)).scrollMarginTop || 0);
+    window.scrollTo(0, y);
+    dispatchEvent(new Event('scroll'));
+    await new Promise(r => setTimeout(r, 300));
+    const intro = document.getElementById('intro');
+    return [scrollY, intro ? intro.getBoundingClientRect().bottom : null];
+  }
+  if (mode === 'has') return !!document.querySelector(arg);
+  if (mode === 'popup') {
+    const a = [...document.querySelectorAll('a.film[data-film="' + arg + '"]')].pop();
+    a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, detail: 1}));
+    for (const img of document.querySelectorAll('#p-media img')) { if (!img.complete) await new Promise(r => { img.onload = img.onerror = r; }); }
+    await new Promise(r => setTimeout(r, 400));
+    const art = document.getElementById('fp-' + arg);
+    return art.querySelector('.p-count').textContent;
+  }
+})"""
+
+
+def view_shots(outdir, sizes, film, pages_=None):
+    """페이지마다: 첫 화면 / #films로 이동 / 그 뒤 한 화면씩 / #about / 팝업(film — 마지막 카드) / 전체 길이"""
+    out = Path(outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(_Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    port = srv.server_address[1]
+    chrome, cdp = launch_chrome()
+
+    def ev(sid, mode, arg=None):
+        return cdp.call("Runtime.evaluate", {"expression": "(%s)(%s, %s)" % (OPTION_JS, json.dumps(mode), json.dumps(arg)),
+                                             "awaitPromise": True, "returnByValue": True}, sid)["result"].get("value")
+
+    def snap(sid, name, w=None, h=None):
+        p = {"format": "png"}
+        if w:
+            p.update(captureBeyondViewport=True, clip={"x": 0, "y": 0, "width": w, "height": h, "scale": 1})
+        (out / name).write_bytes(base64.b64decode(cdp.call("Page.captureScreenshot", p, sid)["data"]))
+        print(name)
+
+    try:
+        for page in pages_ or [build.mockup_out(n) for n in build.MOCKUP_PAGES] or ["films.html"]:
+            stem = Path(page).stem
+            for w, h in sizes:
+                tid = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+                sid = cdp.call("Target.attachToTarget", {"targetId": tid, "flatten": True})["sessionId"]
+                cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": h, "deviceScaleFactor": 1, "mobile": w < 768}, sid)
+                cdp.call("Network.enable", {}, sid)
+                cdp.call("Network.setBlockedURLs", {"urls": BLOCKED}, sid)
+                cdp.call("Page.enable", {}, sid)
+                cdp.events = []
+                cdp.call("Page.navigate", {"url": "http://127.0.0.1:%d/%s" % (port, page)}, sid)
+                t0 = time.time()
+                while time.time() - t0 < 20 and not any(e.get("method") == "Page.loadEventFired" and e.get("sessionId") == sid for e in cdp.events):
+                    cdp.call("Runtime.evaluate", {"expression": "1"}, sid)
+                    time.sleep(0.2)
+                full = ev(sid, "freeze")
+                tag = "%s-%dx%d" % (stem, w, h)
+                ev(sid, "scroll", 0)
+                snap(sid, tag + "-1intro.png")
+                y, _ = ev(sid, "scroll", "#films")
+                snap(sid, tag + "-2films.png")
+                for k in range(3, 6):
+                    y2, _ = ev(sid, "scroll", y + (k - 2) * h)
+                    if y2 == y:
+                        break
+                    snap(sid, tag + "-%dfilms.png" % k)
+                    y = y2 - (k - 2) * h
+                if ev(sid, "has", "#about"):
+                    ev(sid, "scroll", "#about")
+                    snap(sid, tag + "-6about.png")
+                ev(sid, "scroll", 0)
+                snap(sid, tag + "-full.png", w, full)
+                count = ev(sid, "popup", film)
+                snap(sid, tag + "-9popup.png")
+                print("  팝업 %s n / N = %s" % (film, count))
+                cdp.call("Target.closeTarget", {"targetId": tid})
+    finally:
+        chrome.kill()
+        srv.shutdown()
+
+
+# ---------------- 자동 재생 확인 (--autoplay-test) ----------------
+YT_HOSTS = ("youtube.com", "youtube-nocookie.com", "ytimg.com", "googlevideo.com")
+
+
+def autoplay_test(policy=None):
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(_Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    port = srv.server_address[1]
+    chrome, cdp = launch_chrome(["--autoplay-policy=" + policy] if policy else [])
+    bad = 0
+    try:
+        tid = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+        sid = cdp.call("Target.attachToTarget", {"targetId": tid, "flatten": True})["sessionId"]
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False}, sid)
+        cdp.call("Network.enable", {}, sid)
+        cdp.call("Page.enable", {}, sid)
+        cdp.events = []
+
+        def js(expr):
+            return cdp.call("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True}, sid)["result"].get("value")
+
+        def yt_requests():
+            return [e["params"]["request"]["url"] for e in cdp.events
+                    if e.get("method") == "Network.requestWillBeSent" and any(h in e["params"]["request"]["url"] for h in YT_HOSTS)]
+
+        def wait(sec):            # 자주 묻지 않는다(0.1초마다 물으면 헤드리스에서 영상 버퍼링이 멈추는 일이 있었음)
+            time.sleep(sec)
+            js("1")
+
+        def click(selector):
+            js("document.querySelector(%s).scrollIntoView({block:'center',behavior:'instant'})" % json.dumps(selector))
+            wait(0.4)
+            r = js("(()=>{const b=document.querySelector(%s).getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()" % json.dumps(selector))
+            for typ in ("mouseMoved", "mousePressed", "mouseReleased"):
+                cdp.call("Input.dispatchMouseEvent", {"type": typ, "x": r[0], "y": r[1], "button": "left", "clickCount": 1}, sid)
+
+        def key(name, code, vk, text=None):
+            p = {"type": "keyDown", "key": name, "code": code, "windowsVirtualKeyCode": vk}   # nativeVirtualKeyCode는 넣지 않음(macOS에서는 다른 키)
+            if text:
+                p["text"] = text
+            cdp.call("Input.dispatchKeyEvent", p, sid)
+            cdp.call("Input.dispatchKeyEvent", {"type": "keyUp", "key": name, "code": code, "windowsVirtualKeyCode": vk}, sid)
+
+        def state():
+            return js("(()=>{const d=document.getElementById('player');return {open:d.open,hash:location.hash,state:d.dataset.ytState||'',"
+                      "muted:d.dataset.ytMuted||'',iframes:d.querySelectorAll('iframe').length,sound:!d.querySelector('.p-unmute').hidden}})()")
+
+        def until_playing(label, sec=20):
+            nonlocal bad
+            t0 = time.time()
+            s = state()
+            while time.time() - t0 < sec:
+                s = state()
+                if s["state"] == "1" and s["muted"] in ("0", "1"):
+                    break
+                time.sleep(0.5)
+            ok = s["state"] == "1"
+            bad += not ok
+            if not ok:
+                print("  (참고) YT=%s 열림=%s iframe=%s" % (js("typeof YT !== 'undefined' && YT.loaded"), s["open"], s["iframes"]))
+            print("%s %-34s %s  state=%s(1=재생) 음소거=%s Sound on 버튼=%s %.1f초"
+                  % ("통과" if ok else "실패", label, s["hash"], s["state"] or "-", {"1": "예", "0": "아니오"}.get(s["muted"], "-"),
+                     "보임" if s["sound"] else "숨김", time.time() - t0))
+
+        cdp.call("Page.navigate", {"url": "http://127.0.0.1:%d/films.html" % port}, sid)
+        wait(4)
+        n = len(yt_requests())
+        bad += n > 0
+        print("%s 페이지 처음 열 때 YouTube 요청 %d개" % ("통과" if n == 0 else "실패", n))
+        cdp.call("Network.disable", {}, sid)   # 영상 스트리밍 이벤트가 DevTools 연결에 쌓이면 재생이 멈춤 — 처음 요청 수만 센다
+        cdp.events = []
+        print("자동 재생 정책: %s" % (policy or "Chrome 기본"))
+
+        js("document.querySelector('a.film[data-film=\"vanishing\"]').focus()")
+        key("Enter", "Enter", 13, "\r")
+        until_playing("키보드(Enter)로 열기")
+        key("Escape", "Escape", 27)
+        wait(0.5)
+
+        click('a.film[data-film="return-to-seoul"]')
+        until_playing("포스터 클릭으로 열기")
+        click(".p-next")
+        until_playing("› 버튼으로 넘기기")
+        key("ArrowRight", "ArrowRight", 39)
+        until_playing("→ 키로 넘기기")
+        key("Escape", "Escape", 27)
+        wait(0.5)
+        s = state()
+        ok = not s["open"] and s["iframes"] == 0
+        bad += not ok
+        print("%s 닫으면 iframe 제거(소리 정지)  열림=%s iframe=%d" % ("통과" if ok else "실패", s["open"], s["iframes"]))
+
+        click('a.film[data-film="a-day-seoul"]')
+        wait(1.5)
+        s = state()
+        ok = s["open"] and s["iframes"] == 0 and not s["state"] and not s["sound"]
+        bad += not ok
+        print("%s 영상 없는 작품(A Day, Seoul): iframe=%d state=%s" % ("통과" if ok else "실패", s["iframes"], s["state"] or "-"))
+    finally:
+        chrome.kill()
+        srv.shutdown()
+    print("실패 %d건" % bad)
+    return 1 if bad else 0
 
 
 # ---------------- 비교 (--compare) ----------------
@@ -567,14 +1138,25 @@ def main(argv):
     if "--shots" in argv:
         widths = [int(x) for x in opt("--widths", "1440,390").split(",")]
         only = [x for x in opt("--pages", "").split(",") if x]
-        shots(opt("--shots"), widths, only, opt("--root", str(ROOT)))
+        shots(opt("--shots"), widths, only, opt("--root", str(ROOT)), "--eager" in argv)
+        return 0
+    if "--popup-shots" in argv:
+        ids = [x for x in opt("--films", "archaeology-of-love,a-day-seoul,tank-2").split(",") if x]
+        sizes = [tuple(int(v) for v in s.split("x")) for s in opt("--sizes", "1440x900,390x844").split(",")]
+        popup_shots(opt("--popup-shots"), ids, sizes, "--credits" in argv, opt("--page", "films.html"))
+        return 0
+    if "--autoplay-test" in argv:
+        return autoplay_test(opt("--policy"))
+    if "--view-shots" in argv:
+        sizes = [tuple(int(v) for v in s.split("x")) for s in opt("--sizes", "1440x900,390x844").split(",")]
+        view_shots(opt("--view-shots"), sizes, opt("--film", "archaeology-of-love"), [x for x in opt("--pages", "").split(",") if x])
         return 0
     if "--compare" in argv:
         i = argv.index("--compare")
         return compare(argv[i + 1], argv[i + 2])
     if "--same-dom" in argv:
         return same_dom(opt("--same-dom"))
-    return run_checks()
+    return run_checks("--allow-mcglobal" in argv)
 
 
 if __name__ == "__main__":

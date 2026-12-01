@@ -1,0 +1,28 @@
+{
+  "_readme": [
+    "회사 주소·연락처의 유일한 원본(F-P6). build.py가 표시 주석에 채운다:",
+    "  @company contact → films.html Contact(ADDRESS · CONTACT · US OFFICE) / @company footer → index.html 푸터 주소 한 줄 / films 구조화 데이터(Organization).",
+    "고친 뒤: python3 tools/build.py && python3 tools/check.py. 이 파일은 배포 제외."
+  ],
+  "name": "MereCinema",
+  "name_ko": "맑은시네마",
+  "legal_name": "MereCinema, Inc.",
+  "url": "https://merecinema.net",
+  "hq": {
+    "unit": "#1701",
+    "street": "288 Digital-ro",
+    "building": "Daeryung Post Tower 1",
+    "district": "Guro-gu",
+    "city": "Seoul",
+    "postal": "08390",
+    "country": "South Korea"
+  },
+  "phone": "+82 70 4177 0224",
+  "email": "oui@merecinema.net",
+  "us_office": {
+    "street": "372 Bellver",
+    "city": "Lake Forest",
+    "region": "CA",
+    "postal": "92630"
+  }
+}

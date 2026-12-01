@@ -1,0 +1,1493 @@
+{
+  "_readme": [
+    "films.html(맑은시네마) 작품 목록의 유일한 원본. films 안 순서 = 구조화 데이터 순서·공유 이미지(포스터 있는 앞 5편) 순서. 화면 순서는 sections.",
+    "sections: 작품 구획 = 형식(위 → 아래 Features → Shorts → Series, 사용자 확정 12-02). form = 작품 form 값, title = 구획 제목, films = 구획 안 작품 id 순서.",
+    "  모든 작품이 자기 form 구획에 정확히 한 번(check.py 10번). 팝업 ‹ ›·n / N은 누른 카드의 구획 안. films.html(A안 채택 12-02)이 구획으로 보여 준다.",
+    "form: feature | short | series(작품 형식 — 구획). 역할(mc_roles)은 구획이 아니라 카드·팝업 설명 줄에 표시.",
+    "poster_ratio: (선택) 포스터 비율 [폭, 높이] — 없으면 1000:1360 세로. T.A.N.K 2만 [16, 9] 가로(사용자 12-02, Series 구획). build.py --poster가 이 비율로 자름.",
+    "고친 뒤: python3 tools/build.py && python3 tools/check.py (README.md 'Films 작품 추가'). 이 파일은 배포 제외(공개 주소에서 404).",
+    "작품 필드: id(소문자-하이픈, 앵커 films#<id>·포스터 images/films/<id>.jpg — 공개 후 바꾸지 않음) · title(영문, Title Case — 예외: Archaeology of love, 사용자 지정 12-02) · title_ko",
+    "  title_original·title_original_lang(선택, 원제) · year(제작연도) · runtime(분, KOBIS) · countries(팝업에서 \" / \"로 이음) · genre · format(선택: Short Film / Series · 10 × 10 min 등)",
+    "  mc_roles(role_labels 키, 1개 이상 — co-production은 Return to Seoul·L'Enfant et le Poulpe, 사용자 12-02) · director · video(선택 {youtube, kind: trailer|teaser|bts, start?} — 없으면 영상 없음, 팝업에 포스터 크게)",
+    "  poster_source(포스터 원본·변환 기록 — build.py --poster 출력 줄) · festivals([{year, event, section?, award?}] — 표시는 최신 → 과거)",
+    "  cast · key_crew([{role(key_crew_roles 중 하나), names}] — 표시 순서는 key_crew_roles 순) · companies(company_labels 키)",
+    "  full_credits([{dept, entries:[{role, names}]}] — 입력 순서 그대로)",
+    "사람 = {en, ko, org?}: en = 공식 영문(한국인 성 먼저·성 대문자 LEE Wanmin / 해외 이름 먼저·성 대문자 Davy CHOU). 미확인이면 \"\"(한글만 표시) — 로마자 확정 후 채운다. org = 소속(괄호로 표시).",
+    "회사 = {en, ko}. 데이터 출처: 작품 정보·출연 = KOBIS(없으면 KMDb), 스태프 = KMDb(+ 해외 작품 공식 배급사 크레딧). 출처는 화면에 표시하지 않음.",
+    "cast: 주연급만 en(사용자 결정 Q8, 주연 목록 = docs/specs/2026-12-01-films-festivals-cast.md 2장), 나머지 출연자는 en \"\"(한글만).",
+    "festivals: 작품당 최대 5개(주요 영화제·수상만, 사용자 결정). 표기 = 회차 서수 + 공식 영문명 — 부문 · 상(여러 개는 쉼표, 개인상은 수상자 괄호). 연도는 year 칸.",
+    "format: 문자열 또는 목록(목록이면 정보 한 줄에서 항목마다 구분 기호 — 예 [\"Series\", \"10 × 10 min\"]). 팝업 정보 줄에만 표시(카드에는 없음 — 구획 제목이 형식).",
+    "next: 그리드 위 차기작 띠(image = 16:9 이미지, build가 1280·640 축소본 생성)."
+  ],
+  "role_labels": {"production": "Production", "co-production": "Co-production", "distribution": "Distribution", "production-service": "Production Service"},
+  "key_crew_roles": [
+    "Screenplay",
+    "Producer",
+    "Producer (Korea)",
+    "Executive Producer",
+    "Executive Producer (Korea)",
+    "Co-producer",
+    "Line Producer",
+    "Director of Photography",
+    "Lighting Director",
+    "Lighting",
+    "Production Design",
+    "Editing",
+    "Music",
+    "Sound",
+    "Costume",
+    "Make-up & Hair",
+    "VFX",
+    "Casting"
+  ],
+  "company_labels": {
+    "production": "Production",
+    "co_production": "Co-production",
+    "in_association": "In association with",
+    "distribution": "Distribution",
+    "distribution_korea": "Distribution (Korea)",
+    "sales": "International Sales"
+  },
+  "sections": [
+    {"form": "feature", "title": "Features", "films": ["return-to-seoul", "archaeology-of-love", "a-living-being", "a-day-seoul", "vanishing", "jesuisla-iamhere", "cities-of-last-things", "warm-after-all", "han-river"]},
+    {"form": "short", "title": "Shorts", "films": ["metaverse-vr", "lenfant-et-le-poulpe", "bekdu-under-the-water"]},
+    {"form": "series", "title": "Series", "films": ["tank-2"]}
+  ],
+  "next": [{"id": "housewife-mr-yang", "title": "Housewife Mr. YANG", "title_ko": "전업주부 양과장", "image": "images/films/housewife-teaser.jpg"}],
+  "films": [
+    {
+      "id": "return-to-seoul",
+      "title": "Return to Seoul",
+      "title_ko": "리턴 투 서울",
+      "form": "feature",
+      "title_original": "Retour à Séoul",
+      "title_original_lang": "fr",
+      "year": 2022,
+      "runtime": 119,
+      "countries": ["France", "South Korea", "Germany", "Belgium"],
+      "genre": "Drama",
+      "mc_roles": ["co-production"],
+      "director": [{"en": "Davy CHOU", "ko": "데이비 추"}],
+      "video": {"youtube": "paCbGAwueUw", "kind": "trailer"},
+      "poster_source": "@포스터/All/ReturnToSeoul.jpeg · 1000×1360 sRGB",
+      "festivals": [
+          {"year": 2022, "event": "75th Cannes Film Festival", "section": "Un Certain Regard"},
+          {"year": 2022, "event": "95th Academy Awards", "section": "International Feature Film", "award": "Shortlist"},
+          {"year": 2022, "event": "23rd Tokyo FILMeX", "section": "Competition", "award": "Special Jury Prize"},
+          {"year": 2022, "event": "48th Los Angeles Film Critics Association Awards", "award": "New Generation Award (Davy CHOU, PARK Jimin)"},
+          {"year": 2022, "event": "Asia Pacific Screen Awards", "award": "Best New Performer (PARK Jimin)"}
+        ],
+      "cast": [
+          {"en": "PARK Jimin", "ko": "박지민"},
+          {"en": "OH Kwangrok", "ko": "오광록"},
+          {"en": "KIM Sunyoung", "ko": "김선영"},
+          {"en": "", "ko": "허진"},
+          {"en": "", "ko": "손승범"}
+        ],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "Davy CHOU", "ko": "데이비 추"}]},
+          {"role": "Director of Photography", "names": [{"en": "Thomas FAVEL", "ko": "토마스 파벨"}]},
+          {"role": "Lighting Director", "names": [{"en": "KANG Donggeon", "ko": "강동건"}]},
+          {"role": "Lighting", "names": [{"en": "Bertrand PRÉVOT", "ko": ""}]},
+          {"role": "Production Design", "names": [{"en": "SHIN Bokoung", "ko": "신보경"}, {"en": "CHOI Chiyoul", "ko": "최치열"}]},
+          {"role": "Editing", "names": [{"en": "Dounia SICHOV", "ko": ""}]},
+          {"role": "Music", "names": [{"en": "Jérémie ARCACHE", "ko": ""}, {"en": "Christophe MUSSET", "ko": ""}]},
+          {"role": "Sound", "names": [{"en": "Dirk BOMBEY", "ko": ""}, {"en": "", "ko": "디아크"}]},
+          {"role": "Costume", "names": [{"en": "Claire DUBIEN", "ko": ""}, {"en": "LEE Chungyeon", "ko": "이충연"}]},
+          {"role": "Make-up & Hair", "names": [{"en": "KIM Juyoung", "ko": "김주영"}]},
+          {"role": "Producer", "names": [{"en": "Charlotte VINCENT", "ko": "샬롯 뱅상"}, {"en": "Katia KHAZAK", "ko": ""}]},
+          {"role": "Co-producer", "names": [{"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Line Producer", "names": [{"en": "Rémi VEYRIÉ", "ko": "레미 베리에"}, {"en": "K. Jonathan PARK", "ko": "조나단 박"}]}
+        ],
+      "companies": {
+          "production": [
+                          {"en": "Aurora Films", "ko": ""},
+                          {"en": "Vandertastic", "ko": ""},
+                          {"en": "Frakas Productions", "ko": ""},
+                          {"en": "MereCinema", "ko": "맑은시네마"}
+                        ],
+          "distribution_korea": [{"en": "Atnine Film", "ko": "엣나인필름"}]
+        },
+      "full_credits": [
+          {
+            "dept": "Directing",
+            "entries": [
+                        {"role": "Screenplay Collaboration", "names": [{"en": "Laure BADUFLE", "ko": ""}]},
+                        {"role": "First Assistant Director", "names": [{"en": "Camille FLEURY", "ko": "카미유 플루어리"}]},
+                        {"role": "Script Supervisor", "names": [{"en": "Marion BERNARD", "ko": ""}]},
+                        {
+                          "role": "Assistant Directors",
+                          "names": [
+                                    {"en": "LEE Jingyu", "ko": "이진규"},
+                                    {"en": "SHIN Donghan", "ko": "신동한"},
+                                    {"en": "LEE Seri", "ko": "이세리"},
+                                    {"en": "JUNG Seojin", "ko": "정서진"}
+                                  ]
+                        },
+                        {"role": "Korean Adaptation", "names": [{"en": "LIM Namoo", "ko": "임나무"}]}
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {"role": "Production Supervisor", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
+                        {"role": "Unit Manager", "names": [{"en": "KIM Hwihwan", "ko": "김휘환"}, {"en": "LEE Yongguk", "ko": "이용국"}]},
+                        {"role": "Assistant Unit Manager", "names": [{"en": "KIM Gyeongjeong", "ko": "김경정"}]},
+                        {"role": "Production Coordinator", "names": [{"en": "SHIN Donghan", "ko": "신동한"}]},
+                        {
+                          "role": "Production Department",
+                          "names": [{"en": "LEE Seungyeon", "ko": "이승연"}, {"en": "YANG Haeun", "ko": "양하은"}, {"en": "HWANG Jeonghyeon", "ko": "황정현"}]
+                        },
+                        {
+                          "role": "Production Assistants",
+                          "names": [
+                                    {"en": "LEE Juhyeon", "ko": "이주현"},
+                                    {"en": "KIM Hyeonsu", "ko": "김현수"},
+                                    {"en": "KIM Gwanghwi", "ko": "김광휘"},
+                                    {"en": "KIM Miji", "ko": "김미지"},
+                                    {"en": "SEO Minseok", "ko": "서민석"},
+                                    {"en": "LEE Wangtak", "ko": "이왕탁"},
+                                    {"en": "LEE Gyeongseop", "ko": "이경섭"},
+                                    {"en": "LEE Jeongwoo", "ko": "이정우"},
+                                    {"en": "LIM Heonmu", "ko": "임헌무"},
+                                    {"en": "LEE Gicheol", "ko": "이기철"},
+                                    {"en": "LEE Seungjin", "ko": "이승진"},
+                                    {"en": "JANG Seongdeok", "ko": "장성덕"},
+                                    {"en": "KIM Jinseok", "ko": "김진석"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {"role": "1st Assistant Camera", "names": [{"en": "PARK Wonseok", "ko": "박원석"}]},
+                        {"role": "2nd Assistant Camera", "names": [{"en": "", "ko": "온야 못젝"}]},
+                        {"role": "Data Manager", "names": [{"en": "YOO Geunuk", "ko": "유근욱"}]},
+                        {"role": "Drone Cinematographer", "names": [{"en": "KIM Taejin", "ko": "김태진"}]},
+                        {"role": "Drone Crew", "names": [{"en": "PARK Hakgyu", "ko": "박학규"}]},
+                        {"role": "B-Camera 1st Assistant", "names": [{"en": "KIM Yeongrae", "ko": "김영래"}, {"en": "JANG Soyeong", "ko": "장소영"}]},
+                        {"role": "B-Camera 2nd Assistant", "names": [{"en": "KEUM Dongin", "ko": "금동인"}, {"en": "PARK Sehyeok", "ko": "박세혁"}]}
+                      ]
+          },
+          {
+            "dept": "Lighting & Grip",
+            "entries": [
+                        {"role": "Lighting 1st Assistant", "names": [{"en": "LEE Jungbin", "ko": "이정빈"}]},
+                        {"role": "Lighting 2nd Assistant", "names": [{"en": "YOON Jaekoog", "ko": "윤재국"}]},
+                        {"role": "Generator Operator", "names": [{"en": "LEE Gicheon", "ko": "이기천"}]},
+                        {"role": "Key Grip", "names": [{"en": "Jeremy TONDEUR", "ko": ""}]},
+                        {"role": "Grip 1st Assistant", "names": [{"en": "", "ko": "포레스트 엣슬러"}]},
+                        {
+                          "role": "Lighting Assistants",
+                          "names": [
+                                    {"en": "IM Jaehyeon", "ko": "임재현"},
+                                    {"en": "KIM Songgeun", "ko": "김송근"},
+                                    {"en": "GIM Namjo", "ko": "김남조"},
+                                    {"en": "KIM Hyoshin", "ko": "김효신"},
+                                    {"en": "JO Hyunjae", "ko": "조현재"},
+                                    {"en": "SONG Changho", "ko": "송창호"},
+                                    {"en": "HAN Jinhyeong", "ko": "한진형"},
+                                    {"en": "LEE Jeongwon", "ko": "이정원"},
+                                    {"en": "KIM Jiyeon", "ko": "김지연"},
+                                    {"en": "SEON Dongju", "ko": "선동주"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Art",
+            "entries": [
+                        {"role": "Art Director", "names": [{"en": "JIN Hyeonjeong", "ko": "진현정"}]},
+                        {
+                          "role": "Set Decorator",
+                          "names": [{"en": "KANG Donghun", "ko": "강동훈"}, {"en": "KIM Suhyeon", "ko": "김수현"}, {"en": "", "ko": "카니타 티쓰"}]
+                        },
+                        {"role": "Scenic Artist", "names": [{"en": "SON Minjeong", "ko": "손민정"}]},
+                        {"role": "Graphic Designer", "names": [{"en": "PARK Jeongwon", "ko": "박정원"}]},
+                        {"role": "Props", "names": [{"en": "KIM Jayun", "ko": "김자윤"}]},
+                        {
+                          "role": "Art Department",
+                          "names": [{"en": "KIM Dohun", "ko": "김도훈"}, {"en": "RYU Chaerim", "ko": "류채림"}, {"en": "KIM Yeji", "ko": "김예지"}]
+                        }
+                      ]
+          },
+          {
+            "dept": "Costume & Make-up",
+            "entries": [
+                        {"role": "Costume Department", "names": [{"en": "KIM Sujeong", "ko": "김수정"}]},
+                        {"role": "Make-up Department", "names": [{"en": "CHO Suyeon", "ko": "조수연"}, {"en": "CHOI Hyeonji", "ko": "최현지"}]},
+                        {"role": "Special Effects Make-up", "names": [{"en": "HONG Gicheon", "ko": "홍기천"}]}
+                      ]
+          },
+          {
+            "dept": "Sound",
+            "entries": [
+                        {"role": "Sound Mixing", "names": [{"en": "Vincent VILLA", "ko": ""}]},
+                        {"role": "Boom Operator", "names": [{"en": "Barbara JUNIOT", "ko": ""}]},
+                        {"role": "Boom Operator Assistant", "names": [{"en": "O Byeongtaek", "ko": "오병택"}]}
+                      ]
+          },
+          {
+            "dept": "Stunts",
+            "entries": [
+                        {"role": "Stunt Coordinator", "names": [{"en": "JUNG Yoonheon", "ko": "정윤헌"}]},
+                        {"role": "Stunt Performers", "names": [{"en": "CHOE Minhyeok", "ko": "최민혁"}, {"en": "LEE Seongmin", "ko": "이성민"}]}
+                      ]
+          },
+          {
+            "dept": "Additional Crew",
+            "entries": [
+                        {"role": "Artistic Advisor", "names": [{"en": "LIM Jeonghye", "ko": "임정혜"}]},
+                        {"role": "Script Translation", "names": [{"en": "LIM Namoo", "ko": "임나무"}]},
+                        {"role": "Casting Manager", "names": [{"en": "PARK Seonok", "ko": "박선옥"}]},
+                        {"role": "Extras Coordinators", "names": [{"en": "LEE Jongmin", "ko": "이종민"}, {"en": "PARK Myeongjae", "ko": "박명재"}]},
+                        {"role": "Additional Extras Assistants", "names": [{"en": "", "ko": "이안 케를록"}, {"en": "KIM Minju", "ko": "김민주"}]},
+                        {"role": "Dialect Coach", "names": [{"en": "LEE Jinbo", "ko": "이진보"}]},
+                        {"role": "Camera Truck Driver", "names": [{"en": "JUNG Byeongyun", "ko": "정병윤"}]},
+                        {"role": "Sound & Grip Truck Driver", "names": [{"en": "KIM Yeongdong", "ko": "김영동"}]},
+                        {"role": "International Crew Drivers", "names": [{"en": "CHOI Jaehun", "ko": "최재훈"}, {"en": "PARK Taeseon", "ko": "박태선"}]},
+                        {"role": "Transportation Captain", "names": [{"en": "YOO Seunghyeon", "ko": "유승현"}]},
+                        {"role": "Head of Accounting", "names": [{"en": "KIM Jihyeok", "ko": "김지혁"}]},
+                        {"role": "Production Accountants", "names": [{"en": "NAM Taeyeong", "ko": "남태영"}, {"en": "KIM Bomi", "ko": "김봄이"}]}
+                      ]
+          },
+          {
+            "dept": "Services & Equipment",
+            "entries": [
+                        {"role": "Casting", "names": [{"en": "", "ko": "더블에스엔터테인먼트"}]},
+                        {"role": "Special Extras", "names": [{"en": "", "ko": "판다미디어"}]},
+                        {"role": "Grip Equipment", "names": [{"en": "PARK Junyong", "ko": "박준용", "org": "밀감"}]},
+                        {"role": "Data Management", "names": [{"en": "SON Jinu", "ko": "손진우", "org": "파라블럼"}]},
+                        {
+                          "role": "Camera Equipment",
+                          "names": [
+                                    {"en": "MIN Jeongsik", "ko": "민정식", "org": "한넥스트"},
+                                    {"en": "CHA Wonho", "ko": "차원호", "org": "블링캠"},
+                                    {"en": "", "ko": "티제이비주얼"}
+                                  ]
+                        },
+                        {"role": "Lighting Equipment", "names": [{"en": "", "ko": "유니온케이엘"}]},
+                        {"role": "Camera Car", "names": [{"en": "", "ko": "삼일렉카"}]},
+                        {"role": "Script Printing", "names": [{"en": "", "ko": "유니크기획인쇄"}]},
+                        {"role": "Wardrobe", "names": [{"en": "", "ko": "스타일7"}]},
+                        {"role": "Stunts", "names": [{"en": "", "ko": "제이크리에이션"}]},
+                        {"role": "Crew Accommodation", "names": [{"en": "", "ko": "머큐어 앰배서더 홍대"}, {"en": "", "ko": "메종 드 웨이브"}]},
+                        {"role": "Quarantine Taxi", "names": [{"en": "", "ko": "콜앤밴"}]},
+                        {"role": "Mobile Phones (International Crew)", "names": [{"en": "", "ko": "케이티엠모바일"}]},
+                        {"role": "SFX Equipment", "names": [{"en": "", "ko": "원테이크"}, {"en": "mbc", "ko": ""}]},
+                        {"role": "Special Lighting Equipment", "names": [{"en": "", "ko": "사운드랜드"}]},
+                        {"role": "Office Supplies", "names": [{"en": "", "ko": "더조은사무기"}]},
+                        {"role": "Picture Vehicles", "names": [{"en": "", "ko": "금호클래식카"}]},
+                        {"role": "Generator Truck", "names": [{"en": "", "ko": "파워텍"}]},
+                        {"role": "Production Supplies & Vehicles", "names": [{"en": "", "ko": "불만제로"}]},
+                        {"role": "Production Supplies", "names": [{"en": "", "ko": "타임"}]},
+                        {"role": "Equipment Transport", "names": [{"en": "", "ko": "스타콘넥트"}]},
+                        {"role": "Vehicle Rental", "names": [{"en": "", "ko": "SK렌트카"}]},
+                        {"role": "Equipment Insurance", "names": [{"en": "", "ko": "DB손해보험"}]},
+                        {"role": "Driver Insurance", "names": [{"en": "", "ko": "메리츠화재"}]},
+                        {"role": "Audit", "names": [{"en": "", "ko": "삼덕회계법인"}]}
+                      ]
+          }
+        ]
+    },
+    {
+      "id": "archaeology-of-love",
+      "title": "Archaeology of love",
+      "title_ko": "사랑의 고고학",
+      "form": "feature",
+      "year": 2022,
+      "runtime": 162,
+      "countries": ["South Korea", "France"],
+      "genre": "Drama",
+      "mc_roles": ["production", "distribution"],
+      "director": [{"en": "LEE Wanmin", "ko": "이완민"}],
+      "video": {"youtube": "PPZTaHH5niA", "kind": "trailer"},
+      "poster_source": "@포스터/All/Archaeologyoflove.jpg · 1000×1360 sRGB",
+      "festivals": [
+          {"year": 2024, "event": "11th Wildflower Film Awards", "award": "Best New Actor (Kiyoon)"},
+          {"year": 2023, "event": "46th Göteborg Film Festival", "section": "Ingmar Bergman Competition"},
+          {"year": 2022, "event": "23rd Jeonju International Film Festival", "section": "Korean Competition", "award": "Best Actor Prize (OK Jayeon)"},
+          {
+            "year": 2022,
+            "event": "48th Seoul Independent Film Festival",
+            "section": "Feature Competition",
+            "award": "Maverick Award, Independent Star Award (Kiyoon)"
+          },
+          {"year": 2022, "event": "33rd Singapore International Film Festival", "section": "Asian Feature Film Competition"}
+        ],
+      "cast": [
+          {"en": "OK Jayeon", "ko": "옥자연"},
+          {"en": "Kiyoon", "ko": "기윤"},
+          {"en": "", "ko": "이동찬"},
+          {"en": "", "ko": "한지완"},
+          {"en": "", "ko": "이창현"},
+          {"en": "", "ko": "하민호"},
+          {"en": "", "ko": "이세리"}
+        ],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
+          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yunseok", "ko": "남윤석"}, {"en": "BANG Hansol", "ko": "방한솔"}]},
+          {"role": "Co-producer", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
+          {"role": "Line Producer", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
+          {"role": "Director of Photography", "names": [{"en": "KIM Jihyun", "ko": "김지현"}]},
+          {"role": "Lighting Director", "names": [{"en": "KANG Donggeon", "ko": "강동건"}]},
+          {"role": "Editing", "names": [{"en": "LEE Yeonjung", "ko": "이연정"}]},
+          {"role": "Music", "names": [{"en": "LEE Minhwi", "ko": "이민휘"}]},
+          {"role": "Sound", "names": [{"en": "GO Subok", "ko": "고수복"}, {"en": "HONG Seongjun", "ko": "홍성준"}]},
+          {"role": "Costume", "names": [{"en": "LEE Chungyeon", "ko": "이충연"}]},
+          {"role": "Make-up & Hair", "names": [{"en": "KIM Juyoung", "ko": "김주영"}]},
+          {"role": "VFX", "names": [{"en": "", "ko": "기분좋은씨너지", "org": "XNERGY"}]}
+        ],
+      "companies": {
+          "production": [{"en": "MereCinema", "ko": "맑은시네마"}, {"en": "Zzzam Films", "ko": "영화사 잠"}],
+          "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}, {"en": "Atnine Film", "ko": "엣나인필름"}],
+          "sales": [{"en": "Studio Bonanza", "ko": "스튜디오 보난자"}]
+        },
+      "full_credits": [
+          {
+            "dept": "Directing",
+            "entries": [
+                        {"role": "First Assistant Director", "names": [{"en": "GANG Jiwon", "ko": "강지원"}]},
+                        {"role": "Script Supervisor", "names": [{"en": "BYEON Yeobin", "ko": "변여빈"}]},
+                        {"role": "Assistant Directors", "names": [{"en": "KIM Seojin", "ko": "김서진"}, {"en": "JIN Hyein", "ko": "진혜인"}]}
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {"role": "Unit Manager", "names": [{"en": "LEE Yongguk", "ko": "이용국"}]},
+                        {
+                          "role": "Production Department",
+                          "names": [
+                                    {"en": "HWANG Jeonghyeon", "ko": "황정현"},
+                                    {"en": "BAEK Seungo", "ko": "백승오"},
+                                    {"en": "YANG Haeun", "ko": "양하은"},
+                                    {"en": "HONG Suji", "ko": "홍수지"},
+                                    {"en": "SHIN Donghan", "ko": "신동한"}
+                                  ]
+                        },
+                        {
+                          "role": "Line Producers",
+                          "names": [{"en": "", "ko": "나탈리 시젤", "org": "키스톤 필름즈"}, {"en": "", "ko": "파스칼 시젤", "org": "키스톤 필름즈"}]
+                        },
+                        {"role": "Production Coordinator", "names": [{"en": "SON Mokin", "ko": "손목인", "org": "키스톤 필름즈"}]},
+                        {"role": "Production Assistant", "names": [{"en": "", "ko": "에밀리 세르바", "org": "키스톤 필름즈"}]}
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {"role": "1st Assistant Camera", "names": [{"en": "KIM Changseok", "ko": "김창석"}]},
+                        {"role": "2nd Assistant Camera", "names": [{"en": "SON Richang", "ko": "손리창"}]},
+                        {"role": "3rd Assistant Camera", "names": [{"en": "LEE Jonghyeok", "ko": "이종혁"}]},
+                        {"role": "4th Assistant Camera", "names": [{"en": "JANG Seeun", "ko": "장세은"}]}
+                      ]
+          },
+          {
+            "dept": "Lighting",
+            "entries": [
+                        {"role": "Lighting 1st Assistant", "names": [{"en": "KIM Suung", "ko": "김수웅"}]},
+                        {"role": "Lighting Crew", "names": [{"en": "KIM Ellim", "ko": "김엘림"}, {"en": "JIN Yangwon", "ko": "진양원"}]}
+                      ]
+          },
+          {
+            "dept": "Costume & Make-up",
+            "entries": [
+                        {"role": "Costume Department", "names": [{"en": "LEE Jeongmin", "ko": "이정민"}]},
+                        {"role": "Make-up Assistants", "names": [{"en": "JANG Jihyeon", "ko": "장지현"}, {"en": "KIM Mina", "ko": "김민아"}]}
+                      ]
+          },
+          {
+            "dept": "Editing",
+            "entries": [
+                        {"role": "Editing Studio", "names": [{"en": "", "ko": "편집실 연정"}]},
+                        {"role": "Editorial Department", "names": [{"en": "SEO Dongsil", "ko": "서동실"}]}
+                      ]
+          },
+          {
+            "dept": "Sound",
+            "entries": [
+                        {"role": "Boom Operator", "names": [{"en": "LEE Eunhye", "ko": "이은혜"}]},
+                        {"role": "Sound Supervisor", "names": [{"en": "HONG Seongjun", "ko": "홍성준", "org": "이너비트 사운드"}]},
+                        {"role": "Dialogue Editor", "names": [{"en": "PARK Hyokyung", "ko": "박효경", "org": "이너비트 사운드"}]},
+                        {"role": "Sound Designer", "names": [{"en": "PARK Chorong", "ko": "박초롱", "org": "이너비트 사운드"}]},
+                        {"role": "Studio Manager", "names": [{"en": "JEONG Jinyeong", "ko": "정진영", "org": "이너비트 사운드"}]},
+                        {
+                          "role": "ADR Recording",
+                          "names": [
+                                    {"en": "AHN Gyeongjin", "ko": "안경진", "org": "빅헤드사운드"},
+                                    {"en": "JIN Junhyeok", "ko": "진준혁", "org": "빅헤드사운드"},
+                                    {"en": "CHO Hanrim", "ko": "조한림", "org": "빅헤드사운드"}
+                                  ]
+                        },
+                        {"role": "Re-recording Mixer", "names": [{"en": "LEE Sanghyuk", "ko": "이상혁", "org": "전주음향마스터링스튜디오"}]},
+                        {
+                          "role": "Sound Mixing",
+                          "names": [
+                                    {"en": "SON Mingon", "ko": "손민곤", "org": "전주음향마스터링스튜디오"},
+                                    {"en": "KIM Hanseul", "ko": "김한슬", "org": "전주음향마스터링스튜디오"}
+                                  ]
+                        },
+                        {
+                          "role": "Sound Library (K-Sound Library)",
+                          "names": [{"en": "KIM Jeongyeon", "ko": "김정연"}, {"en": "LEE Seulbee", "ko": "이슬비"}, {"en": "KIM Gyui", "ko": "김규이"}]
+                        }
+                      ]
+          },
+          {
+            "dept": "Color",
+            "entries": [
+                        {
+                          "role": "DI Colorist",
+                          "names": [{"en": "KIM Hyeonghui", "ko": "김형희", "org": "DVcat"}, {"en": "IM Haksoo", "ko": "임학수", "org": "전주영화제작소"}]
+                        },
+                        {"role": "DI Assistant", "names": [{"en": "KIM Joonhyung", "ko": "김준형", "org": "전주영화제작소"}]}
+                      ]
+          },
+          {
+            "dept": "Additional Crew",
+            "entries": [
+                        {"role": "English Translation & Subtitles", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
+                        {"role": "French Translation", "names": [{"en": "", "ko": "가엘 프랑소와"}]},
+                        {"role": "Extras Director", "names": [{"en": "KIM Jinrae", "ko": "김진래", "org": "메이트엔터테인먼트"}]},
+                        {"role": "Extras Coordinator", "names": [{"en": "KIM Eunji", "ko": "김은지", "org": "메이트엔터테인먼트"}]}
+                      ]
+          },
+          {
+            "dept": "Support",
+            "entries": [
+                        {
+                          "role": "Production Support",
+                          "names": [
+                                    {"en": "", "ko": "영화진흥위원회"},
+                                    {"en": "", "ko": "(재)성남문화재단"},
+                                    {"en": "", "ko": "서울특별시"},
+                                    {"en": "", "ko": "(사)서울영상위원회"},
+                                    {"en": "", "ko": "전주영화제작소"},
+                                    {"en": "", "ko": "전주정보문화산업진흥원"}
+                                  ]
+                        },
+                        {
+                          "role": "Production Support Staff",
+                          "names": [
+                                    {"en": "HAN Incheol", "ko": "한인철", "org": "영화진흥위원회"},
+                                    {"en": "KIM Jihyeong", "ko": "김지형", "org": "영화진흥위원회"},
+                                    {"en": "SHIN Dowon", "ko": "신도원", "org": "영화진흥위원회"},
+                                    {"en": "YOON Hyesuk", "ko": "윤혜숙", "org": "(재)성남문화재단"},
+                                    {"en": "SIM Sangwon", "ko": "심상원", "org": "전주영화제작소"}
+                                  ]
+                        },
+                        {
+                          "role": "Location Support",
+                          "names": [
+                                    {"en": "LEE Geuncheol", "ko": "이근철", "org": "(사)서울영상위원회"},
+                                    {"en": "JUNG Jaehui", "ko": "정재희", "org": "(사)서울영상위원회"},
+                                    {"en": "SEO Yeongil", "ko": "서영일", "org": "한국문화유산협회"},
+                                    {"en": "LEE Gilho", "ko": "이길호", "org": "한국문화유산협회"}
+                                  ]
+                        },
+                        {"role": "Iksan Location Support", "names": [{"en": "CHO Changho", "ko": "조창호", "org": "(사)전주영상위원회"}]},
+                        {"role": "Gangwon Location Support", "names": [{"en": "CHOI Hangyu", "ko": "최한규", "org": "(사)강원영상위원회"}]}
+                      ]
+          },
+          {
+            "dept": "Services & Equipment",
+            "entries": [
+                        {"role": "Camera Equipment", "names": [{"en": "", "ko": "한넥스트"}, {"en": "", "ko": "퍼펙트그립"}, {"en": "", "ko": "에스엘알렌트"}]},
+                        {"role": "Lighting Equipment", "names": [{"en": "", "ko": "유니온"}]}
+                      ]
+          }
+        ]
+    },
+    {
+      "id": "a-living-being",
+      "title": "A Living Being",
+      "title_ko": "천화(遷化)",
+      "form": "feature",
+      "year": 2017,
+      "runtime": 112,
+      "countries": ["South Korea", "France"],
+      "genre": "Drama",
+      "mc_roles": ["production", "distribution"],
+      "director": [{"en": "MIN Byungkook", "ko": "민병국"}],
+      "video": {"youtube": "b7mCl-kHnyc", "kind": "teaser"},
+      "poster_source": "@포스터/All/ALivingBeing.jpg · 5386×7406 CMYK(Japan Color 2001 Coated) → sRGB · 가운데 기준 위 40·아래 41px 잘라 1000:1360",
+      "festivals": [{"year": 2017, "event": "18th Jeonju International Film Festival", "section": "Korean Cinemascape"}],
+      "cast": [
+          {"en": "LEE Ilhwa", "ko": "이일화"},
+          {"en": "YANG Dongkeun", "ko": "양동근"},
+          {"en": "HAH Yeongsoo", "ko": "하용수"},
+          {"en": "", "ko": "이혜정"},
+          {"en": "", "ko": "정나온"},
+          {"en": "", "ko": "윤돈휘"},
+          {"en": "", "ko": "정현주"},
+          {"en": "", "ko": "송현희"},
+          {"en": "", "ko": "남민우"}
+        ],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "MIN Byungkook", "ko": "민병국"}, {"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yunseok", "ko": "남윤석"}]},
+          {"role": "Director of Photography", "names": [{"en": "CHOO Kyoungyeob", "ko": "추경엽", "org": "CGK"}]},
+          {"role": "Production Design", "names": [{"en": "LEE Heejeong", "ko": "이희정"}]},
+          {"role": "Editing", "names": [{"en": "Steve M. CHOE", "ko": "최민영", "org": "C-47 Post Studio"}]},
+          {"role": "Music", "names": [{"en": "LEE Byunghoon", "ko": "이병훈"}]},
+          {
+            "role": "Sound",
+            "names": [
+                      {"en": "JEONG Jongho", "ko": "정종호"},
+                      {"en": "GWAK Ginam", "ko": "곽기남"},
+                      {"en": "LEE Ingyu", "ko": "이인규", "org": "C-47 Post Studio"},
+                      {"en": "SUNG Yoonyong", "ko": "성윤용", "org": "C-47 Post Studio"}
+                    ]
+          },
+          {"role": "Costume", "names": [{"en": "JEONG Jinju", "ko": "정진주"}]},
+          {"role": "Make-up & Hair", "names": [{"en": "JANG Eunjung", "ko": "장은정"}]},
+          {"role": "VFX", "names": [{"en": "KIM Sanghyeuk", "ko": "김상혁", "org": "윈윈픽쳐스"}]}
+        ],
+      "companies": {"production": [{"en": "MereCinema", "ko": "맑은시네마"}], "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}]},
+      "full_credits": [
+          {
+            "dept": "Directing",
+            "entries": [
+                        {"role": "First Assistant Director", "names": [{"en": "HAN Hyemi", "ko": "한혜미"}]},
+                        {
+                          "role": "Script Supervisors",
+                          "names": [{"en": "MAENG Juhyun", "ko": "맹주현", "org": "맹필름"}, {"en": "CHOI Sungeun", "ko": "최성은"}]
+                        },
+                        {"role": "Directing Assistant", "names": [{"en": "PARK Jeonghwan", "ko": "박정환"}]}
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {
+                          "role": "Investors",
+                          "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "KIM Taekyun", "ko": "김태균"}, {"en": "NAM Yunseok", "ko": "남윤석"}]
+                        },
+                        {"role": "Production Supervisor", "names": [{"en": "LEE Channam", "ko": "이찬남"}]},
+                        {"role": "Unit Manager", "names": [{"en": "BANG Seongmin", "ko": "방성민"}]},
+                        {"role": "Production Department", "names": [{"en": "KIM Yuhwa", "ko": "김유화"}]},
+                        {"role": "Jeju Location Coordinator", "names": [{"en": "SHIN Soyeon", "ko": "신소연"}]},
+                        {"role": "Production Assistant", "names": [{"en": "MOON Sukhui", "ko": "문숙희"}]}
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {"role": "Camera Crew", "names": [{"en": "BYUN Jisu", "ko": "변지수"}, {"en": "CHOE Wanghun", "ko": "최왕훈"}]},
+                        {"role": "Steadicam Operator", "names": [{"en": "IM Haejun", "ko": "임해준"}]},
+                        {"role": "Data Manager", "names": [{"en": "SUNG Junmin", "ko": "성준민"}]},
+                        {"role": "Data Management", "names": [{"en": "SON Jinu", "ko": "손진우", "org": "롤세이브"}]},
+                        {"role": "Grip", "names": [{"en": "YU Hongjae", "ko": "유홍재"}]}
+                      ]
+          },
+          {
+            "dept": "Lighting",
+            "entries": [
+                        {"role": "Lighting Crew", "names": [{"en": "BAK Seulgi", "ko": "박슬기"}, {"en": "KIM Gyutae", "ko": "김규태"}]},
+                        {"role": "Lighting Assistant", "names": [{"en": "SHIN Seungsoo", "ko": "신승수"}]}
+                      ]
+          },
+          {
+            "dept": "Art",
+            "entries": [
+                        {"role": "Art Department", "names": [{"en": "LEE Juyeon", "ko": "이주연"}, {"en": "LEE Jieun", "ko": "이지은"}]},
+                        {"role": "Traditional Needlework Design & Styling", "names": [{"en": "SHIN Soyeon", "ko": "신소연"}]},
+                        {"role": "Needlework Props", "names": [{"en": "", "ko": "침선문화연구회 <오래된 바느질>"}]},
+                        {"role": "Picture Car Restoration", "names": [{"en": "CHOI Jeongik", "ko": "최정익", "org": "AUTO RECON"}]}
+                      ]
+          },
+          {
+            "dept": "Costume & Make-up",
+            "entries": [
+                        {"role": "Costume Department", "names": [{"en": "", "ko": "진이네"}]},
+                        {"role": "Costume for LEE Ilhwa", "names": [{"en": "HO Jinyeong", "ko": "호진영"}]},
+                        {
+                          "role": "Make-up for LEE Ilhwa",
+                          "names": [{"en": "KANG Sumin", "ko": "강수민"}, {"en": "LIM Jihyeon", "ko": "임지현"}, {"en": "SEO Yerim", "ko": "서예림"}]
+                        }
+                      ]
+          },
+          {
+            "dept": "Editing",
+            "entries": [
+                        {
+                          "role": "Assistant Editors",
+                          "names": [
+                                    {"en": "JUNG Seonyoung", "ko": "정선영", "org": "C-47 Post Studio"},
+                                    {"en": "KIM Hyeonseo", "ko": "김현서", "org": "C-47 Post Studio"},
+                                    {"en": "JI Yujeong", "ko": "지유정", "org": "C-47 Post Studio"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Music",
+            "entries": [
+                        {"role": "Composer & Piano", "names": [{"en": "LEE Byunghoon", "ko": "이병훈"}]},
+                        {"role": "Violin", "names": [{"en": "KANG Hyein", "ko": "강혜인"}, {"en": "JUNG Jaejin", "ko": "정재진"}]},
+                        {"role": "Viola", "names": [{"en": "HONG Seongwon", "ko": "홍성원"}]},
+                        {"role": "Cello", "names": [{"en": "MIN Yeongae", "ko": "민영애"}]},
+                        {"role": "Guitar", "names": [{"en": "IM Jongdeok", "ko": "임종덕"}]},
+                        {"role": "Score Preparation", "names": [{"en": "KIM Jinhwan", "ko": "김진환"}]},
+                        {"role": "Recording", "names": [{"en": "KIM Heejae", "ko": "김희재", "org": "CS뮤직"}]},
+                        {"role": "Special Thanks", "names": [{"en": "HEO Seongu", "ko": "허성우"}, {"en": "KIM Bomi", "ko": "김봄이"}]}
+                      ]
+          },
+          {
+            "dept": "Sound",
+            "entries": [
+                        {"role": "Re-recording Mixer", "names": [{"en": "LEE Ingyu", "ko": "이인규", "org": "C-47 Post Studio"}]},
+                        {"role": "Re-recording & ADR Mixer", "names": [{"en": "YI Hojun", "ko": "이호준", "org": "C-47 Post Studio"}]},
+                        {"role": "Sound Designer", "names": [{"en": "OH Sora", "ko": "오소라", "org": "C-47 Post Studio"}]},
+                        {"role": "Dialogue Editor", "names": [{"en": "LEE Jihye", "ko": "이지혜", "org": "C-47 Post Studio"}]},
+                        {"role": "Foley Artist", "names": [{"en": "JEONG Jisu", "ko": "정지수", "org": "C-47 Post Studio"}]},
+                        {"role": "Foley Editor", "names": [{"en": "NOH Hyemi", "ko": "노혜미", "org": "C-47 Post Studio"}]}
+                      ]
+          },
+          {
+            "dept": "Post-production",
+            "entries": [
+                        {"role": "Colorist", "names": [{"en": "KIM Jungho", "ko": "김정호"}]},
+                        {"role": "Trailer", "names": [{"en": "PARK Gwangmin", "ko": "박광민"}]}
+                      ]
+          },
+          {
+            "dept": "Marketing & Distribution",
+            "entries": [
+                        {"role": "Head of Distribution & Marketing", "names": [{"en": "HA Minho", "ko": "하민호"}]},
+                        {"role": "Distribution Manager", "names": [{"en": "KIM Jinwoong", "ko": "김진웅"}]},
+                        {"role": "Publicity", "names": [{"en": "HA Taeseon", "ko": "하태선", "org": "토브"}]},
+                        {
+                          "role": "Online Marketing",
+                          "names": [{"en": "", "ko": "㈜맑은소프트"}, {"en": "HA Geunho", "ko": "하근호"}, {"en": "KIM Hyebin", "ko": "김혜빈"}]
+                        },
+                        {"role": "Title Design", "names": [{"en": "MIN Byungkook", "ko": "민병국"}]},
+                        {"role": "Poster Design", "names": [{"en": "LEE Dain", "ko": "이다인"}]},
+                        {
+                          "role": "International Sales",
+                          "names": [
+                                    {"en": "CHAE Huiseung", "ko": "채희승", "org": "미로비전"},
+                                    {"en": "KIM Donghyeon", "ko": "김동현", "org": "미로비전"},
+                                    {"en": "IM Hari", "ko": "임하리", "org": "미로비전"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Additional Crew",
+            "entries": [
+                        {"role": "Japanese Translation", "names": [{"en": "BAE Jingyeom", "ko": "배진겸"}]},
+                        {"role": "Japanese Coaching", "names": [{"en": "HWANG Gyeonggeum", "ko": "황경금"}]},
+                        {"role": "Japanese Advisors", "names": [{"en": "BAE Sieun", "ko": "배시은"}, {"en": "", "ko": "쿠리하라 마리"}]},
+                        {"role": "English Translation", "names": [{"en": "KANG Mingyeong", "ko": "강민경"}, {"en": "JANG Uiseon", "ko": "장의선"}]}
+                      ]
+          },
+          {
+            "dept": "Support",
+            "entries": [
+                        {"role": "Production Support", "names": [{"en": "", "ko": "(사)제주영상위원회"}, {"en": "SSFilm", "ko": ""}]},
+                        {"role": "Distribution Support", "names": [{"en": "", "ko": "경기콘텐츠진흥원 경기영상위원회"}]},
+                        {
+                          "role": "Jeju Film Commission",
+                          "names": [{"en": "YEO Gwanwoong", "ko": "여관웅"}, {"en": "KIM Heeseok", "ko": "김희석"}, {"en": "JANG Suhwan", "ko": "장수환"}]
+                        },
+                        {
+                          "role": "Gyeonggi Film Commission",
+                          "names": [{"en": "SHIM Gyuhong", "ko": "심규홍"}, {"en": "MIN Jiyeon", "ko": "민지연"}, {"en": "LEE Seonyu", "ko": "이선유"}]
+                        },
+                        {
+                          "role": "Backers",
+                          "names": [
+                                    {"en": "LEE Jangho", "ko": "이장호"},
+                                    {"en": "HA Geunho", "ko": "하근호"},
+                                    {"en": "KIM Jaegu", "ko": "김재구"},
+                                    {"en": "SON Changhwan", "ko": "손창환"},
+                                    {"en": "KIM Yeona", "ko": "김연아"},
+                                    {"en": "OH Mijeong", "ko": "오미정"},
+                                    {"en": "CHOI Chigyu", "ko": "최치규"},
+                                    {"en": "BAEK Jonggi", "ko": "백종기"},
+                                    {"en": "CHOI Mujin", "ko": "최무진"},
+                                    {"en": "JIN Taeok", "ko": "진태옥"},
+                                    {"en": "LEE Seungjun", "ko": "이승준"},
+                                    {"en": "KWON Daeheon", "ko": "권대헌"},
+                                    {"en": "NAM Sangho", "ko": "남상호"},
+                                    {"en": "KIM Seunghwan", "ko": "김승환"},
+                                    {"en": "LIM Yeonggwang", "ko": "임영광"},
+                                    {"en": "YOON Seunghyeong", "ko": "윤승형"},
+                                    {"en": "CHOI Donguk", "ko": "최동욱"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Services & Equipment",
+            "entries": [
+                        {
+                          "role": "Camera Equipment",
+                          "names": [
+                                    {"en": "HAN Deoknyeong", "ko": "한덕녕", "org": "SSFilm"},
+                                    {"en": "BYUN Jaemin", "ko": "변재민", "org": "SSFilm"},
+                                    {"en": "", "ko": "제이포 엔터테인먼트"}
+                                  ]
+                        },
+                        {"role": "Lighting Equipment", "names": [{"en": "", "ko": "한빛라이트"}, {"en": "", "ko": "광음좌"}]}
+                      ]
+          }
+        ]
+    },
+    {
+      "id": "metaverse-vr",
+      "title": "Metaverse – VR",
+      "title_ko": "메타버스",
+      "form": "short",
+      "year": 2022,
+      "runtime": 25,
+      "countries": ["South Korea"],
+      "genre": "Sci-Fi, Drama",
+      "format": "Short Film",
+      "mc_roles": ["production"],
+      "director": [{"en": "HA Minho", "ko": "하민호"}],
+      "video": {"youtube": "fIqdYPJwwWg", "kind": "bts"},
+      "poster_source": "@포스터/All/Metaverse.jpg · 1000×1360 sRGB"
+    },
+    {
+      "id": "vanishing",
+      "title": "Vanishing",
+      "title_ko": "배니싱: 미제사건",
+      "form": "feature",
+      "title_original": "Matin calme",
+      "title_original_lang": "fr",
+      "year": 2021,
+      "runtime": 87,
+      "countries": ["France"],
+      "genre": "Crime, Thriller",
+      "mc_roles": ["production-service"],
+      "director": [{"en": "Denis DERCOURT", "ko": "드니 데르쿠르"}],
+      "video": {"youtube": "TjC-dmcWGRU", "kind": "trailer"},
+      "poster_source": "@포스터/All/Vanishing.jpeg · 1400×1995 sRGB · 위 72·아래 19px 잘라 1000:1360",
+      "festivals": [{"year": 2021, "event": "26th Busan International Film Festival", "section": "World Cinema"}, {"year": 2021, "event": "31st Noir in Festival", "section": "Competition"}],
+      "cast": [
+          {"en": "YOO Yeonseok", "ko": "유연석"},
+          {"en": "Olga KURYLENKO", "ko": "올가 쿠릴렌코"},
+          {"en": "YEA Jiwon", "ko": "예지원"},
+          {"en": "", "ko": "최무성"},
+          {"en": "", "ko": "박소이"},
+          {"en": "", "ko": "이승준"},
+          {"en": "", "ko": "성지루"}
+        ],
+      "key_crew": [
+          {"role": "Producer", "names": [{"en": "Alexis DANTEC", "ko": "알렉시스 단텍"}]},
+          {"role": "Director of Photography", "names": [{"en": "Axel COSNEFROY", "ko": "악셀 코스네프로이"}]},
+          {"role": "Sound", "names": [{"en": "Xavier DREYFUSS", "ko": "자비에 드레이퍼스"}]},
+          {"role": "Producer (Korea)", "names": [{"en": "NAM Yunseok", "ko": "남윤석"}]}
+        ],
+      "companies": {
+          "production": [{"en": "The French Connection", "ko": ""}],
+          "distribution_korea": [{"en": "", "ko": "로아앤코홀딩스"}, {"en": "", "ko": "제이앤씨미디어그룹"}]
+        }
+    },
+    {
+      "id": "jesuisla-iamhere",
+      "title": "#jesuislà – #iamhere",
+      "title_ko": "아이엠히어",
+      "form": "feature",
+      "year": 2019,
+      "runtime": 97,
+      "countries": ["France"],
+      "genre": "Romance, Comedy",
+      "mc_roles": ["production-service"],
+      "director": [{"en": "Éric LARTIGAU", "ko": "에릭 라티고"}],
+      "video": {"youtube": "mFniGc1NKk4", "kind": "trailer"},
+      "poster_source": "@포스터/All/#iamhere.jpg · 1000×1360 sRGB",
+      "festivals": [{"year": 2019, "event": "24th Busan International Film Festival", "section": "World Cinema"}],
+      "cast": [
+          {"en": "Alain CHABAT", "ko": "알랭 샤바"},
+          {"en": "BAE Doona", "ko": "배두나"},
+          {"en": "", "ko": "정윤하"},
+          {"en": "", "ko": "송경의"},
+          {"en": "", "ko": "김강민"},
+          {"en": "", "ko": "이명자"},
+          {"en": "", "ko": "선종남"},
+          {"en": "", "ko": "김자금"},
+          {"en": "", "ko": "강현중"},
+          {"en": "", "ko": "엄지만"},
+          {"en": "", "ko": "남승화"},
+          {"en": "", "ko": "이지민"},
+          {"en": "", "ko": "임용순"},
+          {"en": "", "ko": "김학룡"},
+          {"en": "", "ko": "이지애"},
+          {"en": "", "ko": "신서현"},
+          {"en": "", "ko": "장영배"},
+          {"en": "", "ko": "김이슬"},
+          {"en": "", "ko": "김시을"},
+          {"en": "", "ko": "조윤선"},
+          {"en": "", "ko": "김남순"},
+          {"en": "", "ko": "이혜라"},
+          {"en": "", "ko": "송유빈"},
+          {"en": "", "ko": "신준섭"},
+          {"en": "", "ko": "은수"},
+          {"en": "", "ko": "김국현"},
+          {"en": "", "ko": "천진"},
+          {"en": "", "ko": "한슬"},
+          {"en": "", "ko": "이태빈"},
+          {"en": "", "ko": "장세아"}
+        ],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "Éric LARTIGAU", "ko": "에릭 라티고"}, {"en": "Thomas BIDEGAIN", "ko": "토마스 비더게인"}]},
+          {"role": "Producer", "names": [{"en": "Edouard WEIL", "ko": "에드아르드 웨일"}, {"en": "Alice GIRARD", "ko": "앨리스 지라드"}]},
+          {"role": "Executive Producer (Korea)", "names": [{"en": "NAM Yunseok", "ko": "남윤석"}, {"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Director of Photography", "names": [{"en": "Laurent TANGY", "ko": "로랑 탕기"}]},
+          {"role": "Production Design", "names": [{"en": "CHOI Chiyoul", "ko": "최치열"}]},
+          {"role": "Costume", "names": [{"en": "KIM Hakyung", "ko": "김하경"}, {"en": "YI Hyeran", "ko": "이혜란"}]},
+          {"role": "Make-up & Hair", "names": [{"en": "YI Jeongsuk", "ko": "이정숙"}, {"en": "HAN Eunkyoung", "ko": "한은경"}]},
+          {"role": "Casting", "names": [{"en": "SHIN Jaeyeon", "ko": "신재연"}]}
+        ],
+      "companies": {"production": [{"en": "Gaumont", "ko": "고몽"}], "distribution_korea": [{"en": "Next Entertainment World", "ko": "넥스트엔터테인먼트월드"}]},
+      "full_credits": [
+          {
+            "dept": "Directing",
+            "entries": [
+                        {
+                          "role": "Assistant Directors",
+                          "names": [
+                                    {"en": "LIM Sungchol", "ko": "임성철"},
+                                    {"en": "K. Jonathan PARK", "ko": "조나단 박"},
+                                    {"en": "KIM Dohyeong", "ko": "김도형"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {"role": "Producer (Korea)", "names": [{"en": "LEE Jeongseok", "ko": "이정석"}]},
+                        {"role": "Line Producer", "names": [{"en": "OH Jonghwan", "ko": "오종환"}]},
+                        {"role": "Unit Managers", "names": [{"en": "CHOI Daehyeong", "ko": "최대형"}, {"en": "OH Hyeongju", "ko": "오형주"}]},
+                        {
+                          "role": "Production Department",
+                          "names": [
+                                    {"en": "BANG Hansol", "ko": "방한솔"},
+                                    {"en": "BAE Myeongsun", "ko": "배명선"},
+                                    {"en": "KIM Chaerim", "ko": "김채림"},
+                                    {"en": "CHOI Minseok", "ko": "최민석"},
+                                    {"en": "KIM Sangyun", "ko": "김상윤"},
+                                    {"en": "CHOE Yeongmuk", "ko": "최영묵"},
+                                    {"en": "SEO Gyungbae", "ko": "서경배"},
+                                    {"en": "HAN Dongseok", "ko": "한동석"},
+                                    {"en": "HAN Sangbae", "ko": "한상배"}
+                                  ]
+                        },
+                        {
+                          "role": "Locations",
+                          "names": [{"en": "KIM Taeyeong", "ko": "김태영"}, {"en": "LEE Yongguk", "ko": "이용국"}, {"en": "CHOI Hyeongi", "ko": "최현기"}]
+                        },
+                        {"role": "Casting Managers", "names": [{"en": "KIM Jageum", "ko": "김자금"}, {"en": "PARK Seonok", "ko": "박선옥"}]},
+                        {"role": "Casting Coordinator", "names": [{"en": "HYUN Soyeon", "ko": "현소연"}]},
+                        {
+                          "role": "Extras Coordinators",
+                          "names": [{"en": "LEE Jinbo", "ko": "이진보"}, {"en": "PARK Myeongjae", "ko": "박명재"}, {"en": "SEO Hyeongi", "ko": "서현기"}]
+                        },
+                        {
+                          "role": "Interpreters",
+                          "names": [
+                                    {"en": "KIM Yeonghwan", "ko": "김영환"},
+                                    {"en": "", "ko": "파스칼"},
+                                    {"en": "JANG Soyeong", "ko": "장소영"},
+                                    {"en": "LEE Namu", "ko": "이나무"},
+                                    {"en": "HAN Ieun", "ko": "한이은"},
+                                    {"en": "KIM Jina", "ko": "김지나"}
+                                  ]
+                        },
+                        {"role": "Production Accountant", "names": [{"en": "JUNG Eunjae", "ko": "정은재"}]},
+                        {
+                          "role": "Accounting Department",
+                          "names": [{"en": "CHOI Somang", "ko": "최소망"}, {"en": "CHO Hangjin", "ko": "조항진"}, {"en": "KANG Minseok", "ko": "강민석"}]
+                        },
+                        {"role": "Equipment Security", "names": [{"en": "CHOI Bongseok", "ko": "최봉석"}, {"en": "PARK Boksun", "ko": "박복순"}]},
+                        {
+                          "role": "Drivers",
+                          "names": [
+                                    {"en": "YOO Seunghyeon", "ko": "유승현"},
+                                    {"en": "KIM Seongu", "ko": "김성우"},
+                                    {"en": "LEE Sangjun", "ko": "이상준"},
+                                    {"en": "", "ko": "쥴리앙"},
+                                    {"en": "LEE Gwanghun", "ko": "이광훈"},
+                                    {"en": "KANG Huimyeong", "ko": "강희명"},
+                                    {"en": "KIM Jonghyeop", "ko": "김종협"},
+                                    {"en": "CHOI Jaehun", "ko": "최재훈"},
+                                    {"en": "PARK Seonghui", "ko": "박성희"},
+                                    {"en": "KIM Seungyeon", "ko": "김승연"},
+                                    {"en": "HAN Janghyeok", "ko": "한장혁"},
+                                    {"en": "", "ko": "아리나"}
+                                  ]
+                        },
+                        {
+                          "role": "French Coaching",
+                          "names": [{"en": "LEE Seula", "ko": "이슬아"}, {"en": "SONG Changyong", "ko": "송창용"}, {"en": "LEE Hanrim", "ko": "이한림"}]
+                        }
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {"role": "Camera Crew", "names": [{"en": "HER Yoonjoo", "ko": "허윤주"}]},
+                        {"role": "Steadicam Operator", "names": [{"en": "KIM Dongju", "ko": "김동주"}, {"en": "KIM Dearim", "ko": "김대림"}]},
+                        {"role": "Steadicam Assistant", "names": [{"en": "CHA Donghun", "ko": "차동훈"}]},
+                        {"role": "Jib Operator", "names": [{"en": "SONG Minho", "ko": "송민호"}]},
+                        {"role": "Technocrane Operator", "names": [{"en": "KIM Heeseok", "ko": "김희석"}]},
+                        {"role": "Stills Photographer", "names": [{"en": "PARK Jinho", "ko": "박진호"}]}
+                      ]
+          },
+          {
+            "dept": "Lighting",
+            "entries": [
+                        {
+                          "role": "Lighting Crew",
+                          "names": [
+                                    {"en": "LEE Deokyong", "ko": "이덕용"},
+                                    {"en": "KANG Uihwa", "ko": "강의화"},
+                                    {"en": "JUNG Gyeongho", "ko": "정경호"},
+                                    {"en": "KIM Seongjun", "ko": "김성준"},
+                                    {"en": "JEGAL Changgyu", "ko": "제갈창규"},
+                                    {"en": "KOO Bonhak", "ko": "구본학"},
+                                    {"en": "JEONG Ikjung", "ko": "정익중"},
+                                    {"en": "AHN Jinhyeok", "ko": "안진혁"},
+                                    {"en": "RYU Suuk", "ko": "류수욱"},
+                                    {"en": "KIM Gaeun", "ko": "김가은"},
+                                    {"en": "KIM Jeonghyeon", "ko": "김정현"},
+                                    {"en": "CHO Yuhyeon", "ko": "조유현"}
+                                  ]
+                        },
+                        {"role": "Generator Operator", "names": [{"en": "KIM Ilsoo", "ko": "김일수"}]}
+                      ]
+          },
+          {
+            "dept": "Art",
+            "entries": [
+                        {
+                          "role": "Art Department",
+                          "names": [
+                                    {"en": "SHIN Byeulna", "ko": "신별나"},
+                                    {"en": "JIN Hyeonjeong", "ko": "진현정"},
+                                    {"en": "BOK Giung", "ko": "복기웅"},
+                                    {"en": "YOON Jihye", "ko": "윤지혜"}
+                                  ]
+                        },
+                        {
+                          "role": "Props",
+                          "names": [
+                                    {"en": "KIM Suhyeon", "ko": "김수현"},
+                                    {"en": "CHOI Eungyeong", "ko": "최은경"},
+                                    {"en": "LEE Juhyeon", "ko": "이주현"},
+                                    {"en": "YU Jangyong", "ko": "유장용"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Costume & Make-up",
+            "entries": [
+                        {
+                          "role": "Costume Department",
+                          "names": [{"en": "KIM Sora", "ko": "김소라"}, {"en": "JEONG Dayeong", "ko": "정다영"}, {"en": "KONG Byeonghwan", "ko": "공병환"}]
+                        },
+                        {
+                          "role": "Make-up Department",
+                          "names": [
+                                    {"en": "KIM Seonmi", "ko": "김선미"},
+                                    {"en": "LEE Huigyeong", "ko": "이희경"},
+                                    {"en": "KIM Hyeyeon", "ko": "김혜연"},
+                                    {"en": "HYUN Yuseung", "ko": "현유승"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Special Effects & Stunts",
+            "entries": [
+                        {"role": "Special Effects", "names": [{"en": "PARK Choulyoung", "ko": "박철용"}, {"en": "YU Hyeonseok", "ko": "유현석"}]},
+                        {"role": "Stunt Performers", "names": [{"en": "HONG Uijeong", "ko": "홍의정"}, {"en": "KIM Seungpil", "ko": "김승필"}]}
+                      ]
+          },
+          {"dept": "Additional Crew", "entries": [{"role": "Culinary Advisor", "names": [{"en": "KIM Nayeong", "ko": "김나영"}]}]}
+        ]
+    },
+    {
+      "id": "tank-2",
+      "title": "T.A.N.K 2",
+      "title_ko": "탱크2",
+      "form": "series",
+      "poster_ratio": [16, 9],
+      "poster_source": "@포스터/20180601_TANK2/TANK2.jpg · 1000×563 sRGB IEC61966-2.1 · 가운데 기준 위 0·아래 1px 잘라 16:9 (가로 — Series 구획 예외, 사용자 12-02)",
+      "year": 2017,
+      "countries": ["France"],
+      "format": ["Series", "10 × 10 min"],
+      "mc_roles": ["production-service"],
+      "director": [{"en": "Samuel BODIN", "ko": ""}],
+      "video": {"youtube": "rwlGxkUMv28", "kind": "trailer"},
+      "festivals": [
+          {"year": 2018, "event": "Luchon TV Festival", "award": "Special Jury Mention for Digital Series Directing"},
+          {"year": 2018, "event": "La Rochelle TV Fiction Festival", "section": "Competition"},
+          {"year": 2018, "event": "COLCOA French Film Festival", "section": "Competition"}
+        ],
+      "cast": [{"en": "Alban LENOIR", "ko": ""}]
+    },
+    {
+      "id": "cities-of-last-things",
+      "title": "Cities of Last Things",
+      "title_ko": "행복도시",
+      "form": "feature",
+      "title_original": "幸福城市",
+      "title_original_lang": "zh-Hant",
+      "year": 2018,
+      "runtime": 106,
+      "countries": ["Taiwan", "China", "United States", "France"],
+      "genre": "Crime, Drama, Sci-Fi",
+      "mc_roles": ["production-service"],
+      "director": [{"en": "Wi Ding HO", "ko": "호위딩"}],
+      "video": {"youtube": "4aTyS2grIRI", "kind": "trailer"},
+      "poster_source": "@포스터/All/CitiesofLastThings.jpg · 1000×1360 sRGB",
+      "festivals": [{"year": 2018, "event": "43rd Toronto International Film Festival", "section": "Platform", "award": "Platform Prize"}],
+      "cast": [
+          {"en": "Hong-Chi LEE", "ko": "리홍기"},
+          {"en": "Jack KAO", "ko": "고첩"},
+          {"en": "Louise GRINBERG", "ko": "루이제 그린버그"},
+          {"en": "", "ko": "석두"},
+          {"en": "", "ko": "정녕"},
+          {"en": "", "ko": "유서기"},
+          {"en": "", "ko": "사장영"}
+        ],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "Wi Ding HO", "ko": "호위딩"}]},
+          {"role": "Producer", "names": [{"en": "Wi Ding HO", "ko": "호위딩"}, {"en": "Chih Hsin HU", "ko": "호지흔"}]},
+          {"role": "Executive Producer", "names": [{"en": "Michael HOGAN", "ko": "마이클 호간"}, {"en": "John PENOTTI", "ko": "존 페노티"}]},
+          {"role": "Director of Photography", "names": [{"en": "Jean-Louis VIALARD", "ko": "장 루이 비알라드"}]}
+        ],
+      "companies": {"production": [{"en": "Changhe Films", "ko": ""}]}
+    },
+    {
+      "id": "warm-after-all",
+      "title": "Warm After All",
+      "title_ko": "짐작보다 따뜻하게",
+      "form": "feature",
+      "year": 2015,
+      "runtime": 87,
+      "countries": ["South Korea"],
+      "genre": "Drama",
+      "mc_roles": ["distribution"],
+      "director": [{"en": "LEE Sangmin", "ko": "이상민"}],
+      "video": {"youtube": "w30625CgbeE", "kind": "trailer"},
+      "poster_source": "@포스터/All/WarmAfterAll.jpg · 1000×1360 Adobe RGB → sRGB",
+      "festivals": [
+          {"year": 2015, "event": "15th Jeonbuk Independent Film Festival", "award": "Grand Prize"},
+          {"year": 2015, "event": "11th Jeju Film Festival", "award": "Audience Award"},
+          {"year": 2015, "event": "16th Jeonju International Film Festival"}
+        ],
+      "cast": [{"en": "LEE Sun", "ko": "이선"}, {"en": "IM Haksun", "ko": "임학순"}, {"en": "", "ko": "백수장"}, {"en": "", "ko": "어성욱"}, {"en": "", "ko": "임종화"}],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "LEE Sangmin", "ko": "이상민"}]},
+          {"role": "Producer", "names": [{"en": "LEE Insu", "ko": "이인수"}]},
+          {"role": "Director of Photography", "names": [{"en": "KIM Munil", "ko": "김문일"}]},
+          {"role": "Lighting", "names": [{"en": "KIM Huitae", "ko": "김희태"}, {"en": "JO Sangwon", "ko": "조상원"}]},
+          {"role": "Production Design", "names": [{"en": "HONG Jaeseon", "ko": "홍재선"}]},
+          {"role": "Editing", "names": [{"en": "PARK Yeongsam", "ko": "박영삼"}]},
+          {"role": "Music", "names": [{"en": "HAN Seongeun", "ko": "한성은"}, {"en": "JEONG Yuri", "ko": "정유리"}]},
+          {"role": "Sound", "names": [{"en": "LEE Jinhee", "ko": "이진희"}, {"en": "KIM Yongju", "ko": "김용주"}]},
+          {"role": "Costume", "names": [{"en": "SIN Jiyeong", "ko": "신지영"}]},
+          {"role": "Make-up & Hair", "names": [{"en": "PARK Hyeseon", "ko": "박혜선"}]},
+          {"role": "VFX", "names": [{"en": "WOO Jehyeon", "ko": "우제현"}]}
+        ],
+      "companies": {"production": [{"en": "Avec-M", "ko": "아베크엠 엔터테인먼트"}], "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}]},
+      "full_credits": [
+          {
+            "dept": "Directing",
+            "entries": [
+                        {"role": "First Assistant Director", "names": [{"en": "KIM Jieun", "ko": "김지은"}]},
+                        {"role": "Script Supervisor", "names": [{"en": "KIM Daun", "ko": "김다운"}]},
+                        {"role": "Assistant Director", "names": [{"en": "LEE Hun", "ko": "이훈"}]},
+                        {"role": "Directing Assistant", "names": [{"en": "PAIK Soojang", "ko": "백수장"}]}
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {
+                          "role": "Investors",
+                          "names": [{"en": "LEE Seongjun", "ko": "이성준"}, {"en": "KOO Seongu", "ko": "구성우"}, {"en": "LEE Sangmin", "ko": "이상민"}]
+                        },
+                        {"role": "Production Supervisor", "names": [{"en": "KIM Hyeokrae", "ko": "김혁래"}]},
+                        {"role": "Production Department", "names": [{"en": "LEE Youngil", "ko": "이영일"}, {"en": "JU Jeongae", "ko": "주정애"}]},
+                        {"role": "Production Assistant", "names": [{"en": "SON Hyeongseok", "ko": "손형석"}]}
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {
+                          "role": "Camera Crew",
+                          "names": [{"en": "BOO Eunjoo", "ko": "부은주"}, {"en": "KIM Yonghyeon", "ko": "김용현"}, {"en": "HONG Seungin", "ko": "홍승인"}]
+                        },
+                        {"role": "Camera Assistant", "names": [{"en": "SONG Hyeonchang", "ko": "송현창"}]},
+                        {"role": "Stills Photographer", "names": [{"en": "CHO Yubin", "ko": "조유빈"}]},
+                        {"role": "Grip", "names": [{"en": "KIM Dongryeong", "ko": "김동령"}]}
+                      ]
+          },
+          {
+            "dept": "Lighting",
+            "entries": [{"role": "Lighting Crew", "names": [{"en": "HAN Gyuseok", "ko": "한규석"}, {"en": "EOM Giseong", "ko": "엄기성"}]}]
+          },
+          {
+            "dept": "Art",
+            "entries": [
+                        {"role": "Art Team Leader", "names": [{"en": "CHO Sehui", "ko": "조세희"}]},
+                        {"role": "Art Department", "names": [{"en": "KIM Yeonhui", "ko": "김연희"}, {"en": "KIM Danbi", "ko": "김단비"}]}
+                      ]
+          },
+          {
+            "dept": "Costume & Make-up",
+            "entries": [
+                        {"role": "Make-up Department", "names": [{"en": "LEE Yuri", "ko": "이유리"}]},
+                        {"role": "Hair Concept", "names": [{"en": "KIM Yanghui", "ko": "김양희"}]}
+                      ]
+          },
+          {
+            "dept": "Editing",
+            "entries": [
+                        {
+                          "role": "Assistant Editors",
+                          "names": [
+                                    {"en": "KIM Chunja", "ko": "김춘자"},
+                                    {"en": "MOON Wonleep", "ko": "문원립"},
+                                    {"en": "KIM Jeonghwan", "ko": "김정환"},
+                                    {"en": "SEO Seunghyeon", "ko": "서승현"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Music",
+            "entries": [
+                        {"role": "Strings", "names": [{"en": "BAE Sinhui", "ko": "배신희"}]},
+                        {"role": "Guitar", "names": [{"en": "PARK Junggwon", "ko": "박중권"}]},
+                        {"role": "Recording & Mix Engineer", "names": [{"en": "SON Yongdeok", "ko": "손용덕"}]},
+                        {"role": "Recording & Mix Studio", "names": [{"en": "", "ko": "바이브 스튜디오"}]}
+                      ]
+          },
+          {
+            "dept": "Sound",
+            "entries": [
+                        {"role": "Supervising Sound Editor", "names": [{"en": "KIM Yongju", "ko": "김용주"}]},
+                        {"role": "Dialogue Mixer", "names": [{"en": "SEO Yeongjun", "ko": "서영준"}]},
+                        {"role": "Sound Effects Mixer", "names": [{"en": "PAK Inhae", "ko": "박인해"}]},
+                        {"role": "Foley Editor", "names": [{"en": "LEE Minseop", "ko": "이민섭"}]},
+                        {"role": "Foley Artist", "names": [{"en": "AHN Giseong", "ko": "안기성"}]},
+                        {"role": "Technical Engineer", "names": [{"en": "KIM Gitak", "ko": "김기탁"}]}
+                      ]
+          },
+          {
+            "dept": "Color",
+            "entries": [
+                        {"role": "Technical Supervisor", "names": [{"en": "O Byeonggeol", "ko": "오병걸"}]},
+                        {"role": "Digital Cinema Supervisor", "names": [{"en": "CHOI Jeonggon", "ko": "최정곤"}]},
+                        {"role": "Digital Colorist", "names": [{"en": "HAN Jaejun", "ko": "한재준"}]}
+                      ]
+          },
+          {
+            "dept": "Marketing & Distribution",
+            "entries": [
+                        {"role": "Head of Distribution", "names": [{"en": "HA Minho", "ko": "하민호"}]},
+                        {"role": "Distribution Coordinators", "names": [{"en": "CHOI Sungeun", "ko": "최성은"}, {"en": "KIM Jinwoong", "ko": "김진웅"}]},
+                        {"role": "Poster Design", "names": [{"en": "SEO Daeho", "ko": "서대호"}]},
+                        {"role": "Logo Design", "names": [{"en": "CHOI Eungyeong", "ko": "최은경"}]}
+                      ]
+          },
+          {
+            "dept": "Additional Crew",
+            "entries": [
+                        {"role": "English Translation", "names": [{"en": "LEE Jaeho", "ko": "이재호"}]},
+                        {"role": "English Proofreading", "names": [{"en": "HAN Juhyeong", "ko": "한주형"}]},
+                        {"role": "Administration", "names": [{"en": "KIM Jinju", "ko": "김진주"}]},
+                        {
+                          "role": "Vehicles",
+                          "names": [
+                                    {"en": "SHIM Jaehui", "ko": "심재희"},
+                                    {"en": "RYU Won", "ko": "류원"},
+                                    {"en": "LIM Hyeongju", "ko": "임형주"},
+                                    {"en": "KIM Ginam", "ko": "김기남"}
+                                  ]
+                        }
+                      ]
+          },
+          {
+            "dept": "Services & Equipment",
+            "entries": [
+                        {"role": "Camera Equipment", "names": [{"en": "HAN Sanguk", "ko": "한상욱"}, {"en": "", "ko": "서울영상미디어센터"}]},
+                        {"role": "Lighting Equipment", "names": [{"en": "JEN Lighting", "ko": ""}]}
+                      ]
+          }
+        ]
+    },
+    {
+      "id": "han-river",
+      "title": "Han River",
+      "title_ko": "한강블루스",
+      "form": "feature",
+      "year": 2016,
+      "runtime": 85,
+      "countries": ["South Korea"],
+      "genre": "Drama",
+      "mc_roles": ["distribution"],
+      "director": [{"en": "LEE Mooyoung", "ko": "이무영"}],
+      "video": {"youtube": "Us7Sdu-fZgg", "kind": "trailer"},
+      "poster_source": "@포스터/All/HanRiver.jpg · 1000×1360 Adobe RGB → sRGB",
+      "festivals": [{"year": 2014, "event": "19th Busan International Film Festival", "section": "Korean Cinema Today – Panorama"}],
+      "cast": [
+          {"en": "BONG Mandae", "ko": "봉만대"},
+          {"en": "KI Taeyoung", "ko": "기태영"},
+          {"en": "KIM Jeongpal", "ko": "김정팔"},
+          {"en": "KIM Huijeong", "ko": "김희정"},
+          {"en": "", "ko": "한민희"},
+          {"en": "", "ko": "권유진"},
+          {"en": "", "ko": "유인영"},
+          {"en": "", "ko": "금새록"}
+        ],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "HAN Changseong", "ko": "한창성"}, {"en": "LEE Mooyoung", "ko": "이무영"}]},
+          {"role": "Producer", "names": [{"en": "SON Byeoungohk", "ko": "손병옥"}]},
+          {"role": "Executive Producer", "names": [{"en": "SON Byeoungohk", "ko": "손병옥"}, {"en": "LEE Mooyoung", "ko": "이무영"}]},
+          {"role": "Co-producer", "names": [{"en": "IM Heechul", "ko": "임희철"}]},
+          {"role": "Director of Photography", "names": [{"en": "KIM Yongheung", "ko": "김용흥", "org": "C.G.K"}]},
+          {"role": "Lighting", "names": [{"en": "LEE Sunyoung", "ko": "이선영"}]},
+          {"role": "Production Design", "names": [{"en": "JEONG Hyeoncheol", "ko": "정현철"}]},
+          {"role": "Editing", "names": [{"en": "KIM Sangbum", "ko": "김상범"}, {"en": "KIM Jaebeom", "ko": "김재범"}]},
+          {"role": "Music", "names": [{"en": "JANG Younggyu", "ko": "장영규", "org": "복숭아"}]},
+          {"role": "Sound", "names": [{"en": "JEONG Inho", "ko": "정인호"}, {"en": "LEE Seungchul", "ko": "이승철", "org": "WaveLab"}]},
+          {"role": "Costume", "names": [{"en": "CHOE Munhui", "ko": "최문희", "org": "무늬나라"}]},
+          {"role": "Make-up & Hair", "names": [{"en": "CHOE Munhui", "ko": "최문희", "org": "무늬나라"}]},
+          {"role": "VFX", "names": [{"en": "JO Yongseok", "ko": "조용석", "org": "4th Creative Party"}]},
+          {"role": "Casting", "names": [{"en": "SIN Junho", "ko": "신준호", "org": "Show Factory ENTERTAINMENT"}]}
+        ],
+      "companies": {
+          "production": [{"en": "Big Hand Entertainment", "ko": "큰손엔터테인먼트"}, {"en": "With All", "ko": "윗돌"}],
+          "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}]
+        },
+      "full_credits": [
+          {
+            "dept": "Directing",
+            "entries": [
+                        {"role": "First Assistant Director", "names": [{"en": "JEONG Hanbichi", "ko": "정한비치"}]},
+                        {"role": "Script Supervisor", "names": [{"en": "KIM Choyun", "ko": "김초윤"}]},
+                        {"role": "Assistant Directors", "names": [{"en": "LEE Geonseok", "ko": "이건석"}, {"en": "LEE Seongbae", "ko": "이성배"}]}
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {
+                          "role": "Investors",
+                          "names": [{"en": "SON Byeoungohk", "ko": "손병옥"}, {"en": "HA Minho", "ko": "하민호"}, {"en": "SON Changhwan", "ko": "손창환"}]
+                        },
+                        {"role": "Production Supervisor", "names": [{"en": "SEO Joonha", "ko": "서준하"}]},
+                        {"role": "Unit Manager", "names": [{"en": "KANG Gyeonga", "ko": "강경아"}]},
+                        {"role": "Production Department", "names": [{"en": "KIM Yunjeong", "ko": "김윤정"}]}
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {"role": "Camera Crew", "names": [{"en": "LIM Changuk", "ko": "임창욱"}, {"en": "YI Chanwoo", "ko": "이찬우"}]},
+                        {"role": "Camera Assistant", "names": [{"en": "CHO Woonghee", "ko": "조웅희"}]},
+                        {"role": "Data Manager", "names": [{"en": "CHO Yuran", "ko": "조유란"}]},
+                        {"role": "Aerial Cinematography", "names": [{"en": "JIN Yongman", "ko": "진용만"}, {"en": "WOO Taesik", "ko": "우태식"}]},
+                        {"role": "Underwater Cinematography", "names": [{"en": "", "ko": "포프라자"}]},
+                        {"role": "Helicam", "names": [{"en": "", "ko": "모노플레인"}]},
+                        {"role": "Focus Puller", "names": [{"en": "KIM Changhyeon", "ko": "김창현"}]},
+                        {"role": "Jib Operator", "names": [{"en": "SIN Jinu", "ko": "신진우"}]},
+                        {"role": "Key Grip", "names": [{"en": "LEE Sanghun", "ko": "이상훈", "org": "퍼스트 모션"}]},
+                        {"role": "Grip", "names": [{"en": "CHOI Dongmin", "ko": "최동민", "org": "퍼스트 모션"}, {"en": "SON Richang", "ko": "손리창"}]}
+                      ]
+          },
+          {
+            "dept": "Lighting",
+            "entries": [
+                        {"role": "Lighting 1st Assistant", "names": [{"en": "WOO Hyoje", "ko": "우효제"}]},
+                        {"role": "Lighting Crew", "names": [{"en": "KIM Chanhee", "ko": "김찬희"}]},
+                        {"role": "Generator Operator", "names": [{"en": "KIM Youngwook", "ko": "김영욱"}]},
+                        {"role": "Lighting Crane Operator", "names": [{"en": "LEE Gijun", "ko": "이기준"}]}
+                      ]
+          },
+          {
+            "dept": "Art",
+            "entries": [
+                        {"role": "Art Team Leaders", "names": [{"en": "PARK Kyunghwan", "ko": "박경환"}, {"en": "KIM Gyeongho", "ko": "김경호"}]},
+                        {
+                          "role": "Art Department",
+                          "names": [
+                                    {"en": "JEONG Sungmok", "ko": "정성목"},
+                                    {"en": "JUNG Wontae", "ko": "정원태"},
+                                    {"en": "", "ko": "교녕"},
+                                    {"en": "", "ko": "장지에"},
+                                    {"en": "HWANG Suyeon", "ko": "황수연"}
+                                  ]
+                        },
+                        {"role": "Props", "names": [{"en": "", "ko": "아날로그 팩토리"}]},
+                        {"role": "Special Effects", "names": [{"en": "PARK Gyeongsu", "ko": "박경수", "org": "DEMOLITION"}]}
+                      ]
+          },
+          {
+            "dept": "Costume & Make-up",
+            "entries": [
+                        {"role": "Make-up & Costume Team Leader", "names": [{"en": "KANG Songok", "ko": "강송옥"}]},
+                        {"role": "Make-up & Costume", "names": [{"en": "AN Jiyoung", "ko": "안지영"}, {"en": "LEE Seoha", "ko": "이서하"}]},
+                        {"role": "Wedding Dress", "names": [{"en": "MOON Gyeongran", "ko": "문경란", "org": "문경란 웨딩"}]}
+                      ]
+          },
+          {
+            "dept": "Editing",
+            "entries": [
+                        {
+                          "role": "Editorial Department",
+                          "names": [
+                                    {"en": "JIN Sojeong", "ko": "진소정"},
+                                    {"en": "CHOE Jaejun", "ko": "최재준"},
+                                    {"en": "JEONG Wonjun", "ko": "정원준"},
+                                    {"en": "KANG Gyeonga", "ko": "강경아"}
+                                  ]
+                        }
+                      ]
+          },
+          {"dept": "Music", "entries": [{"role": "Music Recording", "names": [{"en": "JANG Younggyu", "ko": "장영규"}]}]},
+          {
+            "dept": "Sound",
+            "entries": [
+                        {"role": "Boom Operator", "names": [{"en": "KANG Minwoo", "ko": "강민우"}]},
+                        {"role": "Re-recording Mixer & Sound Effects Designer", "names": [{"en": "NAM Jieun", "ko": "남지은", "org": "WaveLab"}]},
+                        {"role": "Sound Coordinator", "names": [{"en": "SONG Yoonjae", "ko": "송윤재", "org": "WaveLab"}]},
+                        {"role": "Sound Effects Supervisor", "names": [{"en": "JEONG Jiyeong", "ko": "정지영", "org": "WaveLab"}]}
+                      ]
+          },
+          {
+            "dept": "Color",
+            "entries": [
+                        {"role": "Digital Colorist", "names": [{"en": "KIM Hwanok", "ko": "김환옥", "org": "DIGITAL FACTORY"}]},
+                        {"role": "Lab Assistant", "names": [{"en": "KIM Yeongmin", "ko": "김영민", "org": "DIGITAL FACTORY"}]},
+                        {"role": "DI Producer", "names": [{"en": "KIM Seunghui", "ko": "김승희", "org": "DIGITAL FACTORY"}]}
+                      ]
+          },
+          {
+            "dept": "VFX",
+            "entries": [
+                        {"role": "Chief VFX Supervisor", "names": [{"en": "LEE Jeonhyeong", "ko": "이전형", "org": "4th Creative Party"}]},
+                        {"role": "Compositing Lead", "names": [{"en": "PARK Songi", "ko": "박송이", "org": "4th Creative Party"}]},
+                        {"role": "Modeling Lead", "names": [{"en": "KIM Hyungki", "ko": "김형기", "org": "4th Creative Party"}]},
+                        {
+                          "role": "Compositing Artists",
+                          "names": [
+                                    {"en": "KIM Minbeom", "ko": "김민범", "org": "4th Creative Party"},
+                                    {"en": "KIM Yehyang", "ko": "김예향", "org": "4th Creative Party"},
+                                    {"en": "AN Sunkyung", "ko": "안선경", "org": "4th Creative Party"}
+                                  ]
+                        },
+                        {"role": "Project Management Lead", "names": [{"en": "PARK Geunhwa", "ko": "박근화", "org": "4th Creative Party"}]}
+                      ]
+          },
+          {
+            "dept": "Marketing & Distribution",
+            "entries": [
+                        {"role": "Investment & Head of Distribution", "names": [{"en": "HA Minho", "ko": "하민호", "org": "MereCinema"}]},
+                        {"role": "Distribution Coordinator", "names": [{"en": "KIM Jinwoong", "ko": "김진웅", "org": "MereCinema"}]},
+                        {
+                          "role": "Marketing",
+                          "names": [
+                                    {"en": "YU Sunmi", "ko": "유순미", "org": "메가폰"},
+                                    {"en": "PARK Sehyeon", "ko": "박세현", "org": "메가폰"},
+                                    {"en": "YOON Junhee", "ko": "윤준희", "org": "메가폰"}
+                                  ]
+                        },
+                        {
+                          "role": "Online Marketing",
+                          "names": [{"en": "HAN Wook", "ko": "한욱", "org": "미리내이엔티"}, {"en": "KANG Jaeeun", "ko": "강재은", "org": "미리내이엔티"}]
+                        },
+                        {"role": "Advertising Design", "names": [{"en": "JANG Seongeun", "ko": "장성은", "org": "MA+CH"}]},
+                        {"role": "Promotional Video", "names": [{"en": "KIM Sanghyeuk", "ko": "김상혁"}]},
+                        {"role": "Teaser Trailer", "names": [{"en": "BONG Mandae", "ko": "봉만대", "org": "㈜봉이김선달"}]},
+                        {"role": "Main Trailer", "names": [{"en": "HA Minho", "ko": "하민호"}]},
+                        {"role": "Title Calligraphy", "names": [{"en": "KIM Sejong", "ko": "김세종"}]},
+                        {"role": "Music Video", "names": [{"en": "SHIN Jihyeon", "ko": "신지현"}]}
+                      ]
+          },
+          {
+            "dept": "Additional Crew",
+            "entries": [
+                        {
+                          "role": "Casting Support",
+                          "names": [
+                                    {"en": "AHN Taegyu", "ko": "안태규", "org": "고래 ENTERTAINMENT"},
+                                    {"en": "PARK Seongil", "ko": "박성일", "org": "무비 스케치"},
+                                    {"en": "NOH Chihyeong", "ko": "노치형", "org": "NOS ENTERTAINMENT"}
+                                  ]
+                        },
+                        {"role": "Subtitle Translation", "names": [{"en": "LEE Mooyoung", "ko": "이무영"}]}
+                      ]
+          },
+          {
+            "dept": "Services & Equipment",
+            "entries": [
+                        {"role": "Camera Equipment", "names": [{"en": "DIGITAL FACTORY", "ko": ""}]},
+                        {"role": "Lighting Equipment", "names": [{"en": "GANG Daehui", "ko": "강대희"}]},
+                        {"role": "Crew Bus", "names": [{"en": "JUNG Seokwon", "ko": "정석원"}]},
+                        {"role": "Catering", "names": [{"en": "", "ko": "키노빈스"}]},
+                        {"role": "Insurance", "names": [{"en": "RYU Injong", "ko": "류인종", "org": "동부화재"}]}
+                      ]
+          }
+        ]
+    },
+    {
+      "id": "a-day-seoul",
+      "title": "A Day, Seoul",
+      "title_ko": "어떤 날, 서울",
+      "form": "feature",
+      "year": 2015,
+      "runtime": 60,
+      "countries": ["South Korea"],
+      "genre": "Drama",
+      "mc_roles": ["production"],
+      "director": [{"en": "MAENG Juhyun", "ko": "맹주현"}],
+      "poster_source": "@포스터/All/ADaySeoul.jpeg(= 어떤날서울/ADaySeoul01.jpeg) · 1000×1360 Display P3 → sRGB",
+      "cast": [{"en": "PAIK Soojang", "ko": "백수장"}, {"en": "LEE Sanghee", "ko": "이상희"}],
+      "companies": {"production": [{"en": "MereCinema", "ko": "맑은시네마"}]}
+    },
+    {
+      "id": "bekdu-under-the-water",
+      "title": "Bekdu: Under the Water",
+      "title_ko": "백두대간",
+      "form": "short",
+      "year": 2022,
+      "runtime": 11,
+      "countries": ["South Korea"],
+      "genre": "Drama",
+      "format": "Short Film",
+      "mc_roles": ["production"],
+      "director": [{"en": "K. Jonathan PARK", "ko": "조나단 박"}],
+      "video": {"youtube": "M2WpXRSQomw", "kind": "trailer"},
+      "poster_source": "@포스터/All/Bekdu.jpg(= 20230919_백두대간/Main-Poster-Bekdu-v3_LQ.jpg) · 1600×2370 sRGB · 위 40·아래 154px 잘라 1000:1360(디자인 명세 3-2)",
+      "festivals": [{"year": 2023, "event": "20th Seoul International Agape Film Festival", "section": "Film Forum Choice"}],
+      "cast": [{"en": "LEE Somin", "ko": "이소민"}]
+    },
+    {
+      "id": "lenfant-et-le-poulpe",
+      "title": "L'Enfant et le Poulpe",
+      "title_ko": "소년과 낙지",
+      "form": "short",
+      "year": 2019,
+      "format": "Short Film",
+      "mc_roles": ["co-production"],
+      "director": [{"en": "Nils BOUVYER", "ko": ""}],
+      "video": {"youtube": "gAkEx7OSLRA", "kind": "bts"},
+      "poster_source": "@포스터/All/ChildandOctopus.JPG · 1000×1360 sRGB",
+      "cast": [{"en": "LIM Yusung", "ko": ""}, {"en": "KANG Seungho", "ko": ""}, {"en": "JUNG Minjung", "ko": ""}]
+    }
+  ]
+}

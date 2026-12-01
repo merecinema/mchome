@@ -1,0 +1,105 @@
+/* ==============================================
+   films 작품 팝업 — 문서형(예고편 + 정보·크레딧) (2026-12-01 디자인 명세 5장)
+   2026-12-02: css/films.css 160~258줄을 그대로 옮김(값 변경 0). films.html과 시안 3개(docs/mockup/)가 같은 파일을 쓴다.
+   뼈대(버튼·배경·스크롤 잠금)와 "페이지 값 차단"(글꼴·색 토큰·리셋·포커스 링)은 css/player.css.
+   페이지 CSS 다음에 불러온다(같은 점수의 규칙이면 팝업이 이김). 페이지 CSS에 팝업 클래스(.fp-* .cr-* .fc* .fact .sep .nm .ko .org .fest 등)를 쓰지 않는다.
+   ============================================== */
+.film-player[open] { display: block; overflow-y: auto; overscroll-behavior: contain; }
+.film-player .p-btn { z-index: 3; }
+.film-player:focus { outline: none; }   /* 마우스·터치로 열면 팝업 자체에 초점(✕ 링 없음), 키보드로 열면 ✕에 초점 — js/player.js */
+.film-player .p-body { --mw: min(var(--player-max), calc(100vw - 192px), calc((100dvh - 200px) * 16 / 9)); width: var(--mw); margin: 64px auto 96px; }
+.film-player .p-media { width: 100%; }
+.film-player .p-body.is-poster .p-media { width: auto; height: min(calc(100dvh - 220px), 720px); aspect-ratio: 1000 / 1360; background: none; }
+.film-player .p-body.is-poster .p-media img { object-fit: cover; }
+.film-player .p-body.is-poster .p-media::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--c-hairline); pointer-events: none; }
+.film-player .p-body.no-media .p-media { display: none; }
+/* 가로 포스터(T.A.N.K 2, 16:9 — 2026-12-02 추가). 영상이 있는 작품이라 지금은 쓰이지 않음(영상이 없어지면 포스터를 이 비율로 크게) */
+.film-player .p-body.is-poster.is-wide .p-media { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 769px) {
+  .film-player .p-body { --mw: min(calc(100vw - 192px), calc((100dvh - 32px) * 16 / 9)); margin-top: 16px; }
+  .film-player .p-body.is-poster .p-media { height: calc(100dvh - 32px); }
+}
+
+/* 정보 영역 */
+.fp-kind { margin-top: 20px; font-size: .6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; line-height: 1.4; color: var(--c-text-60); }
+.fp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-top: 20px; }
+.fp-kind + .fp-head { margin-top: 6px; }
+.fp-title { font-size: clamp(28px, 3vw, 40px); font-weight: 200; line-height: 1.15; }
+.fp-head .p-count { padding-top: .9em; }
+.fp-sub { margin-top: 6px; font-size: 1rem; line-height: 1.5; color: var(--c-text-80); }
+.fp-orig { color: var(--c-text-60); }
+.fp-facts { margin-top: 16px; font-size: .875rem; color: var(--c-text-80); }   /* tabular-nums 빼기: Inter 하이픈 폭이 바뀜(검수 #8) */
+.fact { white-space: nowrap; }                     /* 항목 하나는 안 꺾이고 항목 사이에서만(검수 #2) */
+.sep { margin: 0 8px 0 4px; color: var(--c-text-50); }   /* 앞의 공백(약 4px) + 4px = 좌우 8px */
+.fp-block { margin-top: 40px; }
+.fp-label { margin-bottom: 12px; font-size: .6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; line-height: 1.4; color: var(--c-text-50); }
+.fest { list-style: none; }
+.fest li { display: flex; gap: 16px; font-size: .875rem; line-height: 1.6; }
+.fest li + li { margin-top: 2px; }
+.fy { flex: none; width: 4ch; color: var(--c-text-50); font-variant-numeric: tabular-nums; }
+.fe { font-weight: 300; color: var(--c-text-80); }
+.fa { font-weight: 500; color: var(--c-text); }
+@media (max-width: 768px) { .fa { display: block; } .fa-sep { display: none; } }   /* 수상은 영화제 이름 아래 줄(검수 #5) */
+
+/* Directed by · Cast · Key Crew · Companies = <dl> (역할 dt + 이름 dd) */
+.cr-row { display: flex; gap: 16px; line-height: 1.6; }
+.cr-row + .cr-row { margin-top: 6px; }
+.cr-row dt { flex: 0 0 12em; font-size: .8125rem; color: var(--c-text-50); padding-top: .1em; }
+.cr-row dd { flex: 1; min-width: 0; font-size: .875rem; }
+.cr-row.dir dd { font-size: 1rem; }
+@media (min-width: 769px) {
+  .cr-key { columns: 2; column-gap: 48px; }
+  .cr-key .cr-row { break-inside: avoid; margin: 0 0 6px; }
+}
+/* 이름 = 영문(흰색) + 한글(흐리게). 한 사람은 줄바꿈 안 함 */
+.nm { white-space: nowrap; }
+.ko { color: var(--c-text-60); }
+.org { color: var(--c-text-50); font-size: .9em; }
+
+/* Full credits (명세 5-6) */
+.fc { margin-top: 40px; }
+.fc summary { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border: 1px solid var(--c-line); border-radius: 999px; font-size: .8125rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-80); cursor: pointer; list-style: none; transition: color .2s ease, border-color .2s ease; }
+.fc summary::-webkit-details-marker { display: none; }
+.fc summary:hover { color: #fff; border-color: rgba(255,255,255,.5); }
+.fc-n { margin-left: -6px; color: var(--c-text-50); font-variant-numeric: tabular-nums; }
+.fc-i { width: 12px; height: 12px; background: currentColor; -webkit-mask: var(--i-down) center / contain no-repeat; mask: var(--i-down) center / contain no-repeat; }
+.fc[open] .fc-i { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) { .fc-i { transition: transform .2s ease; } }
+.fc-body { margin-top: 32px; }
+.fc-dept + .fc-dept { margin-top: 32px; }
+.fc-dept h4 { margin-bottom: 12px; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; line-height: 1.4; }
+.fc-dept dl { columns: 3 220px; column-gap: 40px; }
+.fc-dept dl > div { break-inside: avoid; padding-bottom: 12px; }
+.fc-dept dt { font-size: .75rem; color: var(--c-text-50); line-height: 1.5; }
+.fc-dept dd { font-size: .875rem; line-height: 1.6; }
+
+/* 휴대폰·태블릿 세로: 전체 화면 + 위 56·아래 72 검정 바(films만), 영상은 위에 고정 */
+@media (max-width: 768px) {
+  /* 위 여백을 팝업 padding 대신 본문 margin으로 — sticky 기준이 브라우저와 상관없이 스크롤 영역 맨 위가 되게(검수 #3, iOS Safari 실기기 미확인) */
+  .film-player[open] { display: block; padding-top: 0; }
+  .film-player .p-close:focus-visible { outline-offset: -4px; }   /* 화면 오른쪽 끝에서 링이 잘리지 않게(검수 #4) */
+  .film-player::before, .film-player::after { content: ""; position: fixed; left: 0; right: 0; z-index: 2; background: #000; }
+  .film-player::before { top: 0; height: 56px; }
+  .film-player::after { bottom: 0; height: 72px; }
+  .film-player .p-body { --mw: 100vw; width: 100vw; margin: 56px 0 0; }
+  .film-player .p-body.is-poster .p-media { width: min(calc(100vw - 32px), calc((100dvh - 248px) / 1.36)); height: auto; margin-top: 8px; }
+  .film-player .p-body.is-poster.is-wide .p-media { width: calc(100vw - 32px); }
+  .p-doc { padding: 0 var(--pad) 32px; }
+  .fp-kind { margin-top: 16px; }
+  .fp-head { margin-top: 16px; }
+  .fp-title { font-size: 26px; }
+  .fp-sub { font-size: .9375rem; }
+  .fp-block, .fc { margin-top: 32px; }
+  .fest li { font-size: .8125rem; gap: 12px; }
+  .cr-row dt { flex-basis: 9.5em; font-size: .75rem; }
+  .cr-row dd { font-size: .8125rem; }
+  .fc-dept dd { font-size: .8125rem; }
+}
+@media (max-width: 768px) and (orientation: portrait) {
+  .film-player .p-body.has-video .p-media { position: sticky; top: 56px; z-index: 1; }   /* 위 검정 바(56px) 바로 아래 */
+}
+@media (max-width: 768px) and (orientation: landscape) {
+  .film-player .p-body { --mw: min(100vw, calc((100dvh - 128px) * 16 / 9)); }
+  .film-player .p-body .p-media { width: var(--mw); }
+  .film-player .p-body.is-poster .p-media { width: auto; height: calc(100dvh - 128px); }
+}

@@ -1,73 +1,94 @@
-// Navigation
-const navbar = document.getElementById('navbar');
+/* Films (films.html) — 헤더·첫 화면 배경 영상·작품 팝업 연결
+   포스터 그리드와 팝업 내용(작품마다 <article hidden>)은 tools/build.py가 data/films.json에서 정적 HTML로 만든다.
+   이 파일은 고른 작품의 article만 보이게 하고, 영상/포스터는 공용 js/player.js에 맡긴다.
+   JS가 없으면: 포스터를 누르면 YouTube 예고편(영상 없는 작품은 포스터 이미지)으로 이동, 배경은 정지 이미지.
+   2026-12-02(A안): 작품 목록 = 형식 구획마다 data-film-list 하나 = 팝업 ‹ › 범위, "n / N"은 여는 순간 그 목록 기준.
+   시안 보기 파일(docs/mockup/, build가 만듦)은 <html data-root="../../">로 이미지 경로 앞부분을 알려 준다 — films.html에는 없음. */
+(function () {
+  "use strict";
+  document.documentElement.classList.remove("no-js");
 
-// Navbar scroll effect
-window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-    
-    if (currentScrollY > 100) {
-        navbar.classList.add('scrolled');
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  var desktop = matchMedia("(min-width: 769px)");
+
+  var root = document.documentElement.getAttribute("data-root") || "";
+
+  /* 헤더: 첫 화면 아래 끝이 헤더 아래로 지나가면 바탕(그 전에는 물결 위 투명) */
+  var nav = document.getElementById("navbar");
+  var intro = document.getElementById("intro");
+  function onScroll() { nav.classList.toggle("scrolled", intro.getBoundingClientRect().bottom <= nav.offsetHeight); }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  /* 첫 화면 배경 영상: PC + 움직임 줄이기 꺼짐일 때만 재생(휴대폰·움직임 줄이기 = 정지 이미지, 영상 안 받음) */
+  var video = document.querySelector(".intro-video");
+  function syncVideo() {
+    if (!video) return;
+    if (desktop.matches && !reduce.matches) {
+      video.preload = "auto";
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
     } else {
-        navbar.classList.remove('scrolled');
+      video.pause();
     }
-});
+  }
+  syncVideo();
+  if (desktop.addEventListener) { desktop.addEventListener("change", syncVideo); reduce.addEventListener("change", syncVideo); }
 
+  /* 작품 팝업 — ‹ ›·n / N = 누른 작품이 든 목록(data-film-list) 안 */
+  var lists = Array.prototype.slice.call(document.querySelectorAll("[data-film-list]"));
+  var dlg = document.getElementById("player");
+  var body = document.getElementById("p-body");
+  var links = [];
+  var shown = null;
 
-// Intersection Observer for fade-in animations
-const observerOptions = {
-    threshold: 0.3,
-    rootMargin: '0px'
-};
+  function scopeOf(a) { return Array.prototype.slice.call(a.closest("[data-film-list]").querySelectorAll("a.film")); }
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, observerOptions);
+  function article(a) { return document.getElementById("fp-" + a.dataset.film); }
+  function title(a) { return a.querySelector(".film-title").textContent; }
 
-// Observe elements for animation
-document.addEventListener('DOMContentLoaded', () => {
-    const animatedElements = document.querySelectorAll('.contact-title, .contact-item, .film-section');
-    animatedElements.forEach(el => observer.observe(el));
-});
-
-
-// Parallax effect for hero video
-const heroVideo = document.querySelector('.hero-video');
-let isScrolling = false;
-
-window.addEventListener('scroll', () => {
-    if (!isScrolling) {
-        window.requestAnimationFrame(() => {
-            const scrollTop = window.pageYOffset;
-            const hero = document.querySelector('.hero');
-            
-            if (heroVideo && scrollTop < window.innerHeight) {
-                const heroHeight = hero.offsetHeight;
-                const opacity = 1 - (scrollTop / heroHeight) * 1.5;
-                const scale = 1 + (scrollTop / heroHeight) * 0.1;
-                
-                heroVideo.style.opacity = Math.max(0, opacity);
-                heroVideo.style.transform = `translate(-50%, -50%) scale(${scale})`;
-            } else if (heroVideo) {
-                // 스크롤 범위를 벗어나면 기본 상태로 복원
-                heroVideo.style.transform = 'translate(-50%, -50%)';
-            }
-            
-            isScrolling = false;
-        });
-        isScrolling = true;
+  var player = MCPlayer({
+    dialog: dlg,
+    media: document.getElementById("p-media"),
+    list: function () { return links; },
+    hashOf: function (a) { return a.dataset.film; },
+    mediaOf: function (a) {
+      var d = a.dataset;
+      if (d.yt) {
+        var kind = { teaser: "teaser", bts: "behind the scenes" }[d.kind] || "trailer";
+        return { youtube: d.yt, start: d.start, title: title(a) + " — " + kind };
+      }
+      if (d.noposter) return {};
+      var base = root + "images/films/" + d.film;
+      return { image: { src: base + ".jpg", srcset: base + "-800.jpg 800w, " + base + ".jpg 1000w",
+                        sizes: "(max-width: 768px) calc(100vw - 32px), 500px", alt: title(a) + " — poster" } };
+    },
+    render: function (a) {
+      if (shown) {
+        shown.hidden = true;
+        var d = shown.querySelector("details");
+        if (d) d.open = false;                       /* 작품을 바꾸면 Full credits 접힘 */
+      }
+      shown = article(a);
+      shown.hidden = false;
+      var count = shown.querySelector(".p-count");
+      if (count) count.textContent = (links.indexOf(a) + 1) + " / " + links.length;
+      dlg.setAttribute("aria-labelledby", "t-" + a.dataset.film);
+      body.classList.toggle("has-video", !!a.dataset.yt);
+      body.classList.toggle("is-poster", !a.dataset.yt && !a.dataset.noposter);
+      body.classList.toggle("no-media", !a.dataset.yt && !!a.dataset.noposter);
+      body.classList.toggle("is-wide", !a.dataset.yt && !!a.dataset.wide);   /* 가로 포스터(T.A.N.K 2) */
     }
-});
+  });
 
-// Video loading optimization
-if (heroVideo) {
-    heroVideo.addEventListener('loadeddata', () => {
-        heroVideo.style.opacity = 1;
+  lists.forEach(function (list) {
+    list.addEventListener("click", function (e) {
+      var a = e.target.closest("a.film");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   /* 새 탭 열기는 그대로 */
+      e.preventDefault();
+      links = scopeOf(a);
+      player.open(a, a, e.detail === 0);   /* detail 0 = 키보드(Enter)로 누름 */
     });
-    
-    // Ensure video plays
-    heroVideo.play().catch(() => {});
-}
+  });
+})();
