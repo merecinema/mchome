@@ -30,6 +30,7 @@
     "Line Producer",
     "Director of Photography",
     "Lighting Director",
+    "Gaffer",
     "Lighting",
     "Production Design",
     "Editing",
@@ -87,8 +88,7 @@
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "Davy CHOU", "ko": "데이비 추"}]},
           {"role": "Director of Photography", "names": [{"en": "Thomas FAVEL", "ko": "토마스 파벨"}]},
-          {"role": "Lighting Director", "names": [{"en": "KANG Donggeon", "ko": "강동건"}]},
-          {"role": "Lighting", "names": [{"en": "Bertrand PRÉVOT", "ko": ""}]},
+          {"role": "Gaffer", "names": [{"en": "Bertrand PRÉVOT", "ko": ""}, {"en": "KANG Donggeon", "ko": "강동건"}]},
           {"role": "Production Design", "names": [{"en": "SHIN Bokoung", "ko": "신보경"}, {"en": "CHOI Chiyoul", "ko": "최치열"}]},
           {"role": "Editing", "names": [{"en": "Dounia SICHOV", "ko": ""}]},
           {"role": "Music", "names": [{"en": "Jérémie ARCACHE", "ko": ""}, {"en": "Christophe MUSSET", "ko": ""}]},
