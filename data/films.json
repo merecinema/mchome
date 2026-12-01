@@ -1241,7 +1241,7 @@
       "mc_roles": ["distribution"],
       "director": [{"en": "LEE Mooyoung", "ko": "이무영"}],
       "video": {"youtube": "Us7Sdu-fZgg", "kind": "trailer"},
-      "poster_source": "@포스터/All/HanRiver.jpg · 1000×1360 Adobe RGB → sRGB",
+      "poster_source": "Desktop/HanRiver.jpg(사용자 지정 12-02) · 16418×23623 Adobe RGB → sRGB · 위 900px 자르고 좌우 약 145px 가장자리 늘림 → 1000:1360",
       "festivals": [{"year": 2014, "event": "19th Busan International Film Festival", "section": "Korean Cinema Today – Panorama"}],
       "cast": [
           {"en": "BONG Mandae", "ko": "봉만대"},
