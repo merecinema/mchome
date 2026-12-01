@@ -529,6 +529,7 @@
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "MIN Byungkook", "ko": "민병국"}, {"en": "HA Minho", "ko": "하민호"}]},
           {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yunseok", "ko": "남윤석"}]},
+          {"role": "Line Producer", "names": [{"en": "LEE Channam", "ko": "이찬남"}]},
           {"role": "Director of Photography", "names": [{"en": "CHOO Kyoungyeob", "ko": "추경엽", "org": "CGK"}]},
           {"role": "Production Design", "names": [{"en": "LEE Heejeong", "ko": "이희정"}]},
           {"role": "Editing", "names": [{"en": "Steve M. CHOE", "ko": "최민영", "org": "C-47 Post Studio"}]},
@@ -565,7 +566,6 @@
                           "role": "Investors",
                           "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "KIM Taekyun", "ko": "김태균"}, {"en": "NAM Yunseok", "ko": "남윤석"}]
                         },
-                        {"role": "Production Supervisor", "names": [{"en": "LEE Channam", "ko": "이찬남"}]},
                         {"role": "Unit Manager", "names": [{"en": "BANG Seongmin", "ko": "방성민"}]},
                         {"role": "Production Department", "names": [{"en": "KIM Yuhwa", "ko": "김유화"}]},
                         {"role": "Jeju Location Coordinator", "names": [{"en": "SHIN Soyeon", "ko": "신소연"}]},
