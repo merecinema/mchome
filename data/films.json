@@ -53,7 +53,7 @@
     "sales": "International Sales"
   },
   "sections": [
-    {"form": "feature", "title": "Features", "films": ["return-to-seoul", "archaeology-of-love", "a-living-being", "a-day-seoul", "vanishing", "jesuisla-iamhere", "cities-of-last-things", "warm-after-all", "han-river"]},
+    {"form": "feature", "title": "Features", "films": ["return-to-seoul", "archaeology-of-love", "a-living-being", "just-a-blur", "a-day-seoul", "vanishing", "jesuisla-iamhere", "cities-of-last-things", "warm-after-all", "han-river"]},
     {"form": "short", "title": "Shorts", "films": ["metaverse-vr", "lenfant-et-le-poulpe", "bekdu-under-the-water"]},
     {"form": "series", "title": "Series", "films": ["tank-2"]}
   ],
@@ -738,6 +738,151 @@
                       ]
           }
         ]
+    },
+    {
+      "id": "just-a-blur",
+      "title": "Just a Blur",
+      "title_ko": "허망에 관하여",
+      "form": "feature",
+      "year": 2026,
+      "runtime": 101,
+      "countries": [
+        "South Korea"
+      ],
+      "genre": "Drama",
+      "mc_roles": [
+        "co-production"
+      ],
+      "director": [
+        {
+          "en": "MIN Byungkook",
+          "ko": "민병국"
+        }
+      ],
+      "video": {
+        "youtube": "qE9ZOZM65Ms",
+        "kind": "trailer",
+        "pending": true
+      },
+      "poster_source": "@포스터/포스터_허망에관하여_15세이상.png · 2480×3508 RGB → sRGB · 위 135·아래 0px 잘라 1000:1360 (아래 로고·등급 보존)",
+      "festivals": [
+        {"year": 2026, "event": "27th Jeonju International Film Festival"}
+      ],
+      "cast": [
+        {
+          "en": "MOON Heekyung",
+          "ko": "문희경"
+        },
+        {
+          "en": "SHIN Joonwoo",
+          "ko": "신준우"
+        },
+        {
+          "en": "PARK Hwanhee",
+          "ko": "박환희"
+        },
+        {
+          "en": "HEO Junghee",
+          "ko": ""
+        },
+        {
+          "en": "KIM Miri",
+          "ko": ""
+        }
+      ],
+      "key_crew": [
+        {
+          "role": "Screenplay",
+          "names": [
+            {
+              "en": "MIN Byungkook",
+              "ko": "민병국"
+            }
+          ]
+        },
+        {
+          "role": "Producer",
+          "names": [
+            {
+              "en": "BAEK Seunghye",
+              "ko": ""
+            },
+            {
+              "en": "HA Minho",
+              "ko": "하민호"
+            }
+          ]
+        },
+        {
+          "role": "Director of Photography",
+          "names": [
+            {
+              "en": "LEE Sangwoo",
+              "ko": ""
+            }
+          ]
+        },
+        {
+          "role": "Gaffer",
+          "names": [
+            {
+              "en": "LEE Sangwoo",
+              "ko": ""
+            }
+          ]
+        },
+        {
+          "role": "Production Design",
+          "names": [
+            {
+              "en": "MIN Jiyoo",
+              "ko": ""
+            }
+          ]
+        },
+        {
+          "role": "Editing",
+          "names": [
+            {
+              "en": "MIN Jiyoo",
+              "ko": ""
+            }
+          ]
+        },
+        {
+          "role": "Music",
+          "names": [
+            {
+              "en": "LEE Byunghoon",
+              "ko": "이병훈"
+            }
+          ]
+        },
+        {
+          "role": "Sound",
+          "names": [
+            {
+              "en": "LEE Jungsoo",
+              "ko": "",
+              "org": "Sound Grab"
+            }
+          ]
+        }
+      ],
+      "companies": {
+        "production": [
+          {
+            "en": "Good News",
+            "ko": ""
+          }
+        ],
+        "co_production": [
+          {
+            "en": "MereCinema",
+            "ko": "맑은시네마"
+          }
+        ]
+      }
     },
     {
       "id": "metaverse-vr",
