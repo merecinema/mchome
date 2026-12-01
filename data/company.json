@@ -2,6 +2,7 @@
   "_readme": [
     "회사 주소·연락처의 유일한 원본(F-P6). build.py가 표시 주석에 채운다:",
     "  @company contact → films.html Contact(ADDRESS · CONTACT · US OFFICE) / @company footer → index.html 푸터 주소 한 줄 / films 구조화 데이터(Organization).",
+    "  @company follow → films.html Contact 아래 Follow 줄(social) / Organization sameAs.",
     "고친 뒤: python3 tools/build.py && python3 tools/check.py. 이 파일은 배포 제외."
   ],
   "name": "MereCinema",
@@ -24,5 +25,17 @@
     "city": "Lake Forest",
     "region": "CA",
     "postal": "92630"
-  }
+  },
+  "social": [
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@MereCinema_Seoul",
+      "icon": "yt"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/merecinema/",
+      "icon": "ig"
+    }
+  ]
 }

@@ -607,6 +607,8 @@ def structured_data():
            "email": c["email"], "telephone": c["phone"].replace(" ", ""),
            "address": {"@type": "PostalAddress", "streetAddress": "%s, %s, %s" % (hq["street"], hq["unit"], hq["building"]),
                        "addressLocality": "%s, %s" % (hq["district"], hq["city"]), "postalCode": hq["postal"], "addressCountry": "KR"}}
+    if c.get("social"):
+        org["sameAs"] = [s["url"] for s in c["social"]]
     items = []
     for i, f in enumerate(films, 1):
         m = {"@type": "Movie", "name": f["title"], "alternateName": f["title_ko"], "url": "%s/films#%s" % (SITE, f["id"]),
@@ -640,6 +642,14 @@ def render_company_contact(ind):
     return "\n".join('%s<div class="contact-col"><h3 class="c-label">%s</h3><p class="c-val">%s</p></div>' % (ind, a, b) for a, b in cols)
 
 
+def render_company_follow(ind):
+    """films Contact 아래 공식 채널(Follow) — Designy·Marketty 12-02: 아이콘+글자, 새 탭, rel=me"""
+    items = ['<li><a href="%s" target="_blank" rel="noopener noreferrer me"><span class="fi fi-%s" aria-hidden="true"></span>%s<span class="vh"> (opens in a new tab)</span></a></li>'
+             % (attr(s["url"]), s["icon"], esc(s["name"])) for s in load_company().get("social", [])]
+    lines = ['<div class="follow">', '  <h3 class="c-label">Follow</h3>', '  <ul class="follow-list">'] + ["    " + i for i in items] + ['  </ul>', '</div>']
+    return "\n".join(ind + l for l in lines)
+
+
 def render_company_footer(ind):
     """index.html 푸터 주소 한 줄 — 2026-12-01 전 글자 그대로(공개 화면 불변)"""
     c = load_company()
@@ -651,7 +661,7 @@ def render_company_footer(ind):
 
 DATA_TEMPLATES = {
     ("films", "popups"): render_films_popups, ("films", "meta"): render_films_meta,
-    ("company", "contact"): render_company_contact, ("company", "footer"): render_company_footer,
+    ("company", "contact"): render_company_contact, ("company", "follow"): render_company_follow, ("company", "footer"): render_company_footer,
     ("films", "frame"): render_films_frame, ("films", "count"): render_films_count,
 }
 for _v in "ac":
