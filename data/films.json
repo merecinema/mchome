@@ -70,18 +70,26 @@
     "Musique originale / 오리지널 음악",
     "Ecrit par",
     "D'après une idée originale de",
+    "Consultante scénario et traduction",
     "Produit par",
     "Coproduit par",
     "Producteur exécutif (Corée)",
+    "Producteur associé",
     "Producteur Artistique",
     "Image",
+    "Directeur de la photographie",
     "Montage",
+    "Chef monteur",
     "Musique originale composée par",
+    "Musique originale",
     "Son",
     "Mixage",
+    "Monteur son - Mixeur",
     "Décors",
+    "Directrice artistique",
     "Costumes",
-    "Directeurs de production"
+    "Directeurs de production",
+    "Directrice de casting"
   ],
   "company_labels": {
     "presenter": "Presented by",
@@ -100,7 +108,11 @@
     "fr_soutien": "Avec le soutien de / 공동투자",
     "fr_reperage": "Soutien aux coûts de repérage à Séoul",
     "fr_ventes": "Ventes internationales / 해외 배급사",
-    "fr_distribution_coree": "Distribution (Corée) / 국내 배급"
+    "fr_distribution_coree": "Distribution (Corée) / 국내 배급",
+    "fr_associee_coree": "Production associée Corée",
+    "fr_participation_tv": "Avec la participation de",
+    "fr_soutien_cnc": "Avec le soutien du",
+    "fr_soutien_fr": "Avec le soutien de"
   },
   "sections": [
     {"form": "feature", "title": "Features", "films": ["return-to-seoul", "archaeology-of-love", "a-living-being", "just-a-blur", "a-day-seoul", "vanishing", "jesuisla-iamhere", "tank-2", "cities-of-last-things", "han-river", "warm-after-all"]},
@@ -2471,7 +2483,140 @@
       "director": [{"en": "Nils BOUVYER", "ko": ""}],
       "video": {"youtube": "gAkEx7OSLRA", "kind": "bts"},
       "poster_source": "@포스터/All/ChildandOctopus.JPG · 1000×1360 sRGB",
-      "cast": [{"en": "LIM Yusung", "ko": ""}, {"en": "KANG Seungho", "ko": ""}, {"en": "JUNG Minjung", "ko": ""}]
+      "cast": [{"en": "LIM Yusung", "ko": "임유성"}, {"en": "KANG Seungho", "ko": "강승호"}, {"en": "JUNG Minjung", "ko": "정민정"}],
+      "key_crew": [
+          {"role": "Consultante scénario et traduction", "names": [{"en": "KIM Hyejin", "ko": "김혜진"}]},
+          {"role": "Produit par", "names": [{"en": "Marie AGNÉLY", "ko": ""}]},
+          {"role": "Producteur associé", "names": [{"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Directeur de la photographie", "names": [{"en": "Thomas RAMES", "ko": ""}]},
+          {"role": "Chef monteur", "names": [{"en": "Nicolas SBURLATI", "ko": ""}]},
+          {"role": "Monteur son - Mixeur", "names": [{"en": "Benjamin LAURENT", "ko": ""}]},
+          {"role": "Musique originale", "names": [{"en": "Mike PONTON", "ko": ""}]},
+          {"role": "Directrice artistique", "names": [{"en": "KIM Jiwon", "ko": "김지원"}]},
+          {"role": "Directrice de casting", "names": [{"en": "PARK Sunok", "ko": "박선옥"}]},
+          {"role": "Directeurs de production", "names": [{"en": "Rémi VEYRIÉ", "ko": ""}, {"en": "K. Jonathan PARK", "ko": "조나단 박"}]}
+        ],
+      "companies": {"production": [{"en": "Ysé Productions", "ko": ""}], "fr_associee_coree": [{"en": "MERECINEMA", "ko": "맑은시네마"}], "fr_participation_tv": [{"en": "FRANCE TELEVISIONS — Direction des acquisitions - Pôle court métrage, Aurélie CHESNÉ", "ko": ""}], "fr_soutien_cnc": [{"en": "CENTRE NATIONAL DU CINÉMA ET DE L’IMAGE ANIMÉE", "ko": ""}], "fr_soutien_fr": [{"en": "la PROCIREP et de l’ANGOA", "ko": ""}]},
+      "full_credits": [
+          {
+            "dept": "Avec",
+            "entries": [
+                        {"role": "Jun", "names": [{"en": "LIM Yusung", "ko": "임유성"}]},
+                        {"role": "Tonton Yang", "names": [{"en": "KANG Seungho", "ko": "강승호"}]},
+                        {"role": "Sunhi", "names": [{"en": "JUNG Minjung", "ko": "정민정"}]},
+                        {"role": "Le surveillant", "names": [{"en": "KIM Younghwan", "ko": "김영환"}]},
+                        {"role": "Le chef", "names": [{"en": "KIM Inchul", "ko": "김인철"}]},
+                        {"role": "La vieille dame", "names": [{"en": "PARK Jumsoon", "ko": "박점순"}]},
+                        {"role": "Le pousseur de rickshow", "names": [{"en": "KANG Huijoong", "ko": "강희중"}]},
+                        {"role": "Le moqueur", "names": [{"en": "LEE Kwanghoon", "ko": "이광훈"}]},
+                        {"role": "Le troisième homme", "names": [{"en": "LIM Hyojin", "ko": "임효진"}]},
+                        {"role": "Jiseok", "names": [{"en": "HWANG Jaefeel", "ko": "황재필"}]},
+                        {"role": "La mère", "names": [{"en": "PARK Hyejin", "ko": "박혜진"}]},
+                        {"role": "La fille", "names": [{"en": "LEE Suji", "ko": "이수진"}]},
+                        {"role": "Les joueurs d’échecs", "names": [{"en": "KIM Duksam", "ko": "김덕삼"}, {"en": "CHOI Jungsick", "ko": "최정식"}]},
+                        {"role": "Le fermier", "names": [{"en": "LEE Youngja", "ko": "이영자"}]}
+                      ]
+          },
+          {
+            "dept": "Mise en scène",
+            "entries": [
+                        {"role": "Premier assistant mise en scène", "names": [{"en": "Olbek MARTEL", "ko": ""}]},
+                        {"role": "Second assistant mise en scène", "names": [{"en": "KIM Younghwan", "ko": "김영환"}]},
+                        {"role": "Scripte", "names": [{"en": "WOO Nayeun", "ko": "우나연"}]}
+                      ]
+          },
+          {
+            "dept": "Image",
+            "entries": [
+                        {"role": "Premier assistant opérateur", "names": [{"en": "GO Gwangmyeong", "ko": "고광명"}]},
+                        {"role": "Seconds assistants opérateur", "names": [{"en": "AHN Dongsoo", "ko": "안동수"}, {"en": "CHOI Yoonju", "ko": "최윤주"}]},
+                        {"role": "Data manager", "names": [{"en": "KIM Hyungeun", "ko": "김형은"}]},
+                        {"role": "Opérateur movi", "names": [{"en": "HONG Sunghoon", "ko": "홍성훈"}]},
+                        {"role": "Opérateur steadicam", "names": [{"en": "MOON Kyunghwan", "ko": "문경환"}]}
+                      ]
+          },
+          {
+            "dept": "Électricité",
+            "entries": [
+                        {"role": "Chef électricien", "names": [{"en": "HONG Chorong", "ko": "홍초롱"}]},
+                        {"role": "Électriciens", "names": [{"en": "KIM Donggyun", "ko": "김동균"}, {"en": "CHOI Hyun", "ko": "최현"}]}
+                      ]
+          },
+          {
+            "dept": "Son",
+            "entries": [
+                        {"role": "Ingénieur du son", "names": [{"en": "JEONG Jongho", "ko": "정종호"}]},
+                        {"role": "Assistant son", "names": [{"en": "JEONG Sooyoung", "ko": "정수영"}]}
+                      ]
+          },
+          {
+            "dept": "Décors",
+            "entries": [
+                        {"role": "Accessoiriste", "names": [{"en": "KIM Naye", "ko": "김나예"}]}
+                      ]
+          },
+          {
+            "dept": "Casting",
+            "entries": [
+                        {"role": "Assistante casting", "names": [{"en": "HYUN Soyeon", "ko": "현소연"}]}
+                      ]
+          },
+          {
+            "dept": "Animation",
+            "entries": [
+                        {"role": "Dessinatrice layout - Animatrice", "names": [{"en": "Lisa KLEMENTZ", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Montage",
+            "entries": [
+                        {"role": "Assistante monteur", "names": [{"en": "Cécile VALENTE", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {"role": "Régisseur général", "names": [{"en": "LEE Channam", "ko": "이찬남"}]},
+                        {"role": "Régisseur adjoint", "names": [{"en": "YUN Jungyul", "ko": "윤정열"}]},
+                        {"role": "Stagiaires de production", "names": [{"en": "LEE Yechan", "ko": "이예찬"}, {"en": "MANG Daeun", "ko": "맹다은"}]}
+                      ]
+          },
+          {
+            "dept": "Post-production",
+            "entries": [
+                        {"role": "Étalonneur", "names": [{"en": "Gadiel BENDELAC", "ko": ""}]},
+                        {"role": "Assistant étalonneur - Génériques", "names": [{"en": "Clément LE PENVEN", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Musique",
+            "entries": [
+                        {"role": "Musique originale enregistrée et mixée par", "names": [{"en": "Mike PONTON", "ko": "", "org": "STUDIO FRIGO"}]},
+                        {"role": "« L’enfant et le Poulpe »", "names": [{"en": "la rencontre", "ko": ""}, {"en": "le dessin", "ko": ""}, {"en": "la déambulation", "ko": ""}, {"en": "le vélo", "ko": ""}, {"en": "la mer", "ko": ""}]},
+                        {"role": "Musique existante", "names": [{"en": "« Ari Ari » by JIN DAL RAE (Im Kyoung Min - Lee Seung Han) · T STAR Entertainment · tous droits réservés © 2019", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Prestataires",
+            "entries": [
+                        {"role": "Caméra", "names": [{"en": "DEXTER STUDIO", "ko": ""}]},
+                        {"role": "Accessoires caméra", "names": [{"en": "HAN NEXT", "ko": ""}, {"en": "OCEAN SKY RENTAL", "ko": ""}]},
+                        {"role": "Movi", "names": [{"en": "X-CAM ENTERTAINMENT", "ko": ""}]},
+                        {"role": "DIT", "names": [{"en": "DATA FACTORY", "ko": ""}]},
+                        {"role": "Électricité", "names": [{"en": "TAESUP SHIN", "ko": ""}]},
+                        {"role": "Son", "names": [{"en": "CRAZY SOUND", "ko": ""}]},
+                        {"role": "Véhicules", "names": [{"en": "AJ CAR RENTAL", "ko": ""}, {"en": "DONGSAN RENTAL CAR", "ko": ""}]},
+                        {"role": "Talkies", "names": [{"en": "KUMHO INFO COMMUNICATIONS", "ko": ""}]},
+                        {"role": "Location accessoires", "names": [{"en": "ART ONE", "ko": ""}]},
+                        {"role": "Montage image", "names": [{"en": "L’ATELIER DU FILM", "ko": ""}]},
+                        {"role": "Montage son", "names": [{"en": "LA CHAMBRE ROUGE", "ko": ""}]},
+                        {"role": "Auditorium mixage", "names": [{"en": "À LA PLAGE STUDIO", "ko": ""}]},
+                        {"role": "Laboratoire", "names": [{"en": "LA ROSE POURPRE - CINÉLAB", "ko": ""}]},
+                        {"role": "Agence casting", "names": [{"en": "BEST E&M", "ko": ""}]},
+                        {"role": "Assurances", "names": [{"en": "RUBINI - OVATIO - DB INSURANCE", "ko": ""}]}
+                      ]
+          }
+        ]
     }
   ]
 }
