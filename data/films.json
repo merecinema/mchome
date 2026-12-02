@@ -50,6 +50,24 @@
     "Casting",
     "Choreographer",
     "BTS Director",
+    "Scénario / 시나리오",
+    "Avec la collaboration de / 공동 각본",
+    "D’après le roman Les Disparues de Shanghaï de / 원작 \"더 킬링 룸\"",
+    "Un film produit par / 제작",
+    "Producteur exécutif (Corée) / 한국 프로듀서",
+    "Producteur exécutif (France) / 프랑스 프로듀서",
+    "Producteurs associés / 공동제작자",
+    "Direction de production (Corée) / 제작실장",
+    "Régie générale / 제작부장",
+    "Premiers-assistants réalisateur / 조감독",
+    "Directeur de casting / 캐스팅디렉터",
+    "Image / 촬영",
+    "Montage / 편집",
+    "Son / 동시녹음",
+    "Décors / 미술",
+    "Costumes / 의상",
+    "Maquillage et coiffure / 분장",
+    "Musique originale / 오리지널 음악",
     "Ecrit par",
     "D'après une idée originale de",
     "Produit par",
@@ -74,7 +92,15 @@
     "distribution_korea": "Distribution (Korea)",
     "sales": "International Sales",
     "coproduction": "Coproduction",
-    "supported_by": "Supported by"
+    "supported_by": "Supported by",
+    "fr_presentent": "Présentent / 제공",
+    "fr_coproduction": "En coproduction avec / 공동제공",
+    "fr_association": "En association avec / 공동투자",
+    "fr_participation": "Avec la participation de / 제작지원",
+    "fr_soutien": "Avec le soutien de / 공동투자",
+    "fr_reperage": "Soutien aux coûts de repérage à Séoul",
+    "fr_ventes": "Ventes internationales / 해외 배급사",
+    "fr_distribution_coree": "Distribution (Corée) / 국내 배급"
   },
   "sections": [
     {"form": "feature", "title": "Features", "films": ["return-to-seoul", "archaeology-of-love", "a-living-being", "just-a-blur", "a-day-seoul", "vanishing", "jesuisla-iamhere", "tank-2", "cities-of-last-things", "han-river", "warm-after-all"]},
@@ -1044,26 +1070,336 @@
       "video": {"youtube": "TjC-dmcWGRU", "kind": "trailer"},
       "poster_source": "@포스터/All/Vanishing.jpeg · 1400×1995 sRGB · 위 72·아래 19px 잘라 1000:1360",
       "festivals": [{"year": 2021, "event": "26th Busan International Film Festival", "section": "World Cinema"}, {"year": 2021, "event": "31st Noir in Festival", "section": "Competition"}],
-      "cast": [
-          {"en": "YOO Yeonseok", "ko": "유연석"},
-          {"en": "Olga KURYLENKO", "ko": "올가 쿠릴렌코"},
-          {"en": "YEA Jiwon", "ko": "예지원"},
-          {"en": "", "ko": "최무성"},
-          {"en": "", "ko": "박소이"},
-          {"en": "", "ko": "이승준"},
-          {"en": "", "ko": "성지루"}
-        ],
+      "cast": [{"en": "Olga KURYLENKO", "ko": "올가 쿠릴렌코"}, {"en": "Yeon-Seok YOO", "ko": "유연석"}, {"en": "Ji-Won YE", "ko": "예지원"}],
       "key_crew": [
-          {"role": "Produced by", "names": [{"en": "Alexis DANTEC", "ko": "알렉시스 단텍"}]},
-          {"role": "Director of Photography", "names": [{"en": "Axel COSNEFROY", "ko": "악셀 코스네프로이"}]},
-          {"role": "Sound", "names": [{"en": "Xavier DREYFUSS", "ko": "자비에 드레이퍼스"}]},
-          {"role": "Producer (Korea)", "names": [{"en": "NAM Yoonseok", "ko": "남윤석"}]},
-          {"role": "Executive Producer (Korea)", "names": [{"en": "HA Minho", "ko": "하민호"}]}
+          {"role": "Scénario / 시나리오", "names": [{"en": "Denis DERCOURT", "ko": "드니 데르쿠르"}]},
+          {"role": "Avec la collaboration de / 공동 각본", "names": [{"en": "Marion DOUSSOT", "ko": "마리옹 두소"}]},
+          {"role": "D’après le roman Les Disparues de Shanghaï de / 원작 \"더 킬링 룸\"", "names": [{"en": "Peter MAY", "ko": "피터 메이"}]},
+          {"role": "Un film produit par / 제작", "names": [{"en": "Alexis DANTEC", "ko": "알렉시 단택"}]},
+          {"role": "Producteur exécutif (Corée) / 한국 프로듀서", "names": [{"en": "Min-Ho HA", "ko": "하민호"}]},
+          {"role": "Producteur exécutif (France) / 프랑스 프로듀서", "names": [{"en": "Laura LESTRADE", "ko": "로라 레스트라드"}]},
+          {"role": "Producteurs associés / 공동제작자", "names": [{"en": "Yoon-Seok NAM", "ko": "남윤석"}, {"en": "Fred BELLAÏCHE", "ko": "프레드 벨라이쉬"}]},
+          {"role": "Direction de production (Corée) / 제작실장", "names": [{"en": "Eun-Jae JUNG", "ko": "정은재"}]},
+          {"role": "Régie générale / 제작부장", "names": [{"en": "Han-Sol BANG", "ko": "방한솔"}]},
+          {"role": "Premiers-assistants réalisateur / 조감독", "names": [{"en": "Jérôme BRIERE", "ko": "제롬 브리에르"}, {"en": "K. Jonathan PARK", "ko": "조나단 박"}]},
+          {"role": "Directeur de casting / 캐스팅디렉터", "names": [{"en": "Cheol-Woong CHOI", "ko": "최철웅"}]},
+          {"role": "Image / 촬영", "names": [{"en": "Axel COSNEFROY", "ko": "악셀 콘프루와"}]},
+          {"role": "Montage / 편집", "names": [{"en": "Valentin FÉRON", "ko": "발랑탱 페롱"}]},
+          {"role": "Son / 동시녹음", "names": [{"en": "Xavier DREYFUSS", "ko": "자비에 드레퓨스"}, {"en": "Nicolas LEROY", "ko": "니콜라 르롸"}, {"en": "Alexandre WIDMER", "ko": "알렉상더 빋메르"}]},
+          {"role": "Décors / 미술", "names": [{"en": "Yoon-Hyung SONG", "ko": "송윤형"}]},
+          {"role": "Costumes / 의상", "names": [{"en": "Choong-Yun YI", "ko": "이충연"}, {"en": "Cyril FONTAINE", "ko": "시릴 퐁텐"}]},
+          {"role": "Maquillage et coiffure / 분장", "names": [{"en": "Ju-Young KIM", "ko": "김주영"}]},
+          {"role": "Musique originale / 오리지널 음악", "names": [{"en": "Jérôme LEMONNIER", "ko": "제롬 르모녜"}]}
         ],
-      "companies": {
-          "production": [{"en": "The French Connection", "ko": ""}],
-          "distribution_korea": [{"en": "", "ko": "로아앤코홀딩스"}, {"en": "", "ko": "제이앤씨미디어그룹"}]
-        }
+      "companies": {"fr_presentent": [{"en": "THE FRENCH CONNECTION", "ko": ""}, {"en": "KEYSTONE FILMS", "ko": ""}], "fr_coproduction": [{"en": "RECTANGLE PRODUCTIONS", "ko": ""}], "fr_association": [{"en": "KINOLOGY", "ko": ""}, {"en": "CINEAXE 2", "ko": ""}, {"en": "INDEFILMS 9", "ko": ""}], "fr_participation": [{"en": "Centre National de la Cinématographie et de l’Image Animée", "ko": "프랑스국립영화센터"}, {"en": "KOFIC LOCATION INCENTIVE", "ko": "영화진흥위원회"}, {"en": "CANAL+ et CINE+", "ko": "까날플러스 & 시네플러스"}], "fr_soutien": [{"en": "La PROCIREP", "ko": ""}, {"en": "L’ANGOA", "ko": ""}, {"en": "La SACEM", "ko": ""}, {"en": "CNC – Crédit d’impôts", "ko": ""}], "fr_reperage": [{"en": "SEOUL METROPOLITAN GOVERNMENT", "ko": ""}, {"en": "SEOUL FILM COMMISSION", "ko": ""}], "fr_ventes": [{"en": "KINOLOGY", "ko": ""}], "fr_distribution_coree": [{"en": "", "ko": "로아앤코홀딩스"}, {"en": "", "ko": "제이앤씨미디어그룹"}]},
+      "full_credits": [
+          {
+            "dept": "Cast / 출연",
+            "entries": [
+                        {"role": "Alice LAUNEY / 알리스 로네 박사", "names": [{"en": "Olga KURYLENKO", "ko": "올가 쿠릴렌코"}]},
+                        {"role": "Jin-Ho PARK / 박진호 경감", "names": [{"en": "Yeon-Seok YOO", "ko": "유연석"}]},
+                        {"role": "Mi-Sook LEE / 이미숙", "names": [{"en": "Ji-Won YE", "ko": "예지원"}]},
+                        {"role": "L'Homme aux valises / 군인 [남승일]", "names": [{"en": "Moo-Sung CHOI", "ko": "최무성"}]},
+                        {"role": "La Mère de l'Homme aux valises / 군인 어머니 [황미손]", "names": [{"en": "Won-Mi WON", "ko": "원미원"}]},
+                        {"role": "Dr. LEE / 닥터 리 [이학철]", "names": [{"en": "Seung-Jun LEE", "ko": "이승준"}]},
+                        {"role": "L’Executeur / 중국조폭 [면학철 绵鹤铁]", "names": [{"en": "Woo-Hyung KIM", "ko": "김우형"}]},
+                        {"role": "La Jeune chinoise / 중국여자 [장유선 张维善]", "names": [{"en": "Soo-Ha KIM", "ko": "김수하"}]},
+                        {"role": "Dr. OH / 오박사 [오승환]", "names": [{"en": "Su-Young PARK", "ko": "박수영"}]},
+                        {"role": "La Mère de Jin-Ho / 윤아 할머니 [성길선]", "names": [{"en": "Hae-Yeon GIL", "ko": "길해연"}]},
+                        {"role": "Jae-Yong / 재용 경위 [도재용]", "names": [{"en": "Ji-Roo SUNG", "ko": "성지루"}]},
+                        {"role": "Baek / 백경사 [백성헌]", "names": [{"en": "Dae-Hyun KIM", "ko": "김대현"}]},
+                        {"role": "Le Mafieux chinois / 중국인 보스 [김덕린 金德麟]", "names": [{"en": "Myung-Gon KIM", "ko": "김명곤"}]},
+                        {"role": "Le Père d’Henry / 헨리 아빠 [Paul Williams]", "names": [{"en": "Michael LEE", "ko": "마이클 리"}]},
+                        {"role": "La Mère d’Henry / 헨리 엄마 [Marry Williams]", "names": [{"en": "Maria DANTAS", "ko": "마리아 단타스"}]},
+                        {"role": "Directeur de l’Agence Dream / 인력소개소 소장 [안진성]", "names": [{"en": "Jun-Bae KIM", "ko": "김준배"}]},
+                        {"role": "Yoon-Ah / 윤아 [박윤아]", "names": [{"en": "Soi PARK", "ko": "박소이"}]},
+                        {"role": "Jia / 지아 [유지아]", "names": [{"en": "Ji-Woo SONG", "ko": "송지우"}]},
+                        {"role": "Le Petit Fantôme / 꼬마유령 [Antoine Roussel]", "names": [{"en": "Elouan CASTELNERAC", "ko": "에루안 카스텔니락"}]},
+                        {"role": "Hacker / 해커", "names": [{"en": "Grégory GAULE", "ko": "그레고리 골"}]},
+                        {"role": "Chirurgien Chef / 외과의사(인턴)", "names": [{"en": "Joo-Hyun CHO", "ko": "조주현"}]},
+                        {"role": "L’Indonésien / 인도네시아인 [헨드라 Hendra]", "names": [{"en": "Anupam TRIPATHI", "ko": "아누팜 트리파티"}]},
+                        {"role": "Officier des douanes / 세관원 [한상현]", "names": [{"en": "Won-Jeo JUNG", "ko": "정원조"}]},
+                        {"role": "L’Homme d’entretien / 청소부(법의학연구소) [이상혁]", "names": [{"en": "Ji-Woon SEO", "ko": "서지원"}]},
+                        {"role": "Modérateur de conférence / 심포지엄 [백정환]", "names": [{"en": "Doo-Pil KANG", "ko": "강두필"}]},
+                        {"role": "Policière / 여자경찰 [이선영]", "names": [{"en": "Da-Yoon KI", "ko": "기다윤"}]},
+                        {"role": "Henry / 헨리 [Henry Williams]", "names": [{"en": "Jack Jiwoo HAZELWOOD", "ko": "잭 지우 해즐우드"}]},
+                        {"role": "La Conductrice / 여운전자 [윤예정]", "names": [{"en": "Raeun EUM", "ko": "엄라은"}]},
+                        {"role": "L’Enfant de Chinatown / 헹이", "names": [{"en": "Yeon-Seok YOO", "ko": "유연석"}]},
+                        {"role": "Le Père de l’enfant / 헹이 아버지", "names": [{"en": "No-Jin SUNG", "ko": "성노진"}]},
+                        {"role": "L’Employée du parc / 안전요원 [이현경]", "names": [{"en": "Woo-Yeon JANG", "ko": "장우연"}]}
+                      ]
+          },
+          {
+            "dept": "Mise en scène / 연출팀",
+            "entries": [
+                        {"role": "2e Assistant Réalisateur / 연출부1", "names": [{"en": "Young-Hwan KIM", "ko": "김영환"}]},
+                        {"role": "2e 2e Assistant Réalisateur / 연출부2", "names": [{"en": "Ho-Hyun SONG", "ko": "송호현"}]},
+                        {"role": "Scripte Corée / 스크립터", "names": [{"en": "Gaëlle FRANCOIS", "ko": "가엘 프랑소와"}]},
+                        {"role": "Direction de casting Corée / 캐스팅디렉터(한)", "names": [{"en": "Ah-Rum LIM (KKUN Entertainment)", "ko": "임아름 (KKUN Entertainment)"}]},
+                        {"role": "Casting acteurs de complément / 이미지/보출(한)", "names": [{"en": "Sun-Ok PARK (The Best E&M)", "ko": "박선옥 (The Best E&M)"}]},
+                        {"role": "Chargé de figuration / 보출팀장(한)", "names": [{"en": "Jong-Min LEE", "ko": "이종민"}, {"en": "Hyung-Geun OH", "ko": "오형근"}, {"en": "Kye-Won SO", "ko": "소계원"}]},
+                        {"role": "Direction de casting France / 캐스팅디렉터(프)", "names": [{"en": "Brigitte MOIDON", "ko": "브리지트 뫄동"}]}
+                      ]
+          },
+          {
+            "dept": "Équipe image / 촬영부",
+            "entries": [
+                        {"role": "1er Assistante caméra / 촬영 1st", "names": [{"en": "Laure CANIAUX", "ko": "로르 카니오"}]},
+                        {"role": "2e Assistante caméra Corée / 촬영 2nd(한)", "names": [{"en": "So-Young JANG", "ko": "장소영"}]},
+                        {"role": "2e Assistante caméra France / 촬영 2nd(프)", "names": [{"en": "Camille LEMERCIER", "ko": "카미으 르메르셰"}]},
+                        {"role": "Assistant caméra renfort Corée / 촬영지원(한)", "names": [{"en": "Byoung-Gwan CHAE", "ko": "채병관"}]},
+                        {"role": "Data Manager / 데이터매니져", "names": [{"en": "Jin-Woo SOO", "ko": "손진우"}, {"en": "Seok-Won HAN", "ko": "한석원"}]},
+                        {"role": "Drone / 드론촬영기사", "names": [{"en": "Taek-Geun KIM", "ko": "김택근"}]}
+                      ]
+          },
+          {
+            "dept": "Équipe son / 동시녹음팀",
+            "entries": [
+                        {"role": "Perchman / 붐오퍼레이터(한)", "names": [{"en": "Eugène KIM", "ko": "김유진"}]},
+                        {"role": "Perchman renfort Corée / UST", "names": [{"en": "Jeong-Sook KIM", "ko": "김정숙"}]}
+                      ]
+          },
+          {
+            "dept": "Équipe décoration / 미술팀",
+            "entries": [
+                        {"role": "1er Assistant décorateur / 미술팀", "names": [{"en": "Miso LEE", "ko": "이미소"}]},
+                        {"role": "2e Assistant décorateur / 미술팀", "names": [{"en": "Hyeong-Joo CHA", "ko": "차형주"}]},
+                        {"role": "Accessoiriste / 소품실장", "names": [{"en": "Chang-Jo HYUN", "ko": "현창조"}]},
+                        {"role": "2e accessoiriste / 소품팀장", "names": [{"en": "Seok-Kyun KIM", "ko": "김석균"}]},
+                        {"role": "3e accessoiriste / 소품팀", "names": [{"en": "Dong-Young KANG", "ko": "강동영"}]}
+                      ]
+          },
+          {
+            "dept": "Costumes et Maquillage / 의상팀·분장팀",
+            "entries": [
+                        {"role": "Cheffe costumière préparation / 의상실장(프리)", "names": [{"en": "Hyun-Seo YANG", "ko": "양현서"}]},
+                        {"role": "Habilleuse / 의상팀", "names": [{"en": "Ga-Eun LEE", "ko": "이가은"}]},
+                        {"role": "Maquilleuse / 분장팀", "names": [{"en": "You-Young KIM", "ko": "김유영"}]},
+                        {"role": "Chef maquilleur effets spéciaux / 특수분장", "names": [{"en": "Ki-Cheon HONG", "ko": "홍기천"}]},
+                        {"role": "Maquilleuse effets spéciaux / 특수분장팀", "names": [{"en": "Chae-Bin LEE", "ko": "이채빈"}]}
+                      ]
+          },
+          {
+            "dept": "Electriciens/machinistes / 조명팀·그립",
+            "entries": [
+                        {"role": "Chef électricien / 조명감독(한)", "names": [{"en": "Deok-Yong LEE", "ko": "이덕용"}]},
+                        {"role": "Sous-chef electricien / 조명 1st", "names": [{"en": "Chang-Gyu JEGAL", "ko": "제갈창규"}]},
+                        {"role": "Electriciens / 조명지원", "names": [{"en": "Su-Ho CHOI", "ko": "최수호"}, {"en": "Kyung-Ho JUNG", "ko": "정경호"}, {"en": "Seong-Jun KIM", "ko": "김성준"}, {"en": "Su-Wook RYU", "ko": "류수욱"}, {"en": "Yong-Seok SEO", "ko": "서용석"}]}
+                      ]
+          },
+          {
+            "dept": "Cascades et effets spéciaux / 특효팀",
+            "entries": [
+                        {"role": "Coordinateur d’effets spéciaux / 특효실장", "names": [{"en": "Kwang-Il DOH", "ko": "도광일"}]},
+                        {"role": "Coordinateur d’effets spéciaux préparation / 특효팀장", "names": [{"en": "Yoon-Kyoon SHIN", "ko": "신윤균"}]},
+                        {"role": "Contrôleur de poudre à canon sous licence / 화약기사", "names": [{"en": "Shi-Wan KIM", "ko": "김시완"}]},
+                        {"role": "Coordinateur de cascade / 무술감독", "names": [{"en": "Yoon-Heon JUNG", "ko": "정윤헌"}]},
+                        {"role": "Doublure / 스턴트맨", "names": [{"en": "Gyeong-Sub NO", "ko": "노경섭"}]},
+                        {"role": "Consultants Magie / 마술사", "names": [{"en": "Dong-Hee SEO", "ko": "서동희"}, {"en": "In-Chul SEOK", "ko": "석인철"}]},
+                        {"role": "Doublure / 중국조폭대역", "names": [{"en": "Kyung-Do PARK", "ko": "박경도"}]}
+                      ]
+          },
+          {
+            "dept": "Tournage Paris",
+            "entries": [
+                        {"role": "1er Assistant Réalisateur Retake France / 리테이크 조감독(프)", "names": [{"en": "Julien ESPIAUT", "ko": "즐리앙 에스피오"}]},
+                        {"role": "Perchman France / 붐오퍼레이터(프)", "names": [{"en": "Pierre BEZARD", "ko": "피에르 베자르"}]},
+                        {"role": "Chef Décorateur France / 미술감독(프)", "names": [{"en": "Benoît PFAUWADEL", "ko": "브놔 포바델"}]},
+                        {"role": "Ensemblière / 세트 데코레이터", "names": [{"en": "Florence AILLERIE", "ko": "플로랑스 아예리"}]},
+                        {"role": "1er Assistante décorateur / 미술팀", "names": [{"en": "Julie LECOQ", "ko": "주리 르꼭"}]},
+                        {"role": "3e Assistante décorateur / 미술팀", "names": [{"en": "Muriel LANGLOIS", "ko": "므리엘 랑롸"}]},
+                        {"role": "3e Assistant décorateur / 미술팀", "names": [{"en": "Paul PARISOT", "ko": "폴 파리조"}]},
+                        {"role": "3e Assistant décorateur / 미술팀", "names": [{"en": "Victor LASSERRE", "ko": "빅토르 라세르"}]},
+                        {"role": "Peintre de décors / 세트 도장공", "names": [{"en": "Anouchka ALEKIAN", "ko": "아누츠카 알레키앙"}]},
+                        {"role": "Infographiste / 그래픽 디자이너", "names": [{"en": "François BRIE", "ko": "프랑소와 브리에"}]},
+                        {"role": "Habilleuse / 의상팀", "names": [{"en": "Gaïssiry SALL", "ko": "가이시리 살"}]},
+                        {"role": "Cheffe maquilleuse coiffeuse / 분장실장", "names": [{"en": "Maryama HABKANE", "ko": "마랴마 합깐"}]},
+                        {"role": "Chef Electricien / 조명감독(프)", "names": [{"en": "Thomas GARREAU", "ko": "토마 가로"}]},
+                        {"role": "Electricien / 조명지원", "names": [{"en": "Quentin ROCHE", "ko": "캉탕 로슈"}]},
+                        {"role": "Machiniste / 그립", "names": [{"en": "Adrien PELLEGRINI", "ko": "아드리앵 펠레그리니"}]},
+                        {"role": "Régisseur général / 제작부장", "names": [{"en": "Bachir SAREH", "ko": "바시르 사레"}]},
+                        {"role": "Régisseur adjoint / 제작부1", "names": [{"en": "Johan LANOE", "ko": "조안 라뇌"}]},
+                        {"role": "Régisseur / 제작부2", "names": [{"en": "Thomas BOUTS", "ko": "토마 부"}]}
+                      ]
+          },
+          {
+            "dept": "Post-production",
+            "entries": [
+                        {"role": "1er Assistants monteur / 편집자", "names": [{"en": "Véronique ALGAN", "ko": "베로니크 알강"}, {"en": "Léo KELLERMANN", "ko": "레오 켈레만"}]},
+                        {"role": "Bruiteur / 효과음 녹음", "names": [{"en": "Gadou NAUDIN", "ko": "가두 노댕"}]},
+                        {"role": "Recordeur post-synchronisation / 재녹음 recording", "names": [{"en": "Jonathan MARTINS", "ko": "조나단 마르탱"}]},
+                        {"role": "Mixeur post-synchronisation Corée / ADR 믹서 (한)", "names": [{"en": "Ho-Jun LEE", "ko": "이호준"}]},
+                        {"role": "Etalonnage / 색보정", "names": [{"en": "Yov MOOR", "ko": "요브 무르"}]},
+                        {"role": "Effets Spéciaux visuels / VFX 디자이너", "names": [{"en": "Jam ABELANET", "ko": "잠 아벨라네"}]},
+                        {"role": "Génériques / 크레디트", "names": [{"en": "Stéphane MEDEZ", "ko": "스테판 메데즈"}]}
+                      ]
+          },
+          {
+            "dept": "Production France / 제작부 프랑스",
+            "entries": [
+                        {"role": "Administrateur de production / 제작회계", "names": [{"en": "Vasco CHINITA DA COSTA", "ko": "바스코 치니타 다 코스타"}]},
+                        {"role": "Secrétaire de production / 제작부", "names": [{"en": "Victoria GRECU", "ko": "빅토리아 그레꾸"}]},
+                        {"role": "Stagiaire de production / 제작인턴(프리)", "names": [{"en": "Sophie CHEBROU", "ko": "소피 슈브루"}, {"en": "Clément AUBIE", "ko": "클레망 오볘"}]}
+                      ]
+          },
+          {
+            "dept": "Production Corée / 제작부 한국",
+            "entries": [
+                        {"role": "Chargé de production / 제작진행", "names": [{"en": "Pascal SIEGEL", "ko": "파스칼 시젤"}]},
+                        {"role": "Administrateur de production (KOFIC) / 제작회계", "names": [{"en": "Bohm-Yi KIM", "ko": "김봄이"}]},
+                        {"role": "Administrateur adjoint / 제작회계팀", "names": [{"en": "Ye-Joo OH", "ko": "오예주"}]},
+                        {"role": "Stagiaire production / 제작인턴(프리)", "names": [{"en": "Sally SEO", "ko": "서은빈"}, {"en": "Christine KIM", "ko": "김은비"}]},
+                        {"role": "Régisseur Adjoint / 제작부1", "names": [{"en": "Yong-Gook LEE", "ko": "이용국"}]},
+                        {"role": "Assistant(s) de Production / 제작부2", "names": [{"en": "Yoon-Su JEONG", "ko": "정윤수"}, {"en": "Namick KWON", "ko": "권남식"}, {"en": "Jeong-Hyeon HWANG", "ko": "황정현"}]},
+                        {"role": "Repéreur de décors / 로케이션(프리)", "names": [{"en": "Jong-Hwan OH", "ko": "오종환"}]},
+                        {"role": "Production associate préparation / 제작부(프리)", "names": [{"en": "Min-Seok SEO", "ko": "서민석"}]},
+                        {"role": "Assistant(s) de Production de Plateau / 제작지원", "names": [{"en": "Seung-Il KANG", "ko": "강승일"}, {"en": "Ji-Won HA", "ko": "하지원"}, {"en": "Dong-Jin HONG", "ko": "홍동진"}, {"en": "Dong-Wook KIM", "ko": "김동욱"}, {"en": "Dong-Han SHIN", "ko": "신동한"}, {"en": "Seung-Oh BAEK", "ko": "백승오"}]},
+                        {"role": "Convoyeur / 카메라탑차", "names": [{"en": "Byeong-Yoon JEONG", "ko": "정병윤"}]}
+                      ]
+          },
+          {
+            "dept": "Coach et consultants / 코칭과 컨설팅",
+            "entries": [
+                        {"role": "Coach dialogues français / 불어대사자문/시나리오번역", "names": [{"en": "Na-Moo LIM", "ko": "임나무"}]},
+                        {"role": "Assistant Traduction Français / 불어번역(기획)", "names": [{"en": "Jina KM", "ko": "김지나"}]},
+                        {"role": "Traduction des dialogues en cantonnais / 광동어번역", "names": [{"en": "Dong-Wook Fred KIM", "ko": "김동욱"}]},
+                        {"role": "Coach dialogues en cantonnais / 광동어자문", "names": [{"en": "Ha-Eun Sophia JUNG", "ko": "정하은"}, {"en": "Ye-Joo OH", "ko": "오예주"}]},
+                        {"role": "Photographe de plateau / 스틸기사", "names": [{"en": "Young-Gil KANG", "ko": "강영길"}]},
+                        {"role": "Consultant médical / 의사자문위원", "names": [{"en": "Seung-Li KANG", "ko": "강승리 흉부외과의"}, {"en": "Dr Bénédicte SILHOUETTE", "ko": "베네딕트 실웨트 박사"}, {"en": "Dr Anne-Christine RICHARD POTOCKA", "ko": "안- 크리스틴 리차 포토카 박사"}, {"en": "Dr Véronique TIRARD FLEURY", "ko": ""}]},
+                        {"role": "Consultant police coréenne / 경찰자문", "names": [{"en": "Jung-Hee LEE", "ko": "이정희"}]},
+                        {"role": "Consultant investigation criminelle / 과학수사프로그램자문", "names": [{"en": "Ji-Hoon SUNG", "ko": "성지훈(국방부조사본부 과학수사연구소)"}]}
+                      ]
+          },
+          {
+            "dept": "Agents des comédiens Corée / 배우 매니저 한국",
+            "entries": [
+                        {"role": "Agent de Yeon-Seok YOO / 유연석 매니저", "names": [{"en": "Yeon-Ho SEOL – Kingkong by Starship", "ko": "설연호 - Kingkong by Starship"}]},
+                        {"role": "Agent de Ji-Won YE / 예지원 매니저", "names": [{"en": "Dakyem KANG – The Queen", "ko": "강다겸 - The Queen"}]},
+                        {"role": "Agent de Min-Won WON / 원미원 담당 본부장", "names": [{"en": "Hwan-Su PARK – Dahong Entertainment", "ko": "박환수 - Dahong Entertainment"}]},
+                        {"role": "Agent de Moo-Sung CHOI / 최무성 매니저", "names": [{"en": "Sung-Taek WOO – BK Entertainment", "ko": "우성택 - BK Entertainment"}]},
+                        {"role": "Agent de Seung-Joon LEE / 이승준 매니저", "names": [{"en": "Jeong-Wook SEOL - Jump Entertainment", "ko": "설정욱 - Jump Entertainment"}]},
+                        {"role": "Agent de Woo-Hyung KIM / 김우형 매니저", "names": [{"en": "Jong-Hwa LEE - PL Entertainment", "ko": "이종화 - PL Entertainment"}]},
+                        {"role": "Agent de Soo Ha KIM / 김수하 매니저", "names": [{"en": "Jong-Hwa LEE - PL Entertainment", "ko": "이종화 - PL Entertainment"}]},
+                        {"role": "Agent de Hae-Yeon GIL / 길해연 담당 본부장", "names": [{"en": "Sang-Hyeon HAN – Just Entertainment", "ko": "한상현 - Just Entertainment"}]},
+                        {"role": "Agent de Jun-Bae KIM / 김준배 매니저", "names": [{"en": "Sung-Taek WOO – BK Entertainment", "ko": "우성택 - BK entertainment"}]},
+                        {"role": "Agent de Michael LEE / 마이클 리 매니저", "names": [{"en": "Eui-Jong SONG - Blue Stage", "ko": "송의종 - Blue Stage"}]}
+                      ]
+          },
+          {
+            "dept": "Agences artistiques France / 에이전트 프랑스",
+            "entries": [
+                        {"role": "Agent de Denis DERCOURT et Marion DOUSSOT / 드니 데르쿠르 매니저", "names": [{"en": "Film Talent - Valéry GUIBAL - Sylvain COCHARD", "ko": "FILM TALENT - 발레리 기발 - 실뱅 코샤르"}]},
+                        {"role": "Agent de Olga KURYLENKO / 올가 쿠릴렌코 매니저", "names": [{"en": "Adequat - Pauline ROSTOKER - Louise WEIL", "ko": "ADEQUAT - 포리느 로스토커 - 루이즈 베일"}]},
+                        {"role": "Agent de Axel COSNEFROY / 악셀 콘프루와 매니저", "names": [{"en": "Operandi MGMT - Yahn JEANNOT", "ko": "OPERANDI MGMT - 얀 자노"}]}
+                      ]
+          },
+          {
+            "dept": "Traductions",
+            "entries": [
+                        {"role": "Traduction scénario français coréen / 시나리오번역", "names": [{"en": "Na-Moo LIM", "ko": "임나무"}]},
+                        {"role": "Traduction sous titres montage / 자막번역", "names": [{"en": "Eunil KO", "ko": "고은일"}, {"en": "Benjamin NADJARI", "ko": "뱅자망 나자리"}]}
+                      ]
+          },
+          {
+            "dept": "Musique originale",
+            "entries": [
+                        {"role": "Enregistré au / 녹음실", "names": [{"en": "Studio LA MAJEUR, Paris", "ko": "LA MAJEUR, 파리"}]},
+                        {"role": "Assistant compositeur / 2nd MC", "names": [{"en": "Hadrien BONARDO", "ko": "아드리엥 보나르도"}]},
+                        {"role": "Montage son / 음향 편집", "names": [{"en": "Lucie MOUSSALY", "ko": "루시 무쌀리"}]},
+                        {"role": "Mixage des musiques originales / 음악 믹싱", "names": [{"en": "Stéphane REICHART au studio EDDA CLASSICS, Paris", "ko": "스테판 레이샤 - EDDA CLASSICS 스튜디오, 파리"}]},
+                        {"role": "Violon / 바이올린", "names": [{"en": "David BRACCINI", "ko": "다비드 브라치니"}]},
+                        {"role": "Violoncelle / 첼로", "names": [{"en": "Ambre TAMAGNA", "ko": "암브르 타마냐"}]},
+                        {"role": "Flûtes / 플루트", "names": [{"en": "Albane TAMAGNA", "ko": "알바느 타마냐"}]},
+                        {"role": "Clarinette / 클라리넷", "names": [{"en": "Nelson MALLEUS", "ko": "넬손 마르"}]},
+                        {"role": "Trompette / 트럼펫", "names": [{"en": "Célestin GUERIN", "ko": "셀레스탕 게랑"}]},
+                        {"role": "Cor / 뿔피리", "names": [{"en": "Nicolas RAMEZ", "ko": "니콜라 라메즈"}]},
+                        {"role": "Guitare / 기타", "names": [{"en": "Emmanuel VERGEADE", "ko": "에마뉴엘 베르자드"}]}
+                      ]
+          },
+          {
+            "dept": "Musiques additionnelles",
+            "entries": [
+                        {"role": "© ℗ FM Louise", "names": [{"en": "On dîne", "ko": ""}, {"en": "L'Autre rive", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Silhouettes / 이미지 단역",
+            "entries": [
+                        {"role": "Chauffeur de l’ambulance de transport d’organes / 장기 이송 구급차 운전사 [이영웅]", "names": [{"en": "Conducteur de camion", "ko": "탁송기사님"}]},
+                        {"role": "Le Mari coréen / 수술환자남편 [이태오]", "names": [{"en": "Yun-Chan KIM", "ko": "김윤찬"}]},
+                        {"role": "Minivan de la conférence / Minivan 운전자", "names": [{"en": "Young-Hwan KIM", "ko": "김영환(스텝)"}]},
+                        {"role": "La Chinoise endormie / 잠든 중국여자 [리화선 李华善]", "names": [{"en": "Yeo-Reum HAN", "ko": "한여름"}]},
+                        {"role": "CABBY#123 / 택시기사 [성희석]", "names": [{"en": "Yong-Kook LEE", "ko": "이용국(스텝)"}]},
+                        {"role": "Le Garde du corps chinois / 중국어깨", "names": [{"en": "Jung-Sun WAN", "ko": "정성완"}]},
+                        {"role": "Le Livreur / 택배기사", "names": [{"en": "Lee HWAN", "ko": "이환"}]},
+                        {"role": "Enfant pêcheur 1 / 낚시 아이들 1", "names": [{"en": "Juan KIM", "ko": "김주안"}]},
+                        {"role": "Enfant pêcheur 2 / 낚시 아이들 2", "names": [{"en": "Hwi-Min YU", "ko": "유휘민"}]},
+                        {"role": "Fille de la receveuse de greffe / 수술환자 딸", "names": [{"en": "Ji-Yeon WON", "ko": "원지연"}]},
+                        {"role": "\"Body Model\" pour le cadavre / 시체 모델", "names": [{"en": "Mi-Hyun KIM", "ko": "김미현"}]}
+                      ]
+          },
+          {
+            "dept": "Copyrights",
+            "entries": [
+                        {"role": "Poupées groupe sanguin / 혈액형인형", "names": [{"en": "Dong-Sun PARK", "ko": "박동선 작가"}]},
+                        {"role": "Tableau maison de Mi-Sook / 미숙 집", "names": [{"en": "Young-Min CHOI", "ko": "최영민 작가"}]},
+                        {"role": "Tableau Westin Josun Seoul / The Westin Josun Seoul", "names": [{"en": "Jun-Ki MIN", "ko": "민준기 작가"}]}
+                      ]
+          },
+          {
+            "dept": "Industries techniques Corée / 업체 한국",
+            "entries": [
+                        {"role": "Matériel Lumière / 조명 장비", "names": [{"en": "LIGHTING PLUS", "ko": "라이팅플러스"}]},
+                        {"role": "Accessoires caméra / 카메라 악세사리", "names": [{"en": "COLLDY", "ko": "콜디"}]},
+                        {"role": "Location des vans / 제작차량렌탈", "names": [{"en": "SK RENT-A-CAR", "ko": "SK렌터카"}]},
+                        {"role": "Véhicules de jeu / 소품차", "names": [{"en": "INARTWORK", "ko": "인아트웍"}]},
+                        {"role": "Camion-Loge / 분장차", "names": [{"en": "J-WORLD", "ko": "제이월드"}]},
+                        {"role": "Camping Car / 캠핑카", "names": [{"en": "Star Trailer", "ko": "Star Trailer"}, {"en": "COCKATOO", "ko": "코카투캠핑카"}]},
+                        {"role": "Impressions / 시나리오 제본", "names": [{"en": "UNIQUE PRINT", "ko": "유니크제본"}]},
+                        {"role": "Location d'équipement de production / 촬영비품", "names": [{"en": "BULMANZERO", "ko": "불만제로"}]},
+                        {"role": "Accessoires / 소품협찬", "names": [{"en": "LOGUE", "ko": "로그아이엔씨"}, {"en": "S-ONE", "ko": "에스원"}, {"en": "GAON", "ko": "가온동시통역기"}, {"en": "CLARINS KOREA", "ko": "클라랑스"}, {"en": "EBULOBO", "ko": "에볼로보"}, {"en": "LOUIS QUATORZE", "ko": "루이까또즈"}, {"en": "NK vision", "ko": "NK비젼"}, {"en": "IRIS GUNSHOP", "ko": "아이리스 건샵"}]},
+                        {"role": "Costumes / 의상협찬", "names": [{"en": "GOLDPANG", "ko": "골드팡"}, {"en": "GOOD UNIFORM", "ko": "굿유니폼"}, {"en": "EPIGRAM", "ko": "에피그램"}, {"en": "CLLIB MONO D KNOCK", "ko": "클립 모노 디 낙"}, {"en": "SWATCH", "ko": "스와치"}]},
+                        {"role": "Cantine / 밥차", "names": [{"en": "FOOD MOVING", "ko": "푸드무빙"}]},
+                        {"role": "Service buffet / 커피차", "names": [{"en": "Kyung-Seok YOO", "ko": ""}]},
+                        {"role": "Cadeaux pour le staff / 기념품 협찬", "names": [{"en": "SOUL SEASONS", "ko": "SOUL SEASONS"}]},
+                        {"role": "Masques / 마스크 협찬", "names": [{"en": "DCR16 Co.,Ltd", "ko": "DCR16 Co.,Ltd"}]},
+                        {"role": "Post-production / 후반 작업", "names": [{"en": "C-47 Post Studio", "ko": "C-47 포스트 스튜디오"}]}
+                      ]
+          },
+          {
+            "dept": "Industries techniques France / 업체 프랑스",
+            "entries": [
+                        {"role": "Matériel Caméra, électrique, machinerie, régie / 촬영장비", "names": [{"en": "RVZ - Philippe GUILLEMAIN - Oumeya EL OUADIE", "ko": "RVZ - 필립 길르망 - 우메야 엘 우아디"}]},
+                        {"role": "Matériel Son / 동시녹음장비", "names": [{"en": "Sonoxav – Xavier DREYFUSS", "ko": "Sonoxav – 자비에 드레퓨스"}, {"en": "Areitec - Lucille PERROT", "ko": "Areitec - 루실르 페로"}, {"en": "Tapages & Nocturnes - Christian LADHUIE", "ko": "Tapages & Nocturnes - 크리스티앙 라드이"}]},
+                        {"role": "Fret / 화물", "names": [{"en": "ITL", "ko": "ITL"}]},
+                        {"role": "Stockage / 저장 매체", "names": [{"en": "Be4Post – Aurélie DI PASCALE", "ko": "Be4Post – 오렐리 디 파스칼"}]},
+                        {"role": "Location véhicules / 렌터카", "names": [{"en": "UCAR", "ko": "UCAR"}, {"en": "DLM", "ko": "DLM"}]},
+                        {"role": "Ventousage / 주차요원", "names": [{"en": "VIP LOGES - Abdel DAZI", "ko": "VIP LOGES - 압델 다지"}]},
+                        {"role": "Montage image / 영상 편집", "names": [{"en": "United Post Production", "ko": ""}]},
+                        {"role": "Montage Son / 동시녹음 편집", "names": [{"en": "Philophon - Diana JORGE", "ko": "Philophon - 디아나 졸즈"}]},
+                        {"role": "Conformation des rushes / Rush conforming", "names": [{"en": "Studio KGB - Nicolas BOURGEOIS", "ko": "Studio KGB - 니콜라 부르주아"}]},
+                        {"role": "Auditorium bruitages / 효과음 녹음 스튜디오", "names": [{"en": "Malakoff Studios - Rosen DE GOUVELLO", "ko": "Malakoff Studios - 로젠 드 구벨로"}]},
+                        {"role": "Montage son, post-synchronisation et mixage / 동시녹음 후반 작업(프)", "names": [{"en": "Studio Third - Alexandre WIDMER", "ko": "Studio Third - 알렉산드르 빋메르"}]},
+                        {"role": "Mixage post-synchronisation Corée / 동시녹음 후반 작업(한)", "names": [{"en": "C-47 Post Studio – Ho-Jun LEE", "ko": "C-47 Post Studio – 이호준"}]},
+                        {"role": "Laboratoire / Laboratory", "names": [{"en": "United Post Production", "ko": ""}]},
+                        {"role": "Chefs de projet / 프로젝트 매니저", "names": [{"en": "Clara SANSARRICQ", "ko": "클라라 산사리크"}, {"en": "Alexander AKOKA", "ko": "알렉산더 아코카"}]},
+                        {"role": "Directrice technique / 기술감독", "names": [{"en": "Audrey BOURDIOL", "ko": "오드레 불디얼"}]},
+                        {"role": "Assistant synchronisation des rushes / 데이터 담당 조수", "names": [{"en": "Théo MADAR", "ko": "테오 마다르"}]},
+                        {"role": "Assistant supervision des rushes / 데이터 슈퍼바이져 조수", "names": [{"en": "Marwane AIT MAAMAR", "ko": "말완 아잇 마마르"}]},
+                        {"role": "Sous-titrages / 자막", "names": [{"en": "Titra Films", "ko": ""}]},
+                        {"role": "Salle de projection / 극장", "names": [{"en": "Cinéma Les 3 Luxembourg - Charlotte PRUNIER DUPARGE", "ko": "Cinéma Les 3 Luxembourg - 샤르롯 푸르니에 듀팔즈"}]},
+                        {"role": "Agence de voyage / 여행사", "names": [{"en": "Isco Voyages d’affaires - Isabelle PETIT", "ko": "Isco Voyages d’affaires - 이자벨 프티"}]},
+                        {"role": "Compagnies aériennes / 항공사", "names": [{"en": "Asiana Airlines - Bong-Seok KIM", "ko": "아시아나항공 - 김봉석 파리지점장"}, {"en": "Korean Air – Bo-Young SONG", "ko": "대한항공 - 송보영 미주본부장"}]},
+                        {"role": "Coursier / 택배 회사", "names": [{"en": "Antoine B", "ko": ""}]},
+                        {"role": "Assurance / 보험", "names": [{"en": "Rubini & Associés - Hugo RUBINI - Marie LEMOINE", "ko": "Rubini & Associés - 유고 루비니 - 마리 르무안"}]},
+                        {"role": "Conseil juridique / 변호사", "names": [{"en": "Me. Christophe Pascal", "ko": "크리스토프 파스칼"}]},
+                        {"role": "Établissement financier / 금융 기관", "names": [{"en": "COFICINE", "ko": "COFICINE"}, {"en": "Isabelle TERREL - Silvia LAJ - Hania BENAMRA", "ko": "이자벨 테렐 - 실비아 라즈 - 아니아 베남라"}]},
+                        {"role": "Banque / 은행", "names": [{"en": "Rothschild Martin Maurel", "ko": "Rothschild Martin Maurel"}, {"en": "Marie ESCUDIER - Clémentine GUERRIN - Helena HADDAD", "ko": "마리 에스쿠디에 - 클레멍틴 게랑 - 엘레나 아다드"}]},
+                        {"role": "Cabinet comptable / 회계 법인", "names": [{"en": "CABINET SAADI", "ko": "CABINET SAADI"}, {"en": "Rodolphe HURE - Eve KIRCHNER - Nawel BAALACHE", "ko": "로돌프 위르 - 에브 킬쉬너 - 나욀 발라쉬"}]},
+                        {"role": "Commissaire aux comptes / 법정회계감사", "names": [{"en": "Fabienne LEBRUN", "ko": "파비엔 르브랑"}]}
+                      ]
+          }
+        ]
     },
     {
       "id": "jesuisla-iamhere",
