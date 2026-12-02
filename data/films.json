@@ -41,11 +41,14 @@
     "Sound Design",
     "Sound Recording",
     "Sound Supervisor",
+    "Sound Mixer",
     "Costume",
     "Make-up & Hair",
     "VFX",
+    "VR Supervisor",
     "Digital Intermediate",
     "Casting",
+    "Choreographer",
     "BTS Director",
     "Ecrit par",
     "D'après une idée originale de",
@@ -925,11 +928,105 @@
           {"en": "SON Seungbeom", "ko": "손승범"}
         ],
       "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Executive Producer", "names": [{"en": "Daniel HA", "ko": ""}, {"en": "HA Minho", "ko": "하민호"}]},
           {"role": "Line Producer", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
           {"role": "First Assistant Director", "names": [{"en": "LEE Seri", "ko": "이세리"}]},
+          {"role": "Director of Photography", "names": [{"en": "CHOI Youngmo", "ko": ""}]},
+          {"role": "Gaffer", "names": [{"en": "AHN Sunggyu", "ko": ""}]},
           {"role": "Production Design", "names": [{"en": "SHIN Bokoung", "ko": "신보경"}]},
           {"role": "Music", "names": [{"en": "KIM Bohmyi", "ko": "김봄이"}]},
+          {"role": "Sound Supervisor", "names": [{"en": "HONG Seongjun", "ko": "홍성준", "org": "INNERBIT"}]},
+          {"role": "Sound Mixer", "names": [{"en": "KIM Eugen", "ko": ""}]},
+          {"role": "Costume", "names": [{"en": "YANG Hyunseo", "ko": ""}]},
+          {"role": "Make-up & Hair", "names": [{"en": "PARK Yoonhee", "ko": ""}]},
+          {"role": "VFX", "names": [{"en": "SEO Sanghwa", "ko": "", "org": "Xnergy"}]},
+          {"role": "VR Supervisor", "names": [{"en": "LEE Wheesung", "ko": ""}]},
+          {"role": "Choreographer", "names": [{"en": "KIM Youngnam", "ko": ""}]},
           {"role": "BTS Director", "names": [{"en": "K. Jonathan PARK", "ko": "조나단 박"}]}
+        ],
+      "full_credits": [
+          {
+            "dept": "Production",
+            "entries": [
+                        {"role": "Production Manager", "names": [{"en": "LEE Yonggook", "ko": ""}]},
+                        {"role": "Key Production Assistant", "names": [{"en": "SHIN Donghan", "ko": "신동한"}]},
+                        {"role": "Production Associate", "names": [{"en": "CHOI Jeemin", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Directing",
+            "entries": [
+                        {"role": "Script Supervisor", "names": [{"en": "JUNG Hayoung", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {"role": "Focus Puller", "names": [{"en": "LEE Kanghyun", "ko": ""}]},
+                        {"role": "2nd Assistant Camera", "names": [{"en": "OH Gungyu", "ko": ""}]},
+                        {"role": "Set Photographer", "names": [{"en": "LEE Yewon", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Lighting",
+            "entries": [
+                        {"role": "Best Boy Electrician", "names": [{"en": "YANG Sungdae", "ko": ""}]},
+                        {"role": "Electricians", "names": [{"en": "KIM Juyoung", "ko": ""}, {"en": "HWANG Seonho", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Sound",
+            "entries": [
+                        {"role": "Boom Operator", "names": [{"en": "SONG Minjeong", "ko": ""}]},
+                        {"role": "Post Production Sound", "names": [{"en": "INNERBIT SOUND", "ko": ""}]},
+                        {"role": "Sound Designer", "names": [{"en": "PARK Hyokyung", "ko": "박효경"}]},
+                        {"role": "Foley Artist", "names": [{"en": "KIM Yongkook", "ko": ""}]},
+                        {"role": "Foley Recordist", "names": [{"en": "LEE Seungyeon", "ko": ""}]},
+                        {"role": "Studio Manager", "names": [{"en": "JEONG Jinyoung", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Costume & Make-up",
+            "entries": [
+                        {"role": "Wardrobe Stylist", "names": [{"en": "YOON Hyejung", "ko": ""}]},
+                        {"role": "Wardrobe Assistants", "names": [{"en": "PARK Jaehyeon", "ko": ""}, {"en": "KIM Ahyun", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "VFX",
+            "entries": [
+                        {"role": "VFX by", "names": [{"en": "XNERGY", "ko": ""}]},
+                        {"role": "VFX Producer", "names": [{"en": "LEE Giseok", "ko": ""}]},
+                        {"role": "Lead Compositor", "names": [{"en": "PARK Jungwon", "ko": ""}]},
+                        {"role": "Lead 3D Artist", "names": [{"en": "PARK Insung", "ko": ""}]},
+                        {"role": "Senior 3D Artist", "names": [{"en": "KIM Houngneun", "ko": ""}]},
+                        {"role": "3D Artists", "names": [{"en": "SONG Jinho", "ko": ""}, {"en": "GO Bumseok", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Cast Agents",
+            "entries": [
+                        {"role": "JEONG Hadam", "names": [{"en": "DOO Giltae", "ko": "", "org": "KIMS ENTERTAINMENT"}, {"en": "KIM Hwansoo", "ko": "", "org": "KIMS ENTERTAINMENT"}]},
+                        {"role": "LEE Chaewon", "names": [{"en": "KO Eunkyoung", "ko": "", "org": "K-PLUS"}, {"en": "LIM Chanmook", "ko": "", "org": "K-PLUS"}]}
+                      ]
+          },
+          {
+            "dept": "Services & Equipment",
+            "entries": [
+                        {"role": "Camera & Drone", "names": [{"en": "KIM Taejin", "ko": "김태진", "org": "TJ visual"}]},
+                        {"role": "SFX", "names": [{"en": "WU Hyogyun", "ko": "", "org": "One Take"}]},
+                        {"role": "Catering", "names": [{"en": "TOP CLASS FOOD", "ko": ""}, {"en": "Delice party & catering", "ko": ""}]},
+                        {"role": "Studio", "names": [{"en": "LIM Wooyoung", "ko": "", "org": "WIDE MEDIA"}]}
+                      ]
+          },
+          {
+            "dept": "Homage",
+            "entries": [
+                        {"role": "Cube art works in homage to", "names": [{"en": "Larry BELL", "ko": ""}]},
+                        {"role": "Music inspired by", "names": [{"en": "György LIGETI — Musica Ricercata", "ko": ""}]}
+                      ]
+          }
         ]
     },
     {
