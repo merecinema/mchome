@@ -49,6 +49,17 @@
   function text(a, cls) { var el = a.querySelector("." + cls); return el ? el.textContent : ""; }
   function set(id, v) { document.getElementById(id).textContent = v; }
 
+  /* 자동 자막 끄기(사용자 12-02): cc_load_policy=0 + 재생 직후 자막 모듈 해제. 시청자가 CC 버튼으로 다시 켤 수는 있음 */
+  function captionsOff(f) {
+    function send(func, args) {
+      if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
+    }
+    if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*");
+    [800, 2000, 4000].forEach(function (ms) {
+      setTimeout(function () { send("unloadModule", ["captions"]); send("unloadModule", ["cc"]); }, ms);
+    });
+  }
+
   function show(a) {
     cur = a;
     var d = a.dataset, title = text(a, "card-title"), list = visible();
@@ -56,10 +67,12 @@
     media.textContent = "";
     if (d.yt) {
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + d.yt + "?autoplay=1&rel=0&playsinline=1" + (d.start ? "&start=" + d.start : "");
+      f.src = "https://www.youtube-nocookie.com/embed/" + d.yt + "?autoplay=1&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1&origin=" +
+              encodeURIComponent(location.origin) + (d.start ? "&start=" + d.start : "");
       f.title = title + " — video";
       f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
       f.allowFullscreen = true;
+      f.addEventListener("load", function () { captionsOff(f); });
       media.appendChild(f);
     } else {
       var img = document.createElement("img");

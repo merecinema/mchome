@@ -79,6 +79,11 @@
       setMuted(null);
     }
 
+    /* 자동 자막 끄기(사용자 12-02): cc_load_policy=0 + 자막 모듈 해제. 시청자가 CC 버튼으로 다시 켤 수는 있음 */
+    function captionsOff(p) {
+      try { p.unloadModule("captions"); p.unloadModule("cc"); } catch (e) { /* 모듈 없음 */ }
+    }
+
     function attachYT(f) {
       withApi(function () { setTimeout(function () {   /* 팝업이 보인 뒤에 연결(닫힌 dialog 안 iframe에 붙이면 onReady가 안 옴) */
         if (f !== frame || !f.isConnected) return;   /* 그새 닫거나 넘김 */
@@ -87,6 +92,7 @@
             onReady: function () {
               if (f !== frame) return;
               yt = p;
+              captionsOff(p);
               setState(String(p.getPlayerState()));   /* autoplay=1로 이미 재생 중이면 상태 변화 이벤트가 안 옴 → 지금 상태를 직접 읽음 */
               p.playVideo();
               timer = setTimeout(function () {
@@ -103,6 +109,7 @@
               }, PLAY_WAIT);
             },
             onStateChange: function (e) {
+              if (e.data === 1) captionsOff(p);   /* 재생 시작 때 자막 모듈이 다시 붙는 경우 대비 */
               if (f === frame) setState(String(e.data));
             }
           }
@@ -116,7 +123,7 @@
       var m = o.mediaOf(item);
       if (m.youtube) {
         var f = document.createElement("iframe");
-        f.src = "https://www.youtube-nocookie.com/embed/" + m.youtube + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=" +
+        f.src = "https://www.youtube-nocookie.com/embed/" + m.youtube + "?autoplay=1&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1&origin=" +
                 encodeURIComponent(location.origin) + (m.start ? "&start=" + m.start : "");
         f.title = m.title;
         f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
