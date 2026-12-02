@@ -929,7 +929,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "HA Minho", "ko": "하민호"}]},
-          {"role": "Executive Producer", "names": [{"en": "Daniel HA", "ko": ""}, {"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Executive Producer", "names": [{"en": "Daniel HA", "ko": "하근호"}, {"en": "HA Minho", "ko": "하민호"}]},
           {"role": "Line Producer", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
           {"role": "First Assistant Director", "names": [{"en": "LEE Seri", "ko": "이세리"}]},
           {"role": "Director of Photography", "names": [{"en": "CHOI Youngmo", "ko": ""}]},
