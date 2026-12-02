@@ -1975,9 +1975,130 @@
           {"role": "Screenplay", "names": [{"en": "Wi Ding HO", "ko": "호위딩"}]},
           {"role": "Produced by", "names": [{"en": "Wi Ding HO", "ko": "호위딩"}, {"en": "Chih Hsin HU", "ko": "호지흔"}]},
           {"role": "Executive Producer", "names": [{"en": "Michael HOGAN", "ko": "마이클 호간"}, {"en": "John PENOTTI", "ko": "존 페노티"}]},
-          {"role": "Director of Photography", "names": [{"en": "Jean-Louis VIALARD", "ko": "장 루이 비알라드"}]}
+          {"role": "Director of Photography", "names": [{"en": "Jean-Louis VIALARD", "ko": "장 루이 비알라드"}]},
+          {"role": "Producer (Korea)", "names": [{"en": "HA Minho", "ko": "하민호"}]}
         ],
-      "companies": {"production": [{"en": "Changhe Films", "ko": ""}]}
+      "companies": {"production": [{"en": "Changhe Films", "ko": ""}]},
+      "full_credits": [
+          {
+            "dept": "Taiwan Unit — Changhe Films",
+            "entries": [
+                        {"role": "Producers", "names": [{"en": "Ronan WANG", "ko": ""}, {"en": "Yu-Wei WANG", "ko": ""}]},
+                        {"role": "Script Supervisor", "names": [{"en": "I-Chang CHANG", "ko": ""}]},
+                        {"role": "Wardrobe / Hair & Make-up Stylist", "names": [{"en": "Chih-En HSIAO", "ko": ""}]},
+                        {"role": "Camera Operator", "names": [{"en": "Chi-Ming SUN", "ko": ""}]},
+                        {"role": "CG Supervisor", "names": [{"en": "Emeric-Renaud SAMIER", "ko": ""}]},
+                        {"role": "Sound Recording Supervisor", "names": [{"en": "Yu-Chih LEE", "ko": ""}]},
+                        {"role": "Boom Operator", "names": [{"en": "Min-Hsu WANG", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Production",
+            "entries": [
+                        {"role": "Unit Production Manager", "names": [{"en": "LEE Channam", "ko": "이찬남"}]},
+                        {"role": "Production Coordinator", "names": [{"en": "SEO Youngje", "ko": ""}]},
+                        {"role": "Production Associate", "names": [{"en": "LEE Yerim", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Direction",
+            "entries": [
+                        {"role": "1st Assistant Director", "names": [{"en": "K. Jonathan PARK", "ko": "조나단 박"}]},
+                        {"role": "2nd Assistant Director", "names": [{"en": "Bonnie KIM", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Camera",
+            "entries": [
+                        {"role": "Focus Puller", "names": [{"en": "GO Gwangmyeong", "ko": "고광명"}]},
+                        {"role": "Assistant Camera #1", "names": [{"en": "OH Joonho", "ko": ""}]},
+                        {"role": "Assistant Camera #2", "names": [{"en": "LEE Yunbeom", "ko": ""}]},
+                        {"role": "Data Manager", "names": [{"en": "LEE Sujin", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Lighting",
+            "entries": [
+                        {"role": "Gaffer", "names": [{"en": "LEE Heungsung", "ko": ""}]},
+                        {"role": "Best Boy", "names": [{"en": "KIM Byungyong", "ko": ""}]},
+                        {"role": "Electricians", "names": [{"en": "KIM Daehwan", "ko": ""}, {"en": "LEE Jaeseung", "ko": ""}, {"en": "HONG Sungjun", "ko": ""}, {"en": "KIM Sunghoom", "ko": ""}]},
+                        {"role": "Generator Truck", "names": [{"en": "CHOI Seunghak", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Grip",
+            "entries": [
+                        {"role": "Key Grip", "names": [{"en": "JUNG Woogeun", "ko": ""}]},
+                        {"role": "Assistant Grip", "names": [{"en": "KIM Sanghun", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Art",
+            "entries": [
+                        {"role": "Art Director", "names": [{"en": "KIM Kyeongho", "ko": ""}]},
+                        {"role": "Assistant Art Director", "names": [{"en": "LEE Eunjung", "ko": ""}]},
+                        {"role": "Prop Master", "names": [{"en": "JUNG Sungmok", "ko": ""}]},
+                        {"role": "Assistant Props", "names": [{"en": "KIM Areum", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Wardrobe, Hair & Make-up",
+            "entries": [
+                        {"role": "Wardrobe Stylist", "names": [{"en": "JUNG Kyungmi", "ko": ""}]},
+                        {"role": "Assistant Wardrobe", "names": [{"en": "HAN Jieun", "ko": ""}]},
+                        {"role": "Assistant Hair & Make-up", "names": [{"en": "KANG Suji", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Martial Arts",
+            "entries": [
+                        {"role": "Martial Arts Director", "names": [{"en": "HAN Junghyun", "ko": ""}]},
+                        {"role": "Assistant Martial Arts", "names": [{"en": "HAN Sunrang", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Translators",
+            "entries": [
+                        {"role": "Chinese Translator (Jack KAO)", "names": [{"en": "CHA Yeonmi", "ko": ""}]},
+                        {"role": "Chinese Translator (Stylist)", "names": [{"en": "Pei LE", "ko": ""}]},
+                        {"role": "Chinese Translator (Crew)", "names": [{"en": "Qiushi YU", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Casting",
+            "entries": [
+                        {"role": "Casting Directors", "names": [{"en": "SHIN Junho", "ko": ""}, {"en": "LEE Eunsoo", "ko": ""}]},
+                        {"role": "Assistant Casting", "names": [{"en": "KWON Junwan", "ko": ""}, {"en": "LEE Chansoo", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Transportation",
+            "entries": [
+                        {"role": "Overseas Crew Van Drivers", "names": [{"en": "KIM Unho", "ko": ""}, {"en": "GWAK Hong", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Korean Unit — Actors",
+            "entries": [
+                        {"role": "Neighbor", "names": [{"en": "Kwang-Yuh CHAO", "ko": ""}]},
+                        {"role": "Young Counselor", "names": [{"en": "Junhua ZHENG", "ko": ""}]},
+                        {"role": "Jia-Jun", "names": [{"en": "Lin Ming-Sen", "ko": ""}]},
+                        {"role": "CH Guard", "names": [{"en": "KIM Jihan", "ko": ""}]},
+                        {"role": "Terrorist Leader", "names": [{"en": "Ting Chiang", "ko": ""}]},
+                        {"role": "Garbage Man", "names": [{"en": "Pei LI", "ko": ""}]},
+                        {"role": "Luxury Condo Guard", "names": [{"en": "PARK Sunwoo", "ko": ""}]},
+                        {"role": "Mr. Liu", "names": [{"en": "Jun YAN", "ko": ""}]},
+                        {"role": "Wheelchair Old Man", "names": [{"en": "SUH Imchul", "ko": ""}]},
+                        {"role": "Bus Passenger #1", "names": [{"en": "WOO Jungok", "ko": ""}]},
+                        {"role": "Bus Passenger #2", "names": [{"en": "LEE Kyungjae", "ko": ""}]},
+                        {"role": "Mrs. Liu", "names": [{"en": "EUN Seyeon", "ko": ""}]},
+                        {"role": "Son of Mr. Liu", "names": [{"en": "LIM Junho", "ko": ""}]},
+                        {"role": "Policemen", "names": [{"en": "LEE Meongro", "ko": ""}, {"en": "YUN Jungyul", "ko": "윤정열"}, {"en": "KO Jaeseok", "ko": ""}]},
+                        {"role": "Tim (African Man)", "names": [{"en": "Robert Joel JONATHAN", "ko": ""}]},
+                        {"role": "Dead Man Body (Doctor)", "names": [{"en": "LEE Taejo", "ko": ""}]}
+                      ]
+          }
+        ]
     },
     {
       "id": "warm-after-all",
