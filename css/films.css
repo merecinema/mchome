@@ -137,8 +137,8 @@ main [lang="ko"] { font-style: normal; font-synthesis: none; }   /* 한글 기�
   .sec:nth-of-type(2) .sec-list > li:nth-child(3) { grid-column: 4 / span 3; }
   .sec:nth-of-type(2) .sec-list > li:nth-child(4) { grid-column: 1 / span 3; }
   .sec:nth-of-type(2) .sec-list > li:nth-child(5) { grid-column: 4 / span 3; }
-  /* 가로 포스터(Series — T.A.N.K 2 한 편): 6칸(1440에서 648px, 원본 1000px 이하) */
-  .sec-list > li:has(.poster-wide):only-child { grid-column: 1 / span 6; grid-row: auto; }
+  /* 가로 포스터(T.A.N.K 2): 작은 칸 2개 너비(6칸) — 높이가 세로 포스터와 비슷해 줄이 맞음. 1440에서 648px(원본 1000px 이하) */
+  .sec-list > li:has(.poster-wide) { grid-column: span 6; }
 }
 /* 600~768: 2열, 구획 첫 작품만 2열 전체, 이후 오른쪽 열 48px 내려 엇갈림 */
 @media (min-width: 600px) and (max-width: 768px) {
@@ -147,13 +147,13 @@ main [lang="ko"] { font-style: normal; font-synthesis: none; }   /* 한글 기�
   .sec-list > li:first-child { grid-column: 1 / -1; }
   .sec-list > li:nth-child(odd):not(:first-child) { margin-top: var(--a-stagger); }
 }
-/* ≤599: 큰 칸 없이 2열, 오른쪽 열 48px 내려 지그재그. 가로 포스터는 2열 전체 */
+/* ≤599: 큰 칸 없이 2열, 오른쪽 열 48px 내려 지그재그 */
 @media (max-width: 599px) {
   .sec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sec-list > li { grid-column: auto; }
   .sec-list > li:nth-child(even) { margin-top: var(--a-stagger); }
 }
-@media (max-width: 768px) { .sec-list > li:has(.poster-wide) { grid-column: 1 / -1; } }
+/* ≤768: 가로 포스터도 한 칸(2열 흐름 유지 — 전체 폭이면 앞 칸이 비어 보임, 12-02) */
 
 /* 카드 */
 .film { display: block; }
