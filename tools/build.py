@@ -328,8 +328,19 @@ def person_text(p):
     return p.get("en") or p.get("ko", "")
 
 
+HANGUL_TAIL = re.compile(r"^(.*?[^\s])\s+([^\sA-Za-z]*[\uac00-\ud7a3].*)$")
+
+
+def label_html(label):
+    """역할·부서·회사 라벨. "Image 촬영"처럼 외국어 뒤 한국어가 이어지면 한국어를 이름과 같은 .ko로(사용자 12-02: 슬래시 없이)"""
+    m = HANGUL_TAIL.match(label)
+    if m and re.search(r"[A-Za-zÀ-ÿ]", m.group(1)):
+        return '%s <span class="ko" lang="ko">%s</span>' % (esc(m.group(1)), esc(m.group(2)))
+    return esc(label)
+
+
 def dl_row(label, value_html, cls=""):
-    return '<div class="cr-row%s"><dt>%s</dt><dd>%s</dd></div>' % ((" " + cls) if cls else "", esc(label), value_html)
+    return '<div class="cr-row%s"><dt>%s</dt><dd>%s</dd></div>' % ((" " + cls) if cls else "", label_html(label), value_html)
 
 
 def film_href(f):
@@ -582,8 +593,8 @@ def render_film_popup(f, n, total):
                  % credit_count(f))
         L.append('    <div class="fc-body">')
         for d in f["full_credits"]:
-            L.append('      <section class="fc-dept"><h4>%s</h4><dl>' % esc(d["dept"]))
-            L += ['        <div><dt>%s</dt><dd>%s</dd></div>' % (esc(e["role"]), names_html(e["names"])) for e in d["entries"]]
+            L.append('      <section class="fc-dept"><h4>%s</h4><dl>' % label_html(d["dept"]))
+            L += ['        <div><dt>%s</dt><dd>%s</dd></div>' % (label_html(e["role"]), names_html(e["names"])) for e in d["entries"]]
             L.append('      </dl></section>')
         L.append('    </div>')
         L.append('  </details>')
