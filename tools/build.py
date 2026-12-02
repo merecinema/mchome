@@ -370,7 +370,7 @@ def meta_text(f):
     return role_text(f) if not f.get("year") else "%d · %s" % (f["year"], role_text(f))
 
 
-# ---- 형식 구획 3개(Features → Series → Shorts, 사용자 12-02 정정) — films.html = A안(2026-12-02 채택), C안 템플릿은 보관본 되살리기용 ----
+# ---- 형식 구획(Features → Shorts, 사용자 12-02 정정 — Series 구획 없앰) — films.html = A안(2026-12-02 채택), C안 템플릿은 보관본 되살리기용 ----
 # docs/specs/2026-12-02-films-design-options.md. 구획 = 형식, 역할은 카드·팝업 설명 줄. Short Film·Series는 팝업 정보 줄에만
 SECTION_SIZES = {
     "a-big": "(max-width: 599px) calc(50vw - 22px), (max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 40vw, 536px",

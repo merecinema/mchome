@@ -1,7 +1,7 @@
 {
   "_readme": [
     "films.html(맑은시네마) 작품 목록의 유일한 원본. films 안 순서 = 구조화 데이터 순서·공유 이미지(포스터 있는 앞 5편) 순서. 화면 순서는 sections.",
-    "sections: 작품 구획 = 형식(위 → 아래 Features → Series → Shorts, 사용자 확정 12-02). form = 작품 form 값, title = 구획 제목, films = 구획 안 작품 id 순서.",
+    "sections: 작품 구획 = 형식(위 → 아래 Features → Shorts, 사용자 확정 12-02 — Series 구획 없앰, T.A.N.K 2는 Features). form = 작품 form 값, title = 구획 제목, films = 구획 안 작품 id 순서.",
     "  모든 작품이 자기 form 구획에 정확히 한 번(check.py 10번). 팝업 ‹ ›·n / N은 누른 카드의 구획 안. films.html(A안 채택 12-02)이 구획으로 보여 준다.",
     "form: feature | short | series(작품 형식 — 구획). 역할(mc_roles)은 구획이 아니라 카드·팝업 설명 줄에 표시.",
     "poster_ratio: (선택) 포스터 비율 [폭, 높이] — 없으면 1000:1360 세로. T.A.N.K 2만 [16, 9] 가로(사용자 12-02, Series 구획). build.py --poster가 이 비율로 자름.",
@@ -77,8 +77,7 @@
     "supported_by": "Supported by"
   },
   "sections": [
-    {"form": "feature", "title": "Features", "films": ["return-to-seoul", "archaeology-of-love", "a-living-being", "just-a-blur", "a-day-seoul", "vanishing", "jesuisla-iamhere", "cities-of-last-things", "han-river", "warm-after-all"]},
-    {"form": "series", "title": "Series", "films": ["tank-2"]},
+    {"form": "feature", "title": "Features", "films": ["return-to-seoul", "archaeology-of-love", "a-living-being", "just-a-blur", "a-day-seoul", "vanishing", "jesuisla-iamhere", "cities-of-last-things", "tank-2", "han-river", "warm-after-all"]},
     {"form": "short", "title": "Shorts", "films": ["metaverse-vr", "lenfant-et-le-poulpe", "bekdu-under-the-water"]}
   ],
   "next": [{"id": "housewife-mr-yang", "title": "Housewife Mr. YANG", "title_ko": "전업주부 양과장", "image": "images/films/housewife-teaser.jpg"}],
@@ -1296,7 +1295,7 @@
       "id": "tank-2",
       "title": "T.A.N.K 2",
       "title_ko": "탱크2",
-      "form": "series",
+      "form": "feature",
       "poster_ratio": [16, 9],
       "poster_source": "@포스터/20180601_TANK2/TANK2.jpg · 1000×563 sRGB IEC61966-2.1 · 가운데 기준 위 0·아래 1px 잘라 16:9 (가로 — Series 구획 예외, 사용자 12-02)",
       "year": 2017,
