@@ -27,6 +27,7 @@
     "Produced by",
     "Producer (Korea)",
     "Executive Producer",
+    "Co-executive Producer",
     "Executive Producer (Korea)",
     "Co-producer",
     "Line Producer",
@@ -2648,7 +2649,127 @@
       "video": {"youtube": "M2WpXRSQomw", "kind": "trailer"},
       "poster_source": "@포스터/All/Bekdu.jpg(= 20230919_백두대간/Main-Poster-Bekdu-v3_LQ.jpg) · 1600×2370 sRGB · 위 40·아래 154px 잘라 1000:1360(디자인 명세 3-2)",
       "festivals": [{"year": 2023, "event": "20th Seoul International Agape Film Festival", "section": "Film Forum Choice"}],
-      "cast": [{"en": "LEE Somin", "ko": "이소민"}]
+      "cast": [{"en": "Kiyoon", "ko": "기윤"}, {"en": "SON Seungbeom", "ko": "손승범"}, {"en": "LIM Hyungjoon", "ko": "임형준"}, {"en": "LEE Somin", "ko": "이소민"}, {"en": "LEE Yujun", "ko": "이유준"}],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "K. Jonathan PARK", "ko": "조나단 박"}]},
+          {"role": "Produced by", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
+          {"role": "Executive Producer", "names": [{"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Co-executive Producer", "names": [{"en": "LEE Sayoung", "ko": "이세영"}]},
+          {"role": "Director of Photography", "names": [{"en": "Anonymous", "ko": "무명"}]},
+          {"role": "Gaffer", "names": [{"en": "Donny KIM", "ko": "김도연"}]},
+          {"role": "Production Design", "names": [{"en": "SHIN Bokoung", "ko": "신보경"}, {"en": "GONG Yoontaek", "ko": "공윤택"}]},
+          {"role": "Editing", "names": [{"en": "K. Jonathan PARK", "ko": "조나단 박"}]},
+          {"role": "Sound Supervisor", "names": [{"en": "HONG Seongjun", "ko": "홍성준"}]},
+          {"role": "Sound Mixer", "names": [{"en": "LEE Berm", "ko": "이범"}]},
+          {"role": "Costume", "names": [{"en": "KIM Jinkyong", "ko": "김진경"}]},
+          {"role": "Make-up & Hair", "names": [{"en": "KIM Juyoung", "ko": "김주영"}]},
+          {"role": "Colorist", "names": [{"en": "LEE Youngjun", "ko": "이영준"}]},
+          {"role": "Casting", "names": [{"en": "PARK Sunok", "ko": "박선옥"}]}
+        ],
+      "companies": {"presenter": [{"en": "MereCinema, Inc.", "ko": "맑은시네마"}], "production": [{"en": "MereCinema", "ko": "맑은시네마"}], "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}]},
+      "full_credits": [
+          {
+            "dept": "Cast",
+            "entries": [
+                        {"role": "Mr. Ha", "names": [{"en": "Kiyoon", "ko": "기윤"}]},
+                        {"role": "North Korean Soldier", "names": [{"en": "SON Seungbeom", "ko": "손승범"}]},
+                        {"role": "Chinese Police", "names": [{"en": "LIM Hyungjoon", "ko": "임형준"}]},
+                        {"role": "Girl: Yangee", "names": [{"en": "LEE Somin", "ko": "이소민"}]},
+                        {"role": "Boy: Sulyie", "names": [{"en": "LEE Yujun", "ko": "이유준"}]}
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {"role": "Production Managers", "names": [{"en": "LEE Kangwoo", "ko": "이강우"}, {"en": "SEO Minseok", "ko": "서민석"}]},
+                        {"role": "Associate Producers", "names": [{"en": "Windy LEE", "ko": "이세영"}, {"en": "Sharon KON", "ko": "샤론 곤"}]},
+                        {"role": "Transport Captain", "names": [{"en": "YOO Seyoung", "ko": "유세영"}]}
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {"role": "1st AC", "names": [{"en": "LEE Mooun", "ko": "이무언"}]}
+                      ]
+          },
+          {
+            "dept": "Lighting",
+            "entries": [
+                        {"role": "Best Boy", "names": [{"en": "CHOI Jinyoung", "ko": "최진영"}]}
+                      ]
+          },
+          {
+            "dept": "Sound",
+            "entries": [
+                        {"role": "Sound Utility", "names": [{"en": "Jaesun J. LEE", "ko": "이재선"}]}
+                      ]
+          },
+          {
+            "dept": "Casting",
+            "entries": [
+                        {"role": "Assistant Casting Director", "names": [{"en": "KIM Miyoung", "ko": "김미영"}]}
+                      ]
+          },
+          {
+            "dept": "Art",
+            "entries": [
+                        {"role": "Assistant Art Director", "names": [{"en": "PARK Hyunseo", "ko": "박현서"}]},
+                        {"role": "Prop Master", "names": [{"en": "JANG Seokhoon", "ko": "장석훈"}]},
+                        {"role": "Special Make-up", "names": [{"en": "LEE Jooyeon", "ko": "이주연"}]}
+                      ]
+          },
+          {
+            "dept": "Post-production",
+            "entries": [
+                        {"role": "DI Supervisor", "names": [{"en": "KIM Seonghwan", "ko": "김성환"}]},
+                        {"role": "Lab Assistant", "names": [{"en": "KANG Seowoo", "ko": "강서우"}]},
+                        {"role": "Sound Designers", "names": [{"en": "PARK Hyokyung", "ko": "박효경"}, {"en": "PARK Chorong", "ko": "박초롱"}]},
+                        {"role": "Sound Studio Manager", "names": [{"en": "JEONG Jinyoung", "ko": "정진영"}]}
+                      ]
+          },
+          {
+            "dept": "Sponsors",
+            "entries": [
+                        {"role": "Filema", "names": [{"en": "WOO Changrok", "ko": "우창록"}]},
+                        {"role": "Mission Incubators, Inc.", "names": [{"en": "LEE Sayoung", "ko": "이세영"}]},
+                        {"role": "Malgnsoft, Inc.", "names": [{"en": "Daniel HA", "ko": "하근호"}]},
+                        {"role": "Intverse, Inc.", "names": [{"en": "KIM Jinkyong", "ko": "김진경"}]},
+                        {"role": "Fiji Hope Missions", "names": [{"en": "PARK Youngjoo", "ko": "박영주"}, {"en": "KANG Jinil", "ko": "강진일"}]},
+                        {"role": "Hwado Church", "names": [{"en": "KIM Sunghwan", "ko": "김성환"}]},
+                        {"role": "Sponsor", "names": [{"en": "LEE Sangkyu", "ko": "이상규"}]},
+                        {"role": "MK Nest", "names": [{"en": "Ruth BAEK", "ko": "백인숙"}]}
+                      ]
+          },
+          {
+            "dept": "Special Thanks",
+            "entries": [
+                        {"role": "Seoul International Agape Film Festival", "names": [{"en": "Ky JOE", "ko": "조현기"}, {"en": "SUNG Hyun", "ko": "성현"}]},
+                        {"role": "Mentoring Director", "names": [{"en": "MIN Byungkook", "ko": "민병국"}]},
+                        {"role": "Locations", "names": [{"en": "WON Yongsik", "ko": "원용식"}]},
+                        {"role": "North Korean Dialogue Coach", "names": [{"en": "CHO Munho", "ko": "조문호"}]},
+                        {"role": "Talent Agents", "names": [{"en": "LEE Hyangjin", "ko": "이향진"}, {"en": "KIM Yunji", "ko": "김연지"}]},
+                        {"role": "Art", "names": [{"en": "HWANG Injun", "ko": "황인준"}]},
+                        {"role": "Props", "names": [{"en": "JANG Jinhoo", "ko": "장진후"}]},
+                        {"role": "Professional Image Creators Forum", "names": [{"en": "Alta CHOI", "ko": "최병인"}]},
+                        {"role": "SFX Equipment", "names": [{"en": "KIM Sungwook", "ko": "김성욱"}]}
+                      ]
+          },
+          {
+            "dept": "Companies & Rentals",
+            "entries": [
+                        {"role": "Props", "names": [{"en": "Taereung Korea Movie Prop Center", "ko": "(주)태릉소품실"}]},
+                        {"role": "Digital Intermediate", "names": [{"en": "Digital Factory", "ko": "디지털 팩토리"}]},
+                        {"role": "Casting Agency", "names": [{"en": "Jade Company", "ko": "제이드컴퍼니"}]},
+                        {"role": "Camera Equipment", "names": [{"en": "7rental", "ko": "칠렌탈"}]},
+                        {"role": "Lighting Equipment", "names": [{"en": "Reallighting, Inc.", "ko": "(주)현실조명"}]},
+                        {"role": "Wardrobes", "names": [{"en": "Seoul Drama Fashion", "ko": "서울드라마패션"}, {"en": "KIM Bosung", "ko": "김보성"}]},
+                        {"role": "Post Production Sound", "names": [{"en": "Innerbit", "ko": "이너비트 사운드"}]},
+                        {"role": "Special Make-up Support", "names": [{"en": "Namoo Workshop", "ko": "나무워크샵"}, {"en": "YOU Teayoung", "ko": "유태영"}]},
+                        {"role": "Grip Equipment", "names": [{"en": "Green Hospital", "ko": "녹색병원"}, {"en": "LIM Insook", "ko": "임인숙"}]},
+                        {"role": "Production Box Rental", "names": [{"en": "Bulman Zero", "ko": "불만제로"}]}
+                      ]
+          }
+        ]
     },
     {
       "id": "lenfant-et-le-poulpe",
