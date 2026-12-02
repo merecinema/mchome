@@ -17,6 +17,7 @@
     "cast: 주연급만 en(사용자 결정 Q8, 주연 목록 = docs/specs/2026-12-01-films-festivals-cast.md 2장), 나머지 출연자는 en \"\"(한글만).",
     "festivals: 작품당 최대 5개(주요 영화제·수상만, 사용자 결정). 표기 = 회차 서수 + 공식 영문명 — 부문 · 상(여러 개는 쉼표, 개인상은 수상자 괄호). 연도는 year 칸.",
     "format: 문자열 또는 목록(목록이면 정보 한 줄에서 항목마다 구분 기호 — 예 [\"Series\", \"10 × 10 min\"]). 팝업 정보 줄에만 표시(카드에는 없음 — 구획 제목이 형식).",
+    "stills: (선택, 영상 없는 작품) 스틸 장 수 — images/films/stills/<id>-01.jpg… 1280px, 팝업에서 크로스디졸브 슬라이드쇼(사용자 12-02).",
     "next: 그리드 위 차기작 띠(image = 16:9 이미지, build가 1280·640 축소본 생성)."
   ],
   "role_labels": {"production": "Production", "co-production": "Co-production", "distribution": "Distribution", "production-service": "Production Service"},
@@ -2487,6 +2488,7 @@
       "genre": "Drama",
       "mc_roles": ["production", "distribution"],
       "director": [{"en": "MAENG Juhyun", "ko": "맹주현"}],
+      "stills": 17,
       "poster_source": "@포스터/All/ADaySeoul.jpeg(= 어떤날서울/ADaySeoul01.jpeg) · 1000×1360 Display P3 → sRGB",
       "cast": [{"en": "BAIK Soojang", "ko": "백수장"}, {"en": "LEE Sanghee", "ko": "이상희"}],
       "key_crew": [

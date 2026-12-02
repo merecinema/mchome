@@ -116,6 +116,11 @@ POSTER_VARIANTS = (800, 400)
 NEXT_VARIANTS = (1280, 640)
 POSTER_SRC_MAX = 2000                # 중간본(images/_src/films) 최대 폭
 FILM_KINDS = {"trailer": "Trailer", "teaser": "Teaser", "bts": "Behind the Scenes"}
+STILLS_DIR = "images/films/stills"   # 영상 없는 작품의 스틸 슬라이드쇼(films.json stills = 장 수) — <id>-01.jpg …, 1280px
+
+
+def stills_paths(f):
+    return ["%s/%s-%02d.jpg" % (STILLS_DIR, f["id"], i) for i in range(1, int(f.get("stills", 0)) + 1)]
 OG_SIZE = (1200, 630)
 OG_LAYOUT = "og-v2 5 posters 199x270 gap 24 #000"   # 바꾸면 공유 이미지 파일 이름(해시)이 바뀌어 다시 만든다
 INTRO_STILL = "images/films/intro-still.jpg"
@@ -344,6 +349,8 @@ def film_link_data(f):
         data += ' data-yt="%s" data-kind="%s"' % (attr(v["youtube"]), attr(v.get("kind", "trailer")))
         if v.get("start"):
             data += ' data-start="%d"' % v["start"]
+    elif f.get("stills"):   # 영상 대신 스틸 크로스디졸브(사용자 12-02)
+        data += ' data-stills="%s"' % attr(",".join(stills_paths(f)))
     if not has_poster(f):
         data += ' data-noposter="1"'
     elif is_wide(f):
@@ -536,6 +543,8 @@ def render_film_popup(f, n, total):
     v = f.get("video")
     if v and v.get("kind", "trailer") != "trailer":
         L.append('  <p class="fp-kind">%s</p>' % esc(FILM_KINDS[v["kind"]]))
+    elif not v and f.get("stills"):
+        L.append('  <p class="fp-kind">Stills</p>')
     L.append('  <div class="fp-head"><h2 class="fp-title" id="t-%s">%s</h2><p class="p-count">%d / %d</p></div>'
              % (attr(fid), esc(f["title"]), n, total))
     sub = '<span lang="ko">%s</span>' % esc(f["title_ko"])

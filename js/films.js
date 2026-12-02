@@ -59,6 +59,7 @@
         var kind = { teaser: "teaser", bts: "behind the scenes" }[d.kind] || "trailer";
         return { youtube: d.yt, start: d.start, title: title(a) + " — " + kind };
       }
+      if (d.stills) return { stills: d.stills.split(","), title: title(a) + " — stills" };
       if (d.noposter) return {};
       var base = root + "images/films/" + d.film;
       return { image: { src: base + ".jpg", srcset: base + "-800.jpg 800w, " + base + ".jpg 1000w",
@@ -75,10 +76,11 @@
       var count = shown.querySelector(".p-count");
       if (count) count.textContent = (links.indexOf(a) + 1) + " / " + links.length;
       dlg.setAttribute("aria-labelledby", "t-" + a.dataset.film);
-      body.classList.toggle("has-video", !!a.dataset.yt);
-      body.classList.toggle("is-poster", !a.dataset.yt && !a.dataset.noposter);
+      var moving = !!(a.dataset.yt || a.dataset.stills);   /* 스틸 슬라이드쇼도 영상과 같은 16:9 칸 */
+      body.classList.toggle("has-video", moving);
+      body.classList.toggle("is-poster", !moving && !a.dataset.noposter);
       body.classList.toggle("no-media", !a.dataset.yt && !!a.dataset.noposter);
-      body.classList.toggle("is-wide", !a.dataset.yt && !!a.dataset.wide);   /* 가로 포스터(T.A.N.K 2) */
+      body.classList.toggle("is-wide", !moving && !!a.dataset.wide);   /* 가로 포스터(T.A.N.K 2) */
     }
   });
 

@@ -70,7 +70,38 @@
       }, 500);
     }
 
+    var slideTimer = null;
+    var SLIDE_MS = 4500;                         /* 스틸 한 장 머무는 시간(크로스디졸브 1.5초는 CSS) */
+
+    /* 스틸 슬라이드쇼(사용자 12-02): 영상 없는 작품. 다음 장을 미리 불러 둔 뒤 크로스디졸브 */
+    function playStills(m) {
+      var box = document.createElement("div");
+      box.className = "p-stills";
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", m.title);
+      var imgs = m.stills.map(function (src, i) {
+        var img = document.createElement("img");
+        img.alt = "";
+        img.decoding = "async";
+        if (i < 2) img.src = src; else img.dataset.src = src;
+        box.appendChild(img);
+        return img;
+      });
+      imgs[0].className = "on";
+      media.appendChild(box);
+      var i = 0;
+      slideTimer = setInterval(function () {
+        var next = (i + 1) % imgs.length, after = imgs[(next + 1) % imgs.length];
+        if (after.dataset.src) { after.src = after.dataset.src; delete after.dataset.src; }
+        imgs[i].className = "";
+        imgs[next].className = "on";
+        i = next;
+      }, SLIDE_MS);
+    }
+
     function stopYT() {                          /* iframe을 지우기 전·후 정리(소리 정지는 iframe 제거로) */
+      clearInterval(slideTimer);
+      slideTimer = null;
       clearTimeout(timer);
       clearInterval(poll);
       yt = null;
@@ -132,6 +163,8 @@
         frame = f;
         setState("loading");
         attachYT(f);
+      } else if (m.stills) {
+        playStills(m);
       } else if (m.image) {
         var img = document.createElement("img");
         img.src = m.image.src;
