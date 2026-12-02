@@ -21,12 +21,12 @@
   ],
   "role_labels": {"production": "Production", "co-production": "Co-production", "distribution": "Distribution", "production-service": "Production Service"},
   "key_crew_roles": [
+    "Screenplay",
     "Produced by",
     "Producer (Korea)",
     "Executive Producer",
     "Executive Producer (Korea)",
     "Co-producer",
-    "Screenplay",
     "Line Producer",
     "First Assistant Director",
     "Director of Photography",
