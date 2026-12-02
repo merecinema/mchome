@@ -34,17 +34,22 @@
     "Gaffer",
     "Lighting",
     "Production Design",
+    "Art Director",
     "Editing",
     "Music",
     "Sound",
     "Sound Design",
+    "Sound Recording",
+    "Sound Supervisor",
     "Costume",
     "Make-up & Hair",
     "VFX",
+    "Digital Intermediate",
     "Casting",
     "BTS Director"
   ],
   "company_labels": {
+    "presenter": "Presented by",
     "production": "Production",
     "co_production": "Co-production",
     "in_association": "In association with",
@@ -1612,11 +1617,91 @@
       "runtime": 60,
       "countries": ["South Korea"],
       "genre": "Drama",
-      "mc_roles": ["production"],
+      "mc_roles": ["production", "distribution"],
       "director": [{"en": "MAENG Juhyun", "ko": "맹주현"}],
       "poster_source": "@포스터/All/ADaySeoul.jpeg(= 어떤날서울/ADaySeoul01.jpeg) · 1000×1360 Display P3 → sRGB",
-      "cast": [{"en": "PAIK Soojang", "ko": "백수장"}, {"en": "LEE Sanghee", "ko": "이상희"}],
-      "companies": {"production": [{"en": "MereCinema", "ko": "맑은시네마"}]}
+      "cast": [{"en": "BAIK Soojang", "ko": "백수장"}, {"en": "LEE Sanghee", "ko": "이상희"}],
+      "key_crew": [
+          {"role": "Screenplay", "names": [{"en": "MAENG Juhyun", "ko": "맹주현"}]},
+          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}]},
+          {"role": "Executive Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "MAENG Juhyun", "ko": "맹주현"}]},
+          {"role": "Director of Photography", "names": [{"en": "KIM Jinkyung", "ko": "김진경"}]},
+          {"role": "Lighting Director", "names": [{"en": "RYU Sukmoon", "ko": "유석문"}]},
+          {"role": "Art Director", "names": [{"en": "LEE Haeyeon", "ko": "이혜연"}]},
+          {"role": "Editing", "names": [{"en": "MAENG Juhyun", "ko": "맹주현"}]},
+          {"role": "Music", "names": [{"en": "DO Jaemyung", "ko": "도재명"}]},
+          {"role": "Sound Recording", "names": [{"en": "HYUN Jiyoon", "ko": "현지윤"}]},
+          {"role": "Sound Supervisor", "names": [{"en": "KO Eunha", "ko": "고은하", "org": "MEDIACT"}]},
+          {"role": "Costume", "names": [{"en": "JEONG Yeonhwa", "ko": "정연화"}]},
+          {"role": "Make-up & Hair", "names": [{"en": "JO Okhee", "ko": "조옥희"}]},
+          {"role": "Digital Intermediate", "names": [{"en": "JO Hyungrae", "ko": "조형래"}]}
+        ],
+      "companies": {"presenter": [{"en": "Malgnsoft, Inc.", "ko": "맑은소프트"}], "production": [{"en": "MereCinema", "ko": "맑은시네마"}], "co_production": [{"en": "Mang Film", "ko": "맹필름"}], "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}]},
+      "full_credits": [
+          {
+            "dept": "Directing",
+            "entries": [
+                        {"role": "First Assistant Director", "names": [{"en": "JUN Minhee", "ko": "전민희"}]},
+                        {"role": "Second Assistant Director", "names": [{"en": "KIM Yohan", "ko": "김요한"}]}
+                      ]
+          },
+          {
+            "dept": "Production",
+            "entries": [
+                        {"role": "Production Investment", "names": [{"en": "HA Geunho", "ko": "하근호"}]},
+                        {"role": "Co-Investment", "names": [{"en": "MAENG Injae", "ko": "맹인재"}]},
+                        {"role": "Production Assistant", "names": [{"en": "KI Chulhwan", "ko": "기철환"}]}
+                      ]
+          },
+          {
+            "dept": "Camera",
+            "entries": [
+                        {"role": "Camera Assistants", "names": [{"en": "CHO Sungwoo", "ko": "조성우"}, {"en": "KIM Sungjin", "ko": "김성진"}, {"en": "KWON Minchul", "ko": "권민철"}]},
+                        {"role": "Aerial Photography", "names": [{"en": "PARK Sungyoung", "ko": "박성영"}]},
+                        {"role": "Assistant Aerial Camera", "names": [{"en": "MOON Kyunghwan", "ko": "문경환"}, {"en": "LEE Jongho", "ko": "이종호"}]},
+                        {"role": "Camera Production Assistants", "names": [{"en": "PARK Hwin", "ko": "박휜"}, {"en": "SUN Woosun", "ko": "선우선"}]}
+                      ]
+          },
+          {
+            "dept": "Lighting",
+            "entries": [
+                        {"role": "Lighting Assistants", "names": [{"en": "MOON Ilho", "ko": "문일호"}, {"en": "LEE Soonam", "ko": "이수남"}, {"en": "LEE Yusuk", "ko": "이유석"}, {"en": "BAEK Jinse", "ko": "백진세"}]}
+                      ]
+          },
+          {
+            "dept": "Post-production",
+            "entries": [
+                        {"role": "Computer Graphic", "names": [{"en": "MAENG Juhyun", "ko": "맹주현"}]},
+                        {"role": "Visual Effects Consultants", "names": [{"en": "BAE Junhyun", "ko": "배준현"}, {"en": "KIM Jihyun", "ko": "김지현"}, {"en": "Boris COYERE", "ko": "보리스"}]}
+                      ]
+          },
+          {
+            "dept": "Additional Crew",
+            "entries": [
+                        {"role": "Translation", "names": [{"en": "JUN Jooil", "ko": "전주일"}]}
+                      ]
+          },
+          {
+            "dept": "Marketing & Distribution",
+            "entries": [
+                        {"role": "Distribution Manager", "names": [{"en": "KIM Jinwoong", "ko": "김진웅"}]}
+                      ]
+          },
+          {
+            "dept": "Support",
+            "entries": [
+                        {"role": "Location Support", "names": [{"en": "YOON Taesun", "ko": "윤태선", "org": "Seoul Film Commission"}]}
+                      ]
+          },
+          {
+            "dept": "Services & Equipment",
+            "entries": [
+                        {"role": "Photography Equipment", "names": [{"en": "Seoul Media Center", "ko": "서울영상미디어센터"}]},
+                        {"role": "Location", "names": [{"en": "", "ko": "독도갈매기"}, {"en": "", "ko": "서울지하철"}, {"en": "", "ko": "윤동주 시인의 언덕"}, {"en": "", "ko": "카페 오후"}, {"en": "", "ko": "교보문고"}, {"en": "", "ko": "명동 힐리스 커피"}]},
+                        {"role": "Insurance", "names": [{"en": "KB Life Insurance", "ko": "KB생명보험"}]}
+                      ]
+          }
+        ]
     },
     {
       "id": "bekdu-under-the-water",
