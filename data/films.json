@@ -1676,6 +1676,12 @@
                       ]
           },
           {
+            "dept": "Music",
+            "entries": [
+                        {"role": "Songs", "names": [{"en": "", "ko": "기다리다"}, {"en": "", "ko": "마주치는 눈빛이 무엇을 말하는지"}, {"en": "In the blink of an eye", "ko": ""}, {"en": "Neige", "ko": ""}, {"en": "Solitude (by ‘Souffle’)", "ko": ""}, {"en": "Time", "ko": ""}]}
+                      ]
+          },
+          {
             "dept": "Additional Crew",
             "entries": [
                         {"role": "Translation", "names": [{"en": "JUN Jooil", "ko": "전주일"}]}
