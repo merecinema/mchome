@@ -387,15 +387,7 @@
           },
           {"year": 2022, "event": "33rd Singapore International Film Festival", "section": "Asian Feature Film Competition"}
         ],
-      "cast": [
-          {"en": "OK Jayeon", "ko": "옥자연"},
-          {"en": "Kiyoon", "ko": "기윤"},
-          {"en": "", "ko": "이동찬"},
-          {"en": "", "ko": "한지완"},
-          {"en": "", "ko": "이창현"},
-          {"en": "", "ko": "하민호"},
-          {"en": "", "ko": "이세리"}
-        ],
+      "cast": [{"en": "OK Jayeon", "ko": "옥자연"}, {"en": "Kiyoon", "ko": "기윤"}],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
           {"role": "Produced by", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yoonseok", "ko": "남윤석"}]},
@@ -403,170 +395,239 @@
           {"role": "Line Producer", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
           {"role": "Director of Photography", "names": [{"en": "KIM Jihyun", "ko": "김지현"}]},
           {"role": "Lighting Director", "names": [{"en": "KANG Donggeon", "ko": "강동건"}]},
-          {"role": "Editing", "names": [{"en": "LEE Yeonjung", "ko": "이연정"}]},
-          {"role": "Music", "names": [{"en": "LEE Minhwi", "ko": "이민휘"}]},
-          {"role": "Sound", "names": [{"en": "GO Subok", "ko": "고수복"}, {"en": "HONG Seongjun", "ko": "홍성준"}]},
+          {"role": "Sound Recording", "names": [{"en": "GO Subok", "ko": "고수복"}]},
+          {"role": "Sound Mixer", "names": [{"en": "LEE Sanghyeok", "ko": "이상혁"}]},
           {"role": "Costume", "names": [{"en": "LEE Chungyeon", "ko": "이충연"}]},
           {"role": "Make-up & Hair", "names": [{"en": "KIM Juyoung", "ko": "김주영"}]},
-          {"role": "VFX", "names": [{"en": "", "ko": "기분좋은씨너지", "org": "XNERGY"}]}
+          {"role": "Editing", "names": [{"en": "LEE Yeonjung", "ko": "이연정"}]},
+          {"role": "Music", "names": [{"en": "LEE Minhwi", "ko": "이민휘"}]},
+          {"role": "Colorist", "names": [{"en": "LIM Haksoo", "ko": "임학수"}]},
+          {"role": "VFX", "names": [{"en": "SEO Sanghwa", "ko": "서상화", "org": "Xnergy"}]}
         ],
-      "companies": {
-          "production": [{"en": "MereCinema", "ko": "맑은시네마"}, {"en": "Zzzam Films", "ko": "영화사 잠"}],
-          "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}, {"en": "Atnine Film", "ko": "엣나인필름"}],
-          "sales": [{"en": "Studio Bonanza", "ko": "스튜디오 보난자"}]
-        },
+      "companies": {"production": [{"en": "MereCinema", "ko": "맑은시네마"}, {"en": "KEYSTONE FILMS", "ko": "키스톤 필름즈"}], "co_production": [{"en": "Zzzam Films", "ko": "영화사 잠"}], "production_support": [{"en": "Korean Film Council", "ko": "영화진흥위원회"}, {"en": "Seongnam Cultural Foundation", "ko": "(재)성남문화재단"}, {"en": "Seoul Film Commission", "ko": "(사)서울영상위원회"}, {"en": "Seoul Metropolitan Government", "ko": "서울특별시"}, {"en": "", "ko": "전주영화제작소"}, {"en": "", "ko": "전주정보문화산업진흥원"}], "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}, {"en": "Atnine Film", "ko": "엣나인필름"}], "sales": [{"en": "Studio Bonanza", "ko": "스튜디오 보난자"}]},
       "full_credits": [
           {
-            "dept": "Directing",
+            "dept": "Cast",
             "entries": [
-                        {"role": "First Assistant Director", "names": [{"en": "GANG Jiwon", "ko": "강지원"}]},
-                        {"role": "Script Supervisor", "names": [{"en": "BYEON Yeobin", "ko": "변여빈"}]},
-                        {"role": "Assistant Directors", "names": [{"en": "KIM Seojin", "ko": "김서진"}, {"en": "JIN Hyein", "ko": "진혜인"}]}
+                        {"role": "Kang Youngsil", "names": [{"en": "OK Jayeon", "ko": "옥자연"}]},
+                        {"role": "Yeo Insik", "names": [{"en": "Kiyoon", "ko": "기윤"}]},
+                        {"role": "Suyeon (Youngsil’s colleague)", "names": [{"en": "LEE Hyejeong", "ko": "이혜정"}]},
+                        {"role": "Gimyeong (professor)", "names": [{"en": "", "ko": "김중기"}]},
+                        {"role": "Udo", "names": [{"en": "", "ko": "강태영"}]},
+                        {"role": "Hwanmin", "names": [{"en": "", "ko": "김용삼"}]},
+                        {"role": "Heewon", "names": [{"en": "", "ko": "최희진"}]},
+                        {"role": "Hyoun", "names": [{"en": "", "ko": "최정인"}]},
+                        {"role": "Gyeongseon (Youngsil’s mother)", "names": [{"en": "", "ko": "한미자"}]},
+                        {"role": "Changgu (Youngsil’s father)", "names": [{"en": "", "ko": "이동찬"}]},
+                        {"role": "Sapyo", "names": [{"en": "", "ko": "김정화"}]},
+                        {"role": "Ayoung (Youngsil’s friend)", "names": [{"en": "", "ko": "박현서"}]},
+                        {"role": "High School A Student 1", "names": [{"en": "", "ko": "박세이"}]},
+                        {"role": "High School A Student 2", "names": [{"en": "", "ko": "송영하"}]},
+                        {"role": "High School A Students", "names": [{"en": "", "ko": "한지완"}, {"en": "", "ko": "곽예진"}, {"en": "KIM Mina", "ko": "김민아"}, {"en": "", "ko": "이은우"}, {"en": "", "ko": "이수정"}, {"en": "LEE Hyejeong", "ko": "이혜정"}, {"en": "", "ko": "강다연"}, {"en": "", "ko": "이혜안"}, {"en": "", "ko": "오예원"}, {"en": "", "ko": "윤서진"}, {"en": "", "ko": "조한울"}, {"en": "", "ko": "이한슬"}, {"en": "", "ko": "문서윤"}, {"en": "", "ko": "이재림"}, {"en": "", "ko": "임정빈"}, {"en": "", "ko": "이종화"}, {"en": "", "ko": "조현민"}]},
+                        {"role": "Career Talk Teacher", "names": [{"en": "", "ko": "이창현"}]},
+                        {"role": "High School A Teachers", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "LEE Chungyeon", "ko": "이충연"}]},
+                        {"role": "Head of Academic Affairs", "names": [{"en": "", "ko": "재니스"}]},
+                        {"role": "Runners Club Owner", "names": [{"en": "", "ko": "정민호"}]},
+                        {"role": "Dong Seoul Terminal Kiosk Owner", "names": [{"en": "", "ko": "김심호"}]},
+                        {"role": "Running Woman", "names": [{"en": "JIN Hyein", "ko": "진혜인"}]},
+                        {"role": "Fish Market Owner", "names": [{"en": "", "ko": "김경미"}]},
+                        {"role": "Excavation Site A Junior Researcher", "names": [{"en": "YANG Haeun", "ko": "양하은"}]},
+                        {"role": "Excavation Site A Foreman", "names": [{"en": "", "ko": "권병열"}]},
+                        {"role": "Excavation Site A Workers", "names": [{"en": "", "ko": "윤현희"}, {"en": "", "ko": "김길재"}, {"en": "", "ko": "서광석"}, {"en": "", "ko": "윤병만"}, {"en": "", "ko": "김영춘"}, {"en": "", "ko": "김수산"}]},
+                        {"role": "Ex-lover’s Voice", "names": [{"en": "", "ko": "박경민"}]},
+                        {"role": "Iksan Museum Staff", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
+                        {"role": "Iksan Museum Visitors", "names": [{"en": "LEE Jeongmin", "ko": "이정민"}, {"en": "", "ko": "오창민"}]},
+                        {"role": "Catering Staff", "names": [{"en": "", "ko": "정경화"}, {"en": "", "ko": "손주희"}]},
+                        {"role": "Buyeo National Research Institute of Cultural Heritage Researchers", "names": [{"en": "", "ko": "김지희"}, {"en": "", "ko": "박범희"}, {"en": "", "ko": "신하영"}, {"en": "", "ko": "양하리"}, {"en": "", "ko": "정민휘"}]},
+                        {"role": "Iksan Restaurant Owners", "names": [{"en": "", "ko": "김행자"}, {"en": "", "ko": "황용호"}]},
+                        {"role": "Iksan Restaurant Customers", "names": [{"en": "", "ko": "문정란"}, {"en": "", "ko": "조은선"}, {"en": "", "ko": "한은자"}]},
+                        {"role": "Iksan Guesthouse Owner", "names": [{"en": "", "ko": "노순옥"}]},
+                        {"role": "Pansori Singer", "names": [{"en": "", "ko": "원향라"}]},
+                        {"role": "Dancer", "names": [{"en": "", "ko": "구재연"}]},
+                        {"role": "Gamjatang Restaurant Owner", "names": [{"en": "", "ko": "정춘단"}]},
+                        {"role": "Sound Lab Studio User", "names": [{"en": "", "ko": "오정재"}]},
+                        {"role": "Library Users", "names": [{"en": "HONG Suji", "ko": "홍수지"}, {"en": "YANG Haeun", "ko": "양하은"}, {"en": "BAEK Seungo", "ko": "백승오"}]},
+                        {"role": "Fish Grill Restaurant Owner", "names": [{"en": "", "ko": "박금자"}]},
+                        {"role": "Graduate 1", "names": [{"en": "", "ko": "문바롬"}]},
+                        {"role": "Graduate 2", "names": [{"en": "", "ko": "강민지"}]},
+                        {"role": "Teaching Assistant", "names": [{"en": "LEE Seri", "ko": "이세리"}]},
+                        {"role": "Taxi Driver", "names": [{"en": "", "ko": "김형구"}]},
+                        {"role": "Excavation Site B Assistant Researcher", "names": [{"en": "KIM Seojin", "ko": "김서진"}]},
+                        {"role": "Excavation Site B Workers", "names": [{"en": "", "ko": "권병열"}, {"en": "", "ko": "윤현희"}, {"en": "", "ko": "김길재"}, {"en": "", "ko": "서광석"}, {"en": "", "ko": "윤병만"}, {"en": "", "ko": "김영춘"}, {"en": "", "ko": "김수산"}]},
+                        {"role": "Yoga Teacher", "names": [{"en": "", "ko": "한송이"}]},
+                        {"role": "Yoga Students", "names": [{"en": "", "ko": "백청심"}, {"en": "", "ko": "하지윤"}, {"en": "", "ko": "김은미"}, {"en": "", "ko": "이광희"}]},
+                        {"role": "Landscaping Worker", "names": [{"en": "LEE Yongguk", "ko": "이용국"}]},
+                        {"role": "Okgye Village Head", "names": [{"en": "", "ko": "김창진"}]},
+                        {"role": "Okgye Passer-by", "names": [{"en": "", "ko": "변옥녀"}]},
+                        {"role": "Paramedics", "names": [{"en": "BAEK Seungo", "ko": "백승오"}, {"en": "LEE Yongguk", "ko": "이용국"}]},
+                        {"role": "Evacuated Residents", "names": [{"en": "YANG Haeun", "ko": "양하은"}, {"en": "JIN Hyein", "ko": "진혜인"}]},
+                        {"role": "Rice Cake Shop Owner", "names": [{"en": "", "ko": "강봉구"}]},
+                        {"role": "Writer at the Shared Studio", "names": [{"en": "", "ko": "김태희"}]},
+                        {"role": "Jeonga, Friend at the Restaurant", "names": [{"en": "", "ko": "한혜지"}]},
+                        {"role": "Yukhoe Restaurant Owner", "names": [{"en": "", "ko": "박인순"}]},
+                        {"role": "Yukhoe Restaurant Customers", "names": [{"en": "", "ko": "김수영"}, {"en": "", "ko": "이지후"}, {"en": "", "ko": "이창진"}]},
+                        {"role": "Florist", "names": [{"en": "", "ko": "김순자"}]},
+                        {"role": "Russian Shop Clerk", "names": [{"en": "", "ko": "줄리아 모길에브스카야"}]},
+                        {"role": "Cafe Baikal Owner", "names": [{"en": "", "ko": "심인출"}]},
+                        {"role": "Cafe Baikal Owner’s Wife", "names": [{"en": "", "ko": "송 나지야"}]},
+                        {"role": "High School B Student 1", "names": [{"en": "JIN Yangwon", "ko": "진양원"}]},
+                        {"role": "High School B Student 2", "names": [{"en": "KIM Ellim", "ko": "김엘림"}]},
+                        {"role": "High School B Students", "names": [{"en": "", "ko": "서유리"}, {"en": "", "ko": "박세은"}, {"en": "", "ko": "이수빈"}, {"en": "", "ko": "이윤지"}, {"en": "", "ko": "차승화"}, {"en": "", "ko": "김아토"}, {"en": "", "ko": "형원석"}, {"en": "", "ko": "이성은"}]},
+                        {"role": "Express Bus Driver", "names": [{"en": "", "ko": "박용호"}]},
+                        {"role": "Express Bus Passengers", "names": [{"en": "", "ko": "박옥자"}, {"en": "", "ko": "하재준"}]},
+                        {"role": "Independent Publisher", "names": [{"en": "", "ko": "김동운"}]}
                       ]
           },
           {
             "dept": "Production",
             "entries": [
-                        {"role": "Unit Manager", "names": [{"en": "LEE Yongguk", "ko": "이용국"}]},
-                        {
-                          "role": "Production Department",
-                          "names": [
-                                    {"en": "HWANG Jeonghyeon", "ko": "황정현"},
-                                    {"en": "BAEK Seungo", "ko": "백승오"},
-                                    {"en": "YANG Haeun", "ko": "양하은"},
-                                    {"en": "HONG Suji", "ko": "홍수지"},
-                                    {"en": "SHIN Donghan", "ko": "신동한"}
-                                  ]
-                        },
-                        {
-                          "role": "Line Producers",
-                          "names": [{"en": "", "ko": "나탈리 시젤", "org": "키스톤 필름즈"}, {"en": "", "ko": "파스칼 시젤", "org": "키스톤 필름즈"}]
-                        },
-                        {"role": "Production Coordinator", "names": [{"en": "SON Mokin", "ko": "손목인", "org": "키스톤 필름즈"}]},
-                        {"role": "Production Assistant", "names": [{"en": "", "ko": "에밀리 세르바", "org": "키스톤 필름즈"}]}
+                        {"role": "Production Manager", "names": [{"en": "LEE Yongguk", "ko": "이용국"}]},
+                        {"role": "Production Department", "names": [{"en": "HWANG Jeonghyeon", "ko": "황정현"}, {"en": "BAEK Seungo", "ko": "백승오"}, {"en": "YANG Haeun", "ko": "양하은"}]},
+                        {"role": "Production Assistant", "names": [{"en": "HONG Suji", "ko": "홍수지"}]}
+                      ]
+          },
+          {
+            "dept": "Directing",
+            "entries": [
+                        {"role": "First Assistant Director", "names": [{"en": "GANG Jiwon", "ko": "강지원"}]},
+                        {"role": "Assistant Directors", "names": [{"en": "KIM Seojin", "ko": "김서진"}, {"en": "JIN Hyein", "ko": "진혜인"}]},
+                        {"role": "Script Supervisor", "names": [{"en": "BYEON Yeobin", "ko": "변여빈"}]}
                       ]
           },
           {
             "dept": "Camera",
             "entries": [
-                        {"role": "1st Assistant Camera", "names": [{"en": "KIM Changseok", "ko": "김창석"}]},
-                        {"role": "2nd Assistant Camera", "names": [{"en": "SON Richang", "ko": "손리창"}]},
-                        {"role": "3rd Assistant Camera", "names": [{"en": "LEE Jonghyeok", "ko": "이종혁"}]},
-                        {"role": "4th Assistant Camera", "names": [{"en": "JANG Seeun", "ko": "장세은"}]}
+                        {"role": "Camera Department", "names": [{"en": "KIM Changseok", "ko": "김창석"}, {"en": "SON Richang", "ko": "손리창"}, {"en": "LEE Jonghyeok", "ko": "이종혁"}, {"en": "JANG Seeun", "ko": "장세은"}]}
                       ]
           },
           {
             "dept": "Lighting",
             "entries": [
-                        {"role": "Lighting 1st Assistant", "names": [{"en": "KIM Suung", "ko": "김수웅"}]},
-                        {"role": "Lighting Crew", "names": [{"en": "KIM Ellim", "ko": "김엘림"}, {"en": "JIN Yangwon", "ko": "진양원"}]}
+                        {"role": "Lighting Support", "names": [{"en": "KIM Suung", "ko": "김수웅"}]},
+                        {"role": "Lighting Department", "names": [{"en": "JIN Yangwon", "ko": "진양원"}, {"en": "KIM Ellim", "ko": "김엘림"}]}
+                      ]
+          },
+          {
+            "dept": "Sound",
+            "entries": [
+                        {"role": "Boom Operator", "names": [{"en": "LEE Eunhye", "ko": "이은혜"}]}
                       ]
           },
           {
             "dept": "Costume & Make-up",
             "entries": [
                         {"role": "Costume Department", "names": [{"en": "LEE Jeongmin", "ko": "이정민"}]},
-                        {"role": "Make-up Assistants", "names": [{"en": "JANG Jihyeon", "ko": "장지현"}, {"en": "KIM Mina", "ko": "김민아"}]}
+                        {"role": "Make-up Support", "names": [{"en": "JANG Jihyeon", "ko": "장지현"}, {"en": "KIM Mina", "ko": "김민아"}]}
                       ]
           },
           {
             "dept": "Editing",
             "entries": [
                         {"role": "Editing Studio", "names": [{"en": "", "ko": "편집실 연정"}]},
-                        {"role": "Editorial Department", "names": [{"en": "SEO Dongsil", "ko": "서동실"}]}
+                        {"role": "Editing Department", "names": [{"en": "SEO Dongsil", "ko": "서동실"}]}
                       ]
           },
           {
-            "dept": "Sound",
+            "dept": "Music",
             "entries": [
-                        {"role": "Boom Operator", "names": [{"en": "LEE Eunhye", "ko": "이은혜"}]},
-                        {"role": "Sound Supervisor", "names": [{"en": "HONG Seongjun", "ko": "홍성준", "org": "이너비트 사운드"}]},
-                        {"role": "Dialogue Editor", "names": [{"en": "PARK Hyokyung", "ko": "박효경", "org": "이너비트 사운드"}]},
-                        {"role": "Sound Designer", "names": [{"en": "PARK Chorong", "ko": "박초롱", "org": "이너비트 사운드"}]},
-                        {"role": "Studio Manager", "names": [{"en": "JEONG Jinyeong", "ko": "정진영", "org": "이너비트 사운드"}]},
-                        {
-                          "role": "ADR Recording",
-                          "names": [
-                                    {"en": "AHN Gyeongjin", "ko": "안경진", "org": "빅헤드사운드"},
-                                    {"en": "JIN Junhyeok", "ko": "진준혁", "org": "빅헤드사운드"},
-                                    {"en": "CHO Hanrim", "ko": "조한림", "org": "빅헤드사운드"}
-                                  ]
-                        },
-                        {"role": "Re-recording Mixer", "names": [{"en": "LEE Sanghyuk", "ko": "이상혁", "org": "전주음향마스터링스튜디오"}]},
-                        {
-                          "role": "Sound Mixing",
-                          "names": [
-                                    {"en": "SON Mingon", "ko": "손민곤", "org": "전주음향마스터링스튜디오"},
-                                    {"en": "KIM Hanseul", "ko": "김한슬", "org": "전주음향마스터링스튜디오"}
-                                  ]
-                        },
-                        {
-                          "role": "Sound Library (K-Sound Library)",
-                          "names": [{"en": "KIM Jeongyeon", "ko": "김정연"}, {"en": "LEE Seulbee", "ko": "이슬비"}, {"en": "KIM Gyui", "ko": "김규이"}]
-                        }
+                        {"role": "Vocals", "names": [{"en": "", "ko": "고아침"}]}
+                      ]
+          },
+          {
+            "dept": "Audio Post Production",
+            "entries": [
+                        {"role": "Audio Post Production", "names": [{"en": "", "ko": "전주정보문화산업진흥원 전주음향마스터링스튜디오"}]},
+                        {"role": "Sound Mixing", "names": [{"en": "SON Mingon", "ko": "손민곤"}, {"en": "KIM Hanseul", "ko": "김한슬"}]},
+                        {"role": "K-Sound Library", "names": [{"en": "KIM Jeongyeon", "ko": "김정연"}, {"en": "LEE Seulbee", "ko": "이슬비"}, {"en": "KIM Gyui", "ko": "김규이"}]},
+                        {"role": "ADR", "names": [{"en": "", "ko": "빅헤드사운드"}, {"en": "AHN Gyeongjin", "ko": "안경진"}, {"en": "JIN Junhyeok", "ko": "진준혁"}, {"en": "CHO Hanrim", "ko": "조한림"}]}
                       ]
           },
           {
             "dept": "Color",
             "entries": [
-                        {
-                          "role": "DI Colorist",
-                          "names": [{"en": "KIM Hyeonghui", "ko": "김형희", "org": "DVcat"}, {"en": "IM Haksoo", "ko": "임학수", "org": "전주영화제작소"}]
-                        },
-                        {"role": "DI Assistant", "names": [{"en": "KIM Joonhyung", "ko": "김준형", "org": "전주영화제작소"}]}
+                        {"role": "Digital Intermediate", "names": [{"en": "", "ko": "전주영화제작소"}]},
+                        {"role": "Assistant Colorist", "names": [{"en": "KIM Joonhyung", "ko": "김준형"}]}
                       ]
           },
           {
-            "dept": "Additional Crew",
+            "dept": "VFX",
             "entries": [
-                        {"role": "English Translation & Subtitles", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
-                        {"role": "French Translation", "names": [{"en": "", "ko": "가엘 프랑소와"}]},
-                        {"role": "Extras Director", "names": [{"en": "KIM Jinrae", "ko": "김진래", "org": "메이트엔터테인먼트"}]},
-                        {"role": "Extras Coordinator", "names": [{"en": "KIM Eunji", "ko": "김은지", "org": "메이트엔터테인먼트"}]}
+                        {"role": "CG", "names": [{"en": "", "ko": "시너지"}]}
                       ]
           },
           {
-            "dept": "Support",
+            "dept": "Translation & Subtitles",
             "entries": [
-                        {
-                          "role": "Production Support",
-                          "names": [
-                                    {"en": "", "ko": "영화진흥위원회"},
-                                    {"en": "", "ko": "(재)성남문화재단"},
-                                    {"en": "", "ko": "서울특별시"},
-                                    {"en": "", "ko": "(사)서울영상위원회"},
-                                    {"en": "", "ko": "전주영화제작소"},
-                                    {"en": "", "ko": "전주정보문화산업진흥원"}
-                                  ]
-                        },
-                        {
-                          "role": "Production Support Staff",
-                          "names": [
-                                    {"en": "HAN Incheol", "ko": "한인철", "org": "영화진흥위원회"},
-                                    {"en": "KIM Jihyeong", "ko": "김지형", "org": "영화진흥위원회"},
-                                    {"en": "SHIN Dowon", "ko": "신도원", "org": "영화진흥위원회"},
-                                    {"en": "YOON Hyesuk", "ko": "윤혜숙", "org": "(재)성남문화재단"},
-                                    {"en": "SIM Sangwon", "ko": "심상원", "org": "전주영화제작소"}
-                                  ]
-                        },
-                        {
-                          "role": "Location Support",
-                          "names": [
-                                    {"en": "LEE Geuncheol", "ko": "이근철", "org": "(사)서울영상위원회"},
-                                    {"en": "JUNG Jaehui", "ko": "정재희", "org": "(사)서울영상위원회"},
-                                    {"en": "SEO Yeongil", "ko": "서영일", "org": "한국문화유산협회"},
-                                    {"en": "LEE Gilho", "ko": "이길호", "org": "한국문화유산협회"}
-                                  ]
-                        },
-                        {"role": "Iksan Location Support", "names": [{"en": "CHO Changho", "ko": "조창호", "org": "(사)전주영상위원회"}]},
-                        {"role": "Gangwon Location Support", "names": [{"en": "CHOI Hangyu", "ko": "최한규", "org": "(사)강원영상위원회"}]}
+                        {"role": "French Translation", "names": [{"en": "Gaëlle FRANCOIS", "ko": "가엘 프랑소와"}]}
+                      ]
+          },
+          {
+            "dept": "Management",
+            "entries": [
+                        {"role": "OK Jayeon’s Management", "names": [{"en": "", "ko": "청춘 엔터테인먼트"}, {"en": "", "ko": "김규노"}, {"en": "", "ko": "권예지"}]},
+                        {"role": "CHOI Heejin’s Management", "names": [{"en": "", "ko": "(주)배우를 품다"}, {"en": "", "ko": "두경환"}, {"en": "", "ko": "이선혜리"}]},
+                        {"role": "CHOI Jeongin’s Management", "names": [{"en": "", "ko": "잔나비 엔터테인먼트"}, {"en": "", "ko": "이상현"}]}
+                      ]
+          },
+          {
+            "dept": "Keystone Films",
+            "entries": [
+                        {"role": "Line Producers", "names": [{"en": "Nathalie SIEGEL", "ko": "나탈리 시젤"}, {"en": "Pascal SIEGEL", "ko": "파스칼 시젤"}]},
+                        {"role": "Production Coordinator", "names": [{"en": "SON Mokin", "ko": "손목인"}]},
+                        {"role": "Production Assistant", "names": [{"en": "", "ko": "에밀리 세르바"}]}
                       ]
           },
           {
             "dept": "Services & Equipment",
             "entries": [
-                        {"role": "Camera Equipment", "names": [{"en": "", "ko": "한넥스트"}, {"en": "", "ko": "퍼펙트그립"}, {"en": "", "ko": "에스엘알렌트"}]},
-                        {"role": "Lighting Equipment", "names": [{"en": "", "ko": "유니온"}]}
+                        {"role": "Camera Equipment", "names": [{"en": "MIN Jeongsik", "ko": "민정식", "org": "한넥스트"}, {"en": "", "ko": "이근우", "org": "퍼펙트그립"}, {"en": "", "ko": "에스엘알렌트"}]},
+                        {"role": "Lighting Equipment", "names": [{"en": "", "ko": "유니온"}]},
+                        {"role": "Extras", "names": [{"en": "", "ko": "메이트 엔터테인먼트"}, {"en": "KIM Jinrae", "ko": "김진래"}, {"en": "KIM Eunji", "ko": "김은지"}]}
+                      ]
+          },
+          {
+            "dept": "Support",
+            "entries": [
+                        {"role": "KOFIC Independent & Art Film Team", "names": [{"en": "HAN Incheol", "ko": "한인철"}]},
+                        {"role": "Seongnam Cultural Foundation PR & Media", "names": [{"en": "YOON Hyesuk", "ko": "윤혜숙"}]},
+                        {"role": "Jeonju Post-production Support", "names": [{"en": "SIM Sangwon", "ko": "심상원"}]}
+                      ]
+          },
+          {
+            "dept": "Location Support",
+            "entries": [
+                        {"role": "Seoul Film Commission", "names": [{"en": "LEE Geuncheol", "ko": "이근철"}, {"en": "JUNG Jaehui", "ko": "정재희"}]},
+                        {"role": "Jeonju Film Commission", "names": [{"en": "CHO Changho", "ko": "조창호"}]},
+                        {"role": "Gangwon Film Commission", "names": [{"en": "CHOI Hangyu", "ko": "최한규"}]},
+                        {"role": "Korean Heritage Service Association", "names": [{"en": "SEO Yeongil", "ko": "서영일"}, {"en": "LEE Gilho", "ko": "이길호"}]},
+                        {"role": "Gwanak Cultural Foundation", "names": [{"en": "", "ko": "신혜연"}]}
+                      ]
+          },
+          {
+            "dept": "Locations",
+            "entries": [
+                        {"role": "Locations", "names": [{"en": "", "ko": "익산 왕궁리 유적지"}, {"en": "", "ko": "국립부여문화재연구소"}, {"en": "", "ko": "국립익산박물관"}, {"en": "", "ko": "익산역"}, {"en": "", "ko": "서천읍성 유적지"}, {"en": "", "ko": "한백문화재연구원"}, {"en": "", "ko": "서울선유중학교"}, {"en": "", "ko": "서울덕산중학교"}, {"en": "", "ko": "관악아트홀"}, {"en": "", "ko": "가진항 가원횟집"}, {"en": "", "ko": "러너스클럽 이대점"}, {"en": "", "ko": "익산미륵사지 웅이네집"}, {"en": "", "ko": "익산부부식당"}, {"en": "", "ko": "성남중앙도서관"}, {"en": "", "ko": "성남시의료원"}, {"en": "", "ko": "성남 사운드랩"}, {"en": "", "ko": "성남 31호그집 카페"}, {"en": "", "ko": "정가네감자탕"}, {"en": "", "ko": "카페바이칼"}, {"en": "", "ko": "광장시장 천생연분"}, {"en": "", "ko": "트리몬스터"}, {"en": "", "ko": "진땡이 생선구이"}, {"en": "", "ko": "옥계면 마을회관"}, {"en": "", "ko": "세미야(러시아마켓)"}, {"en": "", "ko": "그날이오면"}, {"en": "", "ko": "송이꽃집"}, {"en": "", "ko": "박가네빈대떡"}, {"en": "", "ko": "육회자매집"}, {"en": "", "ko": "아르떼플라멩코 스튜디오"}, {"en": "", "ko": "부천컨텐츠센터"}, {"en": "", "ko": "복권아파트"}]}
+                      ]
+          },
+          {
+            "dept": "Songs",
+            "entries": [
+                        {"role": "<초야>", "names": [{"en": "", "ko": "작사/작곡/연주/노래 김창완"}]},
+                        {"role": "<서동요>", "names": [{"en": "", "ko": "작사 백제 무왕 · 재해석/낭독 원향라"}]},
+                        {"role": "<어머니의 희망>", "names": [{"en": "", "ko": "작사/작곡 몽골 부랴트 전통노래 · 노래 심인출"}]},
+                        {"role": "<여자의 일생>", "names": [{"en": "", "ko": "작사/작곡 유 부다에바 · 노래 메데그마"}]}
+                      ]
+          },
+          {
+            "dept": "Original Soundtrack",
+            "entries": [
+                        {"role": "<Shoe Shop>", "names": [{"en": "", "ko": "작곡/연주 이민휘"}]},
+                        {"role": "<Museum Fruits>", "names": [{"en": "", "ko": "작곡/연주 이민휘"}]},
+                        {"role": "<Museum>", "names": [{"en": "", "ko": "작곡/연주 이민휘"}]},
+                        {"role": "<사랑세>", "names": [{"en": "", "ko": "작곡/연주 이민휘 · 작사 이완민 · 보컬 고아침/이민휘"}]},
+                        {"role": "<너의 기호>", "names": [{"en": "", "ko": "작곡/연주 이민휘 · 작사 이완민 · 보컬 고아침"}]},
+                        {"role": "<다정함을 위한 체력>", "names": [{"en": "", "ko": "작곡/연주 이민휘 · 작사 이완민 · 보컬 고아침/이민휘"}]},
+                        {"role": "<환상 없이>", "names": [{"en": "", "ko": "작곡/연주 이민휘 · 작사 이완민 · 보컬 이민휘"}]}
                       ]
           }
         ]
