@@ -21,8 +21,8 @@
   ],
   "role_labels": {"production": "Production", "co-production": "Co-production", "distribution": "Distribution", "production-service": "Production Service"},
   "key_crew_roles": [
+    "Produced by",
     "Screenplay",
-    "Producer",
     "Producer (Korea)",
     "Executive Producer",
     "Executive Producer (Korea)",
@@ -103,7 +103,7 @@
           {"role": "Sound", "names": [{"en": "Dirk BOMBEY", "ko": ""}, {"en": "", "ko": "디아크"}]},
           {"role": "Costume", "names": [{"en": "Claire DUBIEN", "ko": ""}, {"en": "LEE Chungyeon", "ko": "이충연"}]},
           {"role": "Make-up & Hair", "names": [{"en": "KIM Juyoung", "ko": "김주영"}]},
-          {"role": "Producer", "names": [{"en": "Charlotte VINCENT", "ko": "샬롯 뱅상"}, {"en": "Katia KHAZAK", "ko": ""}]},
+          {"role": "Produced by", "names": [{"en": "Charlotte VINCENT", "ko": "샬롯 뱅상"}, {"en": "Katia KHAZAK", "ko": ""}]},
           {"role": "Co-producer", "names": [{"en": "HA Minho", "ko": "하민호"}]},
           {"role": "Line Producer", "names": [{"en": "Rémi VEYRIÉ", "ko": "레미 베리에"}, {"en": "K. Jonathan PARK", "ko": "조나단 박"}]}
         ],
@@ -335,7 +335,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
-          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yoonseok", "ko": "남윤석"}]},
+          {"role": "Produced by", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yoonseok", "ko": "남윤석"}]},
           {"role": "Co-producer", "names": [{"en": "LEE Wanmin", "ko": "이완민"}]},
           {"role": "Line Producer", "names": [{"en": "BANG Hansol", "ko": "방한솔"}]},
           {"role": "Director of Photography", "names": [{"en": "KIM Jihyun", "ko": "김지현"}]},
@@ -535,7 +535,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "MIN Byungkook", "ko": "민병국"}, {"en": "HA Minho", "ko": "하민호"}]},
-          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yoonseok", "ko": "남윤석"}]},
+          {"role": "Produced by", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "NAM Yoonseok", "ko": "남윤석"}]},
           {"role": "Line Producer", "names": [{"en": "LEE Channam", "ko": "이찬남"}]},
           {"role": "Director of Photography", "names": [{"en": "CHOO Kyoungyeob", "ko": "추경엽", "org": "CGK"}]},
           {"role": "Production Design", "names": [{"en": "LEE Heejeong", "ko": "이희정"}]},
@@ -806,7 +806,7 @@
           ]
         },
         {
-          "role": "Producer",
+          "role": "Produced by",
           "names": [
             {
               "en": "BAEK Seunghye",
@@ -942,7 +942,7 @@
           {"en": "", "ko": "성지루"}
         ],
       "key_crew": [
-          {"role": "Producer", "names": [{"en": "Alexis DANTEC", "ko": "알렉시스 단텍"}]},
+          {"role": "Produced by", "names": [{"en": "Alexis DANTEC", "ko": "알렉시스 단텍"}]},
           {"role": "Director of Photography", "names": [{"en": "Axel COSNEFROY", "ko": "악셀 코스네프로이"}]},
           {"role": "Sound", "names": [{"en": "Xavier DREYFUSS", "ko": "자비에 드레이퍼스"}]},
           {"role": "Producer (Korea)", "names": [{"en": "NAM Yoonseok", "ko": "남윤석"}]},
@@ -1001,7 +1001,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "Éric LARTIGAU", "ko": "에릭 라티고"}, {"en": "Thomas BIDEGAIN", "ko": "토마스 비더게인"}]},
-          {"role": "Producer", "names": [{"en": "Edouard WEIL", "ko": "에드아르드 웨일"}, {"en": "Alice GIRARD", "ko": "앨리스 지라드"}]},
+          {"role": "Produced by", "names": [{"en": "Edouard WEIL", "ko": "에드아르드 웨일"}, {"en": "Alice GIRARD", "ko": "앨리스 지라드"}]},
           {"role": "Executive Producer (Korea)", "names": [{"en": "NAM Yoonseok", "ko": "남윤석"}, {"en": "HA Minho", "ko": "하민호"}]},
           {"role": "Director of Photography", "names": [{"en": "Laurent TANGY", "ko": "로랑 탕기"}]},
           {"role": "Production Design", "names": [{"en": "CHOI Chiyoul", "ko": "최치열"}]},
@@ -1226,7 +1226,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "Wi Ding HO", "ko": "호위딩"}]},
-          {"role": "Producer", "names": [{"en": "Wi Ding HO", "ko": "호위딩"}, {"en": "Chih Hsin HU", "ko": "호지흔"}]},
+          {"role": "Produced by", "names": [{"en": "Wi Ding HO", "ko": "호위딩"}, {"en": "Chih Hsin HU", "ko": "호지흔"}]},
           {"role": "Executive Producer", "names": [{"en": "Michael HOGAN", "ko": "마이클 호간"}, {"en": "John PENOTTI", "ko": "존 페노티"}]},
           {"role": "Director of Photography", "names": [{"en": "Jean-Louis VIALARD", "ko": "장 루이 비알라드"}]}
         ],
@@ -1253,7 +1253,7 @@
       "cast": [{"en": "LEE Sun", "ko": "이선"}, {"en": "IM Haksun", "ko": "임학순"}, {"en": "", "ko": "백수장"}, {"en": "", "ko": "어성욱"}, {"en": "", "ko": "임종화"}],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "LEE Sangmin", "ko": "이상민"}]},
-          {"role": "Producer", "names": [{"en": "LEE Insu", "ko": "이인수"}]},
+          {"role": "Produced by", "names": [{"en": "LEE Insu", "ko": "이인수"}]},
           {"role": "Director of Photography", "names": [{"en": "KIM Munil", "ko": "김문일"}]},
           {"role": "Lighting", "names": [{"en": "KIM Huitae", "ko": "김희태"}, {"en": "JO Sangwon", "ko": "조상원"}]},
           {"role": "Production Design", "names": [{"en": "HONG Jaeseon", "ko": "홍재선"}]},
@@ -1420,7 +1420,7 @@
         ],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "HAN Changseong", "ko": "한창성"}, {"en": "LEE Mooyoung", "ko": "이무영"}]},
-          {"role": "Producer", "names": [{"en": "SON Byeoungohk", "ko": "손병옥"}]},
+          {"role": "Produced by", "names": [{"en": "SON Byeoungohk", "ko": "손병옥"}]},
           {"role": "Co-producer", "names": [{"en": "IM Heechul", "ko": "임희철"}]},
           {"role": "Director of Photography", "names": [{"en": "KIM Yongheung", "ko": "김용흥", "org": "C.G.K"}]},
           {"role": "Lighting", "names": [{"en": "LEE Sunyoung", "ko": "이선영"}]},
@@ -1623,7 +1623,7 @@
       "cast": [{"en": "BAIK Soojang", "ko": "백수장"}, {"en": "LEE Sanghee", "ko": "이상희"}],
       "key_crew": [
           {"role": "Screenplay", "names": [{"en": "MAENG Juhyun", "ko": "맹주현"}]},
-          {"role": "Producer", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "MAENG Juhyun", "ko": "맹주현"}]},
+          {"role": "Produced by", "names": [{"en": "HA Minho", "ko": "하민호"}, {"en": "MAENG Juhyun", "ko": "맹주현"}]},
           {"role": "Director of Photography", "names": [{"en": "KIM Jinkyung", "ko": "김진경"}]},
           {"role": "Lighting Director", "names": [{"en": "RYU Sukmoon", "ko": "유석문"}]},
           {"role": "Art Director", "names": [{"en": "LEE Haeyeon", "ko": "이혜연"}]},
