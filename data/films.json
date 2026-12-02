@@ -1635,7 +1635,7 @@
           {"role": "Make-up & Hair", "names": [{"en": "JO Okhee", "ko": "조옥희"}]},
           {"role": "Digital Intermediate", "names": [{"en": "JO Hyungrae", "ko": "조형래"}]}
         ],
-      "companies": {"presenter": [{"en": "Malgnsoft, Inc.", "ko": "맑은소프트"}], "production": [{"en": "MereCinema", "ko": "맑은시네마"}], "co_production": [{"en": "Mang Film", "ko": "맹필름"}], "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}]},
+      "companies": {"presenter": [{"en": "Malgnsoft, Inc.", "ko": "맑은소프트"}], "production": [{"en": "MereCinema", "ko": "맑은시네마"}], "co_production": [{"en": "Mang Film", "ko": "맹필름"}]},
       "full_credits": [
           {
             "dept": "Directing",
