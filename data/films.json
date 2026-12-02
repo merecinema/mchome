@@ -51,7 +51,7 @@
     "Choreographer",
     "BTS Director",
     "Scénario / 시나리오",
-    "Avec la collaboration de / 공동 각본",
+    "Avec la collaboration de",
     "D’après le roman Les Disparues de Shanghaï de / 원작 \"더 킬링 룸\"",
     "Un film produit par / 제작",
     "Producteur exécutif (Corée) / 한국 프로듀서",
@@ -108,7 +108,7 @@
     "fr_soutien": "Avec le soutien de / 공동투자",
     "fr_reperage": "Soutien aux coûts de repérage à Séoul",
     "fr_ventes": "Ventes internationales / 해외 배급사",
-    "fr_distribution_coree": "Distribution (Corée) / 국내 배급",
+    "fr_distribution_coree": "Distribution (Corée)",
     "fr_associee_coree": "Production associée Corée",
     "fr_participation_tv": "Avec la participation de",
     "fr_soutien_cnc": "Avec le soutien du",
@@ -1085,8 +1085,8 @@
       "cast": [{"en": "Olga KURYLENKO", "ko": "올가 쿠릴렌코"}, {"en": "Yeon-Seok YOO", "ko": "유연석"}, {"en": "Ji-Won YE", "ko": "예지원"}],
       "key_crew": [
           {"role": "Scénario / 시나리오", "names": [{"en": "Denis DERCOURT", "ko": "드니 데르쿠르"}]},
-          {"role": "Avec la collaboration de / 공동 각본", "names": [{"en": "Marion DOUSSOT", "ko": "마리옹 두소"}]},
-          {"role": "D’après le roman Les Disparues de Shanghaï de / 원작 \"더 킬링 룸\"", "names": [{"en": "Peter MAY", "ko": "피터 메이"}]},
+          {"role": "Avec la collaboration de", "names": [{"en": "Marion DOUSSOT", "ko": "마리옹 두소"}]},
+          {"role": "D’après le roman Les Disparues de Shanghaï de / 원작 \"더 킬링 룸\"", "names": [{"en": "Peter MAY", "ko": ""}]},
           {"role": "Un film produit par / 제작", "names": [{"en": "Alexis DANTEC", "ko": "알렉시 단택"}]},
           {"role": "Producteur exécutif (Corée) / 한국 프로듀서", "names": [{"en": "Min-Ho HA", "ko": "하민호"}]},
           {"role": "Producteur exécutif (France) / 프랑스 프로듀서", "names": [{"en": "Laura LESTRADE", "ko": "로라 레스트라드"}]},
@@ -1106,13 +1106,13 @@
       "companies": {"fr_presentent": [{"en": "THE FRENCH CONNECTION", "ko": ""}, {"en": "KEYSTONE FILMS", "ko": ""}], "fr_coproduction": [{"en": "RECTANGLE PRODUCTIONS", "ko": ""}], "fr_association": [{"en": "KINOLOGY", "ko": ""}, {"en": "CINEAXE 2", "ko": ""}, {"en": "INDEFILMS 9", "ko": ""}], "fr_participation": [{"en": "Centre National de la Cinématographie et de l’Image Animée", "ko": "프랑스국립영화센터"}, {"en": "KOFIC LOCATION INCENTIVE", "ko": "영화진흥위원회"}, {"en": "CANAL+ et CINE+", "ko": "까날플러스 & 시네플러스"}], "fr_soutien": [{"en": "La PROCIREP", "ko": ""}, {"en": "L’ANGOA", "ko": ""}, {"en": "La SACEM", "ko": ""}, {"en": "CNC – Crédit d’impôts", "ko": ""}], "fr_reperage": [{"en": "SEOUL METROPOLITAN GOVERNMENT", "ko": ""}, {"en": "SEOUL FILM COMMISSION", "ko": ""}], "fr_ventes": [{"en": "KINOLOGY", "ko": ""}], "fr_distribution_coree": [{"en": "", "ko": "로아앤코홀딩스"}, {"en": "", "ko": "제이앤씨미디어그룹"}]},
       "full_credits": [
           {
-            "dept": "Cast / 출연",
+            "dept": "Cast",
             "entries": [
                         {"role": "Alice LAUNEY / 알리스 로네 박사", "names": [{"en": "Olga KURYLENKO", "ko": "올가 쿠릴렌코"}]},
                         {"role": "Jin-Ho PARK / 박진호 경감", "names": [{"en": "Yeon-Seok YOO", "ko": "유연석"}]},
                         {"role": "Mi-Sook LEE / 이미숙", "names": [{"en": "Ji-Won YE", "ko": "예지원"}]},
                         {"role": "L'Homme aux valises / 군인 [남승일]", "names": [{"en": "Moo-Sung CHOI", "ko": "최무성"}]},
-                        {"role": "La Mère de l'Homme aux valises / 군인 어머니 [황미손]", "names": [{"en": "Won-Mi WON", "ko": "원미원"}]},
+                        {"role": "La Mère de l'Homme aux valises / 군인 어머니 [황미손]", "names": [{"en": "WON Miwon", "ko": "원미원"}]},
                         {"role": "Dr. LEE / 닥터 리 [이학철]", "names": [{"en": "Seung-Jun LEE", "ko": "이승준"}]},
                         {"role": "L’Executeur / 중국조폭 [면학철 绵鹤铁]", "names": [{"en": "Woo-Hyung KIM", "ko": "김우형"}]},
                         {"role": "La Jeune chinoise / 중국여자 [장유선 张维善]", "names": [{"en": "Soo-Ha KIM", "ko": "김수하"}]},
@@ -1287,7 +1287,7 @@
             "entries": [
                         {"role": "Agent de Yeon-Seok YOO / 유연석 매니저", "names": [{"en": "Yeon-Ho SEOL – Kingkong by Starship", "ko": "설연호 - Kingkong by Starship"}]},
                         {"role": "Agent de Ji-Won YE / 예지원 매니저", "names": [{"en": "Dakyem KANG – The Queen", "ko": "강다겸 - The Queen"}]},
-                        {"role": "Agent de Min-Won WON / 원미원 담당 본부장", "names": [{"en": "Hwan-Su PARK – Dahong Entertainment", "ko": "박환수 - Dahong Entertainment"}]},
+                        {"role": "Agent de WON Miwon / 원미원 담당 본부장", "names": [{"en": "Hwan-Su PARK – Dahong Entertainment", "ko": "박환수 - Dahong Entertainment"}]},
                         {"role": "Agent de Moo-Sung CHOI / 최무성 매니저", "names": [{"en": "Sung-Taek WOO – BK Entertainment", "ko": "우성택 - BK Entertainment"}]},
                         {"role": "Agent de Seung-Joon LEE / 이승준 매니저", "names": [{"en": "Jeong-Wook SEOL - Jump Entertainment", "ko": "설정욱 - Jump Entertainment"}]},
                         {"role": "Agent de Woo-Hyung KIM / 김우형 매니저", "names": [{"en": "Jong-Hwa LEE - PL Entertainment", "ko": "이종화 - PL Entertainment"}]},
