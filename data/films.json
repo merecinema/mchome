@@ -2665,7 +2665,7 @@
           {"role": "Colorist", "names": [{"en": "LEE Youngjun", "ko": "이영준"}]},
           {"role": "Casting", "names": [{"en": "PARK Sunok", "ko": "박선옥"}]}
         ],
-      "companies": {"presenter": [{"en": "MereCinema, Inc.", "ko": "맑은시네마"}], "production": [{"en": "MereCinema", "ko": "맑은시네마"}], "distribution": [{"en": "MereCinema", "ko": "맑은시네마"}]},
+      "companies": {"presenter": [{"en": "MereCinema", "ko": "맑은시네마"}], "production": [{"en": "MereCinema", "ko": "맑은시네마"}]},
       "full_credits": [
           {
             "dept": "Cast",
