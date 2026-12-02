@@ -54,6 +54,7 @@
     "D'après une idée originale de",
     "Produit par",
     "Coproduit par",
+    "Producteur exécutif (Corée)",
     "Producteur Artistique",
     "Image",
     "Montage",
@@ -73,7 +74,6 @@
     "distribution_korea": "Distribution (Korea)",
     "sales": "International Sales",
     "coproduction": "Coproduction",
-    "production_executive": "Production exécutive",
     "supported_by": "Supported by"
   },
   "sections": [
@@ -1316,6 +1316,7 @@
           {"role": "D'après une idée originale de", "names": [{"en": "Raphaël ROCHER", "ko": ""}]},
           {"role": "Produit par", "names": [{"en": "Raphaël ROCHER", "ko": ""}, {"en": "Henri DEBEURME", "ko": ""}, {"en": "Benjamin ROCHER", "ko": ""}]},
           {"role": "Coproduit par", "names": [{"en": "Catou LAIRET", "ko": "", "org": "STUDIO +"}]},
+          {"role": "Producteur exécutif (Corée)", "names": [{"en": "Yoon-Seok NAM", "ko": ""}, {"en": "Min-Ho HA", "ko": ""}, {"en": "Tommy Sub LEE", "ko": ""}]},
           {"role": "Producteur Artistique", "names": [{"en": "Benjamin ROCHER", "ko": ""}]},
           {"role": "Image", "names": [{"en": "Philip LOZANO", "ko": ""}]},
           {"role": "Montage", "names": [{"en": "Richard RIFFAUD", "ko": ""}, {"en": "Dimitri AMAR", "ko": ""}, {"en": "Olivier GALLIANO", "ko": ""}]},
@@ -1326,10 +1327,10 @@
           {"role": "Costumes", "names": [{"en": "Marion MOULES", "ko": ""}, {"en": "Matthieu CAMBLOR", "ko": ""}]},
           {"role": "Directeurs de production", "names": [{"en": "Nicolas TRABAUD", "ko": ""}, {"en": "Hyoung-Hoon LEE", "ko": ""}]}
         ],
-      "companies": {"production": [{"en": "Empreinte Digitale", "ko": ""}], "coproduction": [{"en": "Studio +", "ko": ""}], "production_executive": [{"en": "Keystone Films", "ko": ""}, {"en": "MERECINEMA, Inc", "ko": ""}], "supported_by": [{"en": "KOFIC – Korean Film Council", "ko": ""}, {"en": "Seoul Metropolitan Government", "ko": ""}, {"en": "Seoul Film Commission", "ko": ""}]},
+      "companies": {"production": [{"en": "Empreinte Digitale", "ko": ""}], "coproduction": [{"en": "Studio +", "ko": ""}], "supported_by": [{"en": "KOFIC – Korean Film Council", "ko": ""}, {"en": "Seoul Metropolitan Government", "ko": ""}, {"en": "Seoul Film Commission", "ko": ""}]},
       "full_credits": [
           {
-            "dept": "Distribution",
+            "dept": "Cast",
             "entries": [
                         {"role": "Oncle Yun", "names": [{"en": "Seong-Hyun RYU", "ko": ""}]},
                         {"role": "La Tueuse", "names": [{"en": "Seoung-Hee BAEK", "ko": ""}]},
@@ -1367,19 +1368,6 @@
                         {"role": "Jimmy Homme 4", "names": [{"en": "Sung-Young KIM", "ko": ""}]},
                         {"role": "Oncle Yun Homme 1", "names": [{"en": "An-Jin OH", "ko": ""}]},
                         {"role": "Oncle Yun Homme 2", "names": [{"en": "Chang-Hoon LEE", "ko": ""}]}
-                      ]
-          },
-          {
-            "dept": "Production exécutive — Keystone Films",
-            "entries": [
-                        {"role": "Producteur", "names": [{"en": "Yoon-Seok NAM", "ko": ""}]},
-                        {"role": "Chargée de production", "names": [{"en": "Irène NAM", "ko": ""}]}
-                      ]
-          },
-          {
-            "dept": "Production exécutive — MERECINEMA, Inc",
-            "entries": [
-                        {"role": "Producteurs", "names": [{"en": "Min-Ho HA", "ko": ""}, {"en": "Tommy Sub LEE", "ko": ""}]}
                       ]
           },
           {
