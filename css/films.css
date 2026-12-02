@@ -1,6 +1,6 @@
 /* ==============================================
    Films (films.html, 맑은시네마) — 2026-12-02 A안 Programme(에디토리얼·영화제 카탈로그) 채택
-   명세: docs/specs/2026-12-02-films-design-options.md 3장 (구획은 사용자 정정 12-02: 형식 Features → Shorts → Series)
+   명세: docs/specs/2026-12-02-films-design-options.md 3장 (구획은 사용자 정정 12-02: 형식 Features → Series → Shorts)
    작품 구획·팝업 내용·차기작·Contact 3칸은 tools/build.py가 만든다(data/films.json·company.json). 이전 디자인: docs/backup/films-legacy-2026-12-01
    팝업은 css/player.css(페이지 값 차단)·css/film-popup.css — 여기서 팝업 클래스(.fp-* .cr-* .fc* .fact .sep .nm .ko .org .fest)를 쓰지 않고,
    요소 선택자(h3·p·dl …)도 main·.nav 안으로만 쓴다. 토큰 접두어 --a-*.
