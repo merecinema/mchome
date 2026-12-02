@@ -687,7 +687,7 @@
                         {"role": "Publicity", "names": [{"en": "HA Taeseon", "ko": "하태선", "org": "토브"}]},
                         {
                           "role": "Online Marketing",
-                          "names": [{"en": "", "ko": "㈜맑은소프트"}, {"en": "HA Geunho", "ko": "하근호"}, {"en": "KIM Hyebin", "ko": "김혜빈"}]
+                          "names": [{"en": "", "ko": "㈜맑은소프트"}, {"en": "Daniel HA", "ko": "하근호"}, {"en": "KIM Hyebin", "ko": "김혜빈"}]
                         },
                         {"role": "Title Design", "names": [{"en": "MIN Byungkook", "ko": "민병국"}]},
                         {"role": "Poster Design", "names": [{"en": "LEE Dain", "ko": "이다인"}]},
@@ -727,7 +727,7 @@
                           "role": "Backers",
                           "names": [
                                     {"en": "LEE Jangho", "ko": "이장호"},
-                                    {"en": "HA Geunho", "ko": "하근호"},
+                                    {"en": "Daniel HA", "ko": "하근호"},
                                     {"en": "KIM Jaegu", "ko": "김재구"},
                                     {"en": "SON Changhwan", "ko": "손창환"},
                                     {"en": "KIM Yeona", "ko": "김연아"},
@@ -2059,7 +2059,7 @@
           {
             "dept": "Production",
             "entries": [
-                        {"role": "Production Investment", "names": [{"en": "HA Geunho", "ko": "하근호"}]},
+                        {"role": "Production Investment", "names": [{"en": "Daniel HA", "ko": "하근호"}]},
                         {"role": "Co-Investment", "names": [{"en": "MAENG Injae", "ko": "맹인재"}]},
                         {"role": "Production Assistant", "names": [{"en": "KI Chulhwan", "ko": "기철환"}]}
                       ]
