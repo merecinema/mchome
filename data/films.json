@@ -46,7 +46,20 @@
     "VFX",
     "Digital Intermediate",
     "Casting",
-    "BTS Director"
+    "BTS Director",
+    "Ecrit par",
+    "D'après une idée originale de",
+    "Produit par",
+    "Coproduit par",
+    "Producteur Artistique",
+    "Image",
+    "Montage",
+    "Musique originale composée par",
+    "Son",
+    "Mixage",
+    "Décors",
+    "Costumes",
+    "Directeurs de production"
   ],
   "company_labels": {
     "presenter": "Presented by",
@@ -55,7 +68,10 @@
     "in_association": "In association with",
     "distribution": "Distribution",
     "distribution_korea": "Distribution (Korea)",
-    "sales": "International Sales"
+    "sales": "International Sales",
+    "coproduction": "Coproduction",
+    "production_executive": "Production exécutive",
+    "supported_by": "Supported by"
   },
   "sections": [
     {"form": "feature", "title": "Features", "films": ["return-to-seoul", "archaeology-of-love", "a-living-being", "just-a-blur", "a-day-seoul", "vanishing", "jesuisla-iamhere", "cities-of-last-things", "han-river", "warm-after-all"]},
@@ -1197,7 +1213,306 @@
           {"year": 2018, "event": "La Rochelle TV Fiction Festival", "section": "Competition"},
           {"year": 2018, "event": "COLCOA French Film Festival", "section": "Competition"}
         ],
-      "cast": [{"en": "Alban LENOIR", "ko": ""}]
+      "cast": [{"en": "Alban LENOIR", "ko": ""}, {"en": "Fred CHAU", "ko": ""}, {"en": "Antoine GOUY", "ko": ""}, {"en": "Socha", "ko": ""}, {"en": "Matthieu LEMEUNIER", "ko": ""}, {"en": "Alexandre PHILIP", "ko": ""}],
+      "key_crew": [
+          {"role": "Ecrit par", "names": [{"en": "Samuel BODIN", "ko": ""}, {"en": "Matthieu LEMEUNIER", "ko": ""}]},
+          {"role": "D'après une idée originale de", "names": [{"en": "Raphaël ROCHER", "ko": ""}]},
+          {"role": "Produit par", "names": [{"en": "Raphaël ROCHER", "ko": ""}, {"en": "Henri DEBEURME", "ko": ""}, {"en": "Benjamin ROCHER", "ko": ""}]},
+          {"role": "Coproduit par", "names": [{"en": "Catou LAIRET", "ko": "", "org": "STUDIO +"}]},
+          {"role": "Producteur Artistique", "names": [{"en": "Benjamin ROCHER", "ko": ""}]},
+          {"role": "Image", "names": [{"en": "Philip LOZANO", "ko": ""}]},
+          {"role": "Montage", "names": [{"en": "Richard RIFFAUD", "ko": ""}, {"en": "Dimitri AMAR", "ko": ""}, {"en": "Olivier GALLIANO", "ko": ""}]},
+          {"role": "Musique originale composée par", "names": [{"en": "Thomas CAPPEAU", "ko": ""}, {"en": "Jean-Sébastien VERMALLE", "ko": ""}]},
+          {"role": "Son", "names": [{"en": "François LOUBEYRE", "ko": ""}]},
+          {"role": "Mixage", "names": [{"en": "Lionel GUENOUN", "ko": ""}]},
+          {"role": "Décors", "names": [{"en": "Hee-Jin KIM", "ko": ""}, {"en": "Deok-Doo KIM", "ko": ""}]},
+          {"role": "Costumes", "names": [{"en": "Marion MOULES", "ko": ""}, {"en": "Matthieu CAMBLOR", "ko": ""}]},
+          {"role": "Directeurs de production", "names": [{"en": "Nicolas TRABAUD", "ko": ""}, {"en": "Hyoung-Hoon LEE", "ko": ""}]}
+        ],
+      "companies": {"production": [{"en": "Empreinte Digitale", "ko": ""}], "coproduction": [{"en": "Studio +", "ko": ""}], "production_executive": [{"en": "Keystone Films", "ko": ""}, {"en": "MERECINEMA, Inc", "ko": ""}], "supported_by": [{"en": "KOFIC – Korean Film Council", "ko": ""}, {"en": "Seoul Metropolitan Government", "ko": ""}, {"en": "Seoul Film Commission", "ko": ""}]},
+      "full_credits": [
+          {
+            "dept": "Distribution",
+            "entries": [
+                        {"role": "Oncle Yun", "names": [{"en": "Seong-Hyun RYU", "ko": ""}]},
+                        {"role": "La Tueuse", "names": [{"en": "Seoung-Hee BAEK", "ko": ""}]},
+                        {"role": "Sous-officier Jo", "names": [{"en": "Jung-Ro YOON", "ko": ""}]},
+                        {"role": "Officier Park", "names": [{"en": "Su-Ryun LEE", "ko": ""}]},
+                        {"role": "Homme de main", "names": [{"en": "Mi-Seok", "ko": ""}]},
+                        {"role": "Officier An", "names": [{"en": "Jeong-Ho HONG", "ko": ""}]},
+                        {"role": "Sous-officier Jang", "names": [{"en": "Seung-Chan HO", "ko": ""}]},
+                        {"role": "Adversaire", "names": [{"en": "Eun-Sung LEE", "ko": ""}]},
+                        {"role": "Le Chauve", "names": [{"en": "Kang-Hee JUNG", "ko": ""}]},
+                        {"role": "Jimmy", "names": [{"en": "Jong-Du KIM", "ko": ""}]},
+                        {"role": "Barman", "names": [{"en": "Ban-Seok KWON", "ko": ""}]},
+                        {"role": "Maître Kim", "names": [{"en": "Soon-Dong AN", "ko": ""}]},
+                        {"role": "Frere To", "names": [{"en": "Gyu-Seop LEE", "ko": ""}]},
+                        {"role": "Chauffeur taxi", "names": [{"en": "Hyoung-Hoon Jimmy LEE", "ko": ""}]},
+                        {"role": "Chef", "names": [{"en": "Kwang-San KEUM", "ko": ""}]},
+                        {"role": "Policier 1", "names": [{"en": "Seung-Jong KIM", "ko": ""}]},
+                        {"role": "Policier 2", "names": [{"en": "Hyoung-Tae CHOI", "ko": ""}]},
+                        {"role": "Franck Homme 1", "names": [{"en": "Jong-Myun KIM", "ko": ""}]},
+                        {"role": "Franck Homme 2", "names": [{"en": "Min CHOI", "ko": ""}]},
+                        {"role": "Franck Homme 3", "names": [{"en": "Joo-Ho KIM", "ko": ""}]},
+                        {"role": "Franck Homme 4", "names": [{"en": "Hyo-Woo LIM", "ko": ""}]},
+                        {"role": "Homme au sac 1", "names": [{"en": "Gun-Ku LEE", "ko": ""}]},
+                        {"role": "Homme au sac 2", "names": [{"en": "Hun-Il KANG", "ko": ""}]},
+                        {"role": "Homme au sac 3", "names": [{"en": "Won-Ho CHOI", "ko": ""}]},
+                        {"role": "Policier doublure", "names": [{"en": "Young-Hoon KIM", "ko": ""}, {"en": "Dong-Cheol KIM", "ko": ""}]},
+                        {"role": "Policier 3", "names": [{"en": "Jae-Sung LEE", "ko": ""}]},
+                        {"role": "Policier 4", "names": [{"en": "Jae-Min UM", "ko": ""}]},
+                        {"role": "Policier 5", "names": [{"en": "Man-Kyu HAN", "ko": ""}]},
+                        {"role": "Policier 6", "names": [{"en": "Dong-Min KANG", "ko": ""}]},
+                        {"role": "Policier 7", "names": [{"en": "Hyun-Kyu KIM", "ko": ""}]},
+                        {"role": "Jimmy Homme 1", "names": [{"en": "Jung-Seok LEE", "ko": ""}]},
+                        {"role": "Jimmy Homme 2", "names": [{"en": "Kyoung-Hoon PYO", "ko": ""}]},
+                        {"role": "Jimmy Homme 3", "names": [{"en": "Seung-Ku JEONG", "ko": ""}]},
+                        {"role": "Jimmy Homme 4", "names": [{"en": "Sung-Young KIM", "ko": ""}]},
+                        {"role": "Oncle Yun Homme 1", "names": [{"en": "An-Jin OH", "ko": ""}]},
+                        {"role": "Oncle Yun Homme 2", "names": [{"en": "Chang-Hoon LEE", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Production exécutive — Keystone Films",
+            "entries": [
+                        {"role": "Producteur", "names": [{"en": "Yoon-Seok NAM", "ko": ""}]},
+                        {"role": "Chargée de production", "names": [{"en": "Irène NAM", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Production exécutive — MERECINEMA, Inc",
+            "entries": [
+                        {"role": "Producteurs", "names": [{"en": "Min-Ho HA", "ko": ""}, {"en": "Tommy Sub LEE", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe mise en scène France",
+            "entries": [
+                        {"role": "Réalisateur 2nd équipe", "names": [{"en": "Benjamin ROCHER", "ko": ""}]},
+                        {"role": "1er assistant réalisateur", "names": [{"en": "Stane REUS", "ko": ""}]},
+                        {"role": "Scripte", "names": [{"en": "Julie COLLET", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe mise en scène Corée",
+            "entries": [
+                        {"role": "1er assistant réalisateur", "names": [{"en": "Jun-Sung KIM", "ko": ""}]},
+                        {"role": "2nd assistant réalisateur", "names": [{"en": "Yeon-Shik CHO", "ko": ""}]},
+                        {"role": "3eme assistant réalisateur", "names": [{"en": "Bonnie KIM", "ko": ""}]},
+                        {"role": "Interprète", "names": [{"en": "Somang GWAK", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Casting France — Cheval Blanc Productions",
+            "entries": [
+                        {"role": "Casting", "names": [{"en": "Michaël LAGUENS", "ko": ""}]},
+                        {"role": "Assistant casting", "names": [{"en": "Clémence AUBRY", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Casting Corée",
+            "entries": [
+                        {"role": "Casting rôle", "names": [{"en": "Byung-Cheol PARK", "ko": ""}]},
+                        {"role": "Casting figuration", "names": [{"en": "Hyung-Mo KIM", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Régie",
+            "entries": [
+                        {"role": "Régisseur Général", "names": [{"en": "Jae-Min JUNG", "ko": ""}]},
+                        {"role": "Regisseur Adjoint", "names": [{"en": "Alexis ORLANDINI", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Image",
+            "entries": [
+                        {"role": "Cadreur caméra B", "names": [{"en": "Benjamin ROCHER", "ko": ""}]},
+                        {"role": "Pointeurs", "names": [{"en": "Yong-Soon CHOI", "ko": ""}, {"en": "Gwang-Myeong GO", "ko": ""}]},
+                        {"role": "Assistants caméra", "names": [{"en": "Man-Ho TAE", "ko": ""}, {"en": "Byoung-Sam AHN", "ko": ""}, {"en": "Yoon-Joo HER", "ko": ""}]},
+                        {"role": "Data manager", "names": [{"en": "So-Young MOON", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Machinerie",
+            "entries": [
+                        {"role": "Machinistes", "names": [{"en": "Joong-Wan LEE", "ko": ""}, {"en": "Ji-Hoon SONG", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe électricité",
+            "entries": [
+                        {"role": "Chef électricien", "names": [{"en": "Dong-Gun KANG", "ko": ""}]},
+                        {"role": "1er électricien", "names": [{"en": "Ho-Young SEO", "ko": ""}]},
+                        {"role": "Electriciens", "names": [{"en": "Jun-Hyeok JEONG", "ko": ""}, {"en": "Han-Byul JEONG", "ko": ""}, {"en": "Hyeun-Jae JO", "ko": ""}, {"en": "Kyeong-Ho MOON", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Son",
+            "entries": [
+                        {"role": "1er Assistant du son", "names": [{"en": "Lucas ALBERT", "ko": ""}]},
+                        {"role": "Chef opérateur son", "names": [{"en": "Sang-Jun JEON", "ko": ""}]},
+                        {"role": "Perchman", "names": [{"en": "Si-Young LEE", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Costume",
+            "entries": [
+                        {"role": "Costume", "names": [{"en": "Jin-Kyung KWON", "ko": ""}, {"en": "Hyun-Ah SHIN", "ko": ""}, {"en": "Lou GAREL", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Maquillage & Coiffure",
+            "entries": [
+                        {"role": "Maquilleurs SFX", "names": [{"en": "Ki-Cheon HONG", "ko": ""}, {"en": "So-Young KIM", "ko": ""}]},
+                        {"role": "Maquilleurs", "names": [{"en": "Hye-Jung KANG", "ko": ""}, {"en": "Eun-Mi KIM", "ko": ""}]},
+                        {"role": "Coiffeuses", "names": [{"en": "Mira YU", "ko": ""}, {"en": "Eun-Ji KIM", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Décoration",
+            "entries": [
+                        {"role": "Décoration", "names": [{"en": "Ji-In LEE", "ko": ""}, {"en": "Seol-Hee JANG", "ko": ""}, {"en": "Yoon-Bin JO", "ko": ""}, {"en": "Sung-Jun KIM", "ko": ""}, {"en": "Yeol-Lin KIM", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Accessoires",
+            "entries": [
+                        {"role": "Accessoiriste plateau", "names": [{"en": "Hoon JIN", "ko": ""}]},
+                        {"role": "Accessoiristes", "names": [{"en": "Seok-Jae LEE", "ko": ""}, {"en": "Jee-Hye CHAE", "ko": ""}, {"en": "Seong-Jin JEONG", "ko": ""}, {"en": "Eun-Uk JUNG", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Effets spéciaux",
+            "entries": [
+                        {"role": "Chef des effets spéciaux", "names": [{"en": "Gwang-Seop DO", "ko": ""}]},
+                        {"role": "Superviseurs", "names": [{"en": "Yoon-Gyoon SHIN", "ko": ""}, {"en": "Gwang-Il DO", "ko": ""}, {"en": "Gwang-Jin DO", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Equipe Armes et Cascades",
+            "entries": [
+                        {"role": "Chef armurier", "names": [{"en": "Jung-Hoon KIM", "ko": ""}]},
+                        {"role": "Armurier", "names": [{"en": "Dong-Won KIM", "ko": ""}]},
+                        {"role": "Regleur de cascades", "names": [{"en": "Jin-Soo PARK", "ko": ""}]},
+                        {"role": "Superviseur des cascades", "names": [{"en": "Shee Mac ONG", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Transport",
+            "entries": [
+                        {"role": "Transport", "names": [{"en": "Seung-Hyun YU (ROY)", "ko": ""}, {"en": "Sang-Beom JUNG", "ko": ""}, {"en": "Gun-Ho KIM", "ko": ""}, {"en": "Hae-Ki JUNG", "ko": ""}, {"en": "Sang-Dong KIM", "ko": ""}, {"en": "Gwang-Il KIM", "ko": ""}, {"en": "Dong-Yeol JUNG", "ko": ""}, {"en": "Man-Gab HAN", "ko": ""}, {"en": "Seung-Hyun BAEK", "ko": ""}, {"en": "Sang-Ho PYO", "ko": ""}, {"en": "Gap-Joo LEE", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Post-production",
+            "entries": [
+                        {"role": "Chargée Post-Production", "names": [{"en": "Evelyne QUESNEL", "ko": ""}]},
+                        {"role": "Responsable Post-Production", "names": [{"en": "Gilles FEUERSTOSS", "ko": ""}]},
+                        {"role": "Assistante monteuse", "names": [{"en": "Cécile CASSAGNES", "ko": ""}]},
+                        {"role": "Assistants monteur adjoint", "names": [{"en": "Romain IMBERT", "ko": ""}, {"en": "Julie COLOMBO", "ko": ""}, {"en": "Cécile CASSAGNES", "ko": ""}]},
+                        {"role": "Stagiaire Post-Production", "names": [{"en": "Antoine DULAU", "ko": ""}]},
+                        {"role": "Monteur bande-annonce", "names": [{"en": "Richard RIFFAUD", "ko": ""}]},
+                        {"role": "Mixeur bande-annonce", "names": [{"en": "Black Hills Studio", "ko": ""}, {"en": "Thomas CAPPEAU", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Effets spéciaux numériques",
+            "entries": [
+                        {"role": "GONE", "names": [{"en": "Oliver JUNQUET", "ko": ""}, {"en": "Grégory LANFRANCHI", "ko": ""}, {"en": "Nicolas BERNARD", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Graphisme",
+            "entries": [
+                        {"role": "Dessin & animation", "names": [{"en": "Jean-Sébastien VERMALLE", "ko": ""}]},
+                        {"role": "Graphiste cartons", "names": [{"en": "Mathieu GRAS", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Post-production Son — Vega Prod",
+            "entries": [
+                        {"role": "Monteur son", "names": [{"en": "Clément BADIN", "ko": ""}]},
+                        {"role": "Bruiteur", "names": [{"en": "Aurélien BIANCO", "ko": ""}]},
+                        {"role": "Ingénieur du son", "names": [{"en": "Benjamin ROLO", "ko": ""}]},
+                        {"role": "Auditorium de bruitage", "names": [{"en": "Le4 post-prod", "ko": ""}, {"en": "Céline TROJMAN", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Post-production Image — BlackShip",
+            "entries": [
+                        {"role": "Etalonneur", "names": [{"en": "Ghislain RIO", "ko": ""}]},
+                        {"role": "Chargés de projet", "names": [{"en": "Jérémie GALAN", "ko": ""}, {"en": "Romain VISSOL", "ko": ""}, {"en": "Marie VISSOL", "ko": ""}, {"en": "Fanny BOISSON", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Musiques additionnelles",
+            "entries": [
+                        {"role": "“Strange I”", "names": [{"en": "Interprété par Margot POIRIER (Margot POIRIER/Andreas ERIKSEN) · (P) & © 2008 – TWICE", "ko": ""}]},
+                        {"role": "“La Pluie”", "names": [{"en": "(Samuel REHAULT) Interprété par Samuel REHAULT · (P) & © 2008 – Samuel REHAULT", "ko": ""}]},
+                        {"role": "“Femme Boa”", "names": [{"en": "(Samuel REHAULT) · (P) & © 2008 – Samuel REHAULT", "ko": ""}]},
+                        {"role": "“Thank You for the Song”", "names": [{"en": "Interprété par Clément COLLOT, Nagui MEHANI et Christophe HOGOMMAT (Clément COLLOT) · (P) & © 2016 – BESTA RECORDS", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Empreinte Digitale",
+            "entries": [
+                        {"role": "Producteurs exécutifs", "names": [{"en": "Raphaël ROCHER", "ko": ""}, {"en": "Henri DEBEURME", "ko": ""}, {"en": "Elsa RODDE", "ko": ""}]},
+                        {"role": "Chargées de production", "names": [{"en": "Mathilde GUERMONPREZ", "ko": ""}, {"en": "Evelyne QUESNEL", "ko": ""}, {"en": "Bambou NGUYEN", "ko": ""}, {"en": "Anna DESSUANT", "ko": ""}]},
+                        {"role": "Administrateur de production", "names": [{"en": "Sylvain SIMEONE", "ko": ""}]},
+                        {"role": "Assistante de direction", "names": [{"en": "Meghane COUCAUD", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "MereCinema",
+            "entries": [
+                        {"role": "Chargé de production", "names": [{"en": "Geun-Hae HONG", "ko": ""}]},
+                        {"role": "Assistant de production", "names": [{"en": "Kang KIM", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Fournisseurs",
+            "entries": [
+                        {"role": "Ambulance", "names": [{"en": "Jung-Kwon YOON", "ko": ""}, {"en": "Su-Jin JANG", "ko": ""}]},
+                        {"role": "Café", "names": [{"en": "Dong-Yeon LEE", "ko": ""}, {"en": "Mu-Hwa JANG", "ko": ""}]},
+                        {"role": "Cantine", "names": [{"en": "Jae-Wook KIM", "ko": ""}, {"en": "Gwang-Sub SIN", "ko": ""}]},
+                        {"role": "Médecine du travail Paris", "names": [{"en": "Centre médical de la bourse", "ko": ""}]},
+                        {"role": "Médecin des assurances", "names": [{"en": "Dr Jean HALLADE MASSU", "ko": ""}]},
+                        {"role": "Agence de voyage", "names": [{"en": "VPLBusiness TRAVEL", "ko": ""}]},
+                        {"role": "Billets d’avion repérage", "names": [{"en": "AIR France GAUMONT", "ko": ""}]},
+                        {"role": "Assurances", "names": [{"en": "RUBINI et Associés", "ko": ""}]},
+                        {"role": "Traductrice de coréen", "names": [{"en": "Jeong Mi MARTINEZ LEE", "ko": ""}]},
+                        {"role": "Traductrice", "names": [{"en": "Emily SOFALY", "ko": ""}]},
+                        {"role": "Véhicules avec chauffeurs", "names": [{"en": "Chauffeur privé Ambassade de France en Corée", "ko": ""}]},
+                        {"role": "Laboratoire vidéo", "names": [{"en": "Blackship", "ko": ""}]},
+                        {"role": "Etalonnage numérique", "names": [{"en": "Blackship", "ko": ""}]},
+                        {"role": "Effets spéciaux numériques", "names": [{"en": "Gone", "ko": ""}]},
+                        {"role": "Salles de montage", "names": [{"en": "Empreinte Digitale", "ko": ""}]},
+                        {"role": "Mixage", "names": [{"en": "Vega Prod", "ko": ""}]},
+                        {"role": "Bruitage", "names": [{"en": "Le 4 Post-Prod", "ko": ""}]},
+                        {"role": "Matériel caméra", "names": [{"en": "RVZ", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Une coproduction Studio +",
+            "entries": [
+                        {"role": "Directeur", "names": [{"en": "Gilles GALUD", "ko": ""}]},
+                        {"role": "Productrice", "names": [{"en": "Catou LAIRET", "ko": ""}]},
+                        {"role": "Responsable développement", "names": [{"en": "Marthe VERDET", "ko": ""}]},
+                        {"role": "Directice Littéraire", "names": [{"en": "Sarah JABKO", "ko": ""}]},
+                        {"role": "Directeur des productions", "names": [{"en": "Yacine BOUCHERIT", "ko": ""}]},
+                        {"role": "Directeur des post-productions", "names": [{"en": "Jean-François TINARD", "ko": ""}]},
+                        {"role": "Chargée de production", "names": [{"en": "Emilio CAPITANT DE VILLEBONNE", "ko": ""}]},
+                        {"role": "Responsable développement marchés", "names": [{"en": "Clémentine GAYET", "ko": ""}]},
+                        {"role": "Assistant développement & prospect", "names": [{"en": "Elliot GUSTIN", "ko": ""}]}
+                      ]
+          },
+          {
+            "dept": "Une coproduction Empreinte Digitale",
+            "entries": [
+                        {"role": "Empreinte Digitale", "names": [{"en": "Raphaël ROCHER", "ko": ""}, {"en": "Henri DEBEURME", "ko": ""}, {"en": "Benjamin ROCHER", "ko": ""}, {"en": "Evelyne QUESNEL", "ko": ""}, {"en": "Gilles FEUERSTOSS", "ko": ""}]}
+                      ]
+          }
+        ]
     },
     {
       "id": "cities-of-last-things",
