@@ -20,6 +20,7 @@
 | 결정 | 누가 |
 |---|---|
 | 메뉴 단순 유지 — Work · Contact 2개 | 사용자 |
+| 메인 로고 `images/mc_logo_white.png` = 사용자가 올린 `mc_logo_white.jpeg`(남색 바탕)에서 바탕을 빼 투명 PNG로 교체, 1200×285 (12-07). SCENAVERSE 마지막 장 로고도 같은 파일에서 만듦 | 사용자 |
 | 첫 화면 = `images/chanel-kv-2026.jpg`(구 `Chanel KV 2026.jpg`) + 회사 소개 한 문장(이미지 밖 검정 여백), 버튼·자동 재생 없음 | 사용자 |
 | 작품 영역 = **A안 썸네일 그리드**, 클릭 → 팝업 재생(Chanel은 이미지 확대 팝업) | 사용자 |
 | 영상은 전부 YouTube(@Logosha_Seoul 채널 ID만), 자체 mp4 없음. 작품 추가 = 채널 업로드 → `data/works.json`에 한 건 | 사용자 |
