@@ -89,7 +89,8 @@ IMAGE_VARIANTS = {
     "images/kia-ev4-edge.jpg": (1280, 640),     # KIA EV4 Your Edge 썸네일
     "images/kia-ev4-features.jpg": (1280, 640), # KIA EV4 Features 썸네일
     "images/YSL-Beauty_Rose.jpg": (1280, 640),  # YSL Beauty Cushion 키비주얼(영상 공개 전 — Coming soon)
-    # 사무실 사진(원본 4032px·6~7MB) — mcglobal Contact는 축소본만 쓴다(원본 직접 사용 금지)
+    # 사무실 사진 — mcglobal Contact는 축소본만 쓴다. 원본(4032px·6~7MB)은 12-08 정리로 삭제(git 기록에 남음).
+    # 원본이 없으면 build는 축소본 만들기를 건너뛴다. 사진을 바꿀 때만 원본을 다시 넣는다.
     "images/Office01.jpg": (1600, 800),
     "images/Office02.jpg": (1600, 800),
     "images/Office03.jpg": (1600, 800),
