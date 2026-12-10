@@ -32,6 +32,9 @@
           # 페이지를 처음 열 때 YouTube 요청 0개, 영상 없는 작품(A Day, Seoul)은 iframe 없음도 확인
     python3 tools/check.py --popup-shots DIR [--films id,id] [--sizes 1440x900,390x844] [--credits] [--page docs/mockup/films-a.html]
           # films 팝업 화면 캡처(--page = 다른 페이지의 같은 팝업 — 시안 팝업이 films.html과 같은지 --compare로)(작품마다 열어서 첫 화면, --credits면 정보 영역(-info)·Key Crew(-crew)·Full credits 펼친 위치(-credits)도(있는 작품만)). YouTube는 막고 자리만
+    python3 tools/check.py --menu-test [--shots DIR]
+          # films 헤더 메뉴(12-10 In Development · 599 이하 메뉴 버튼): 1440·1024·768·600·599·390·360·320에서 가로 넘침 0·로고·메뉴 4개 도달,
+          # 599 이하는 버튼 열기·닫기(버튼·Esc·링크)·Tab 순서·inert·스크롤 잠금, JS 없을 때 4개 모두 보임. --shots DIR = 닫힘·열림 캡처
 """
 import base64
 import html
@@ -942,6 +945,131 @@ def view_shots(outdir, sizes, film, pages_=None):
         srv.shutdown()
 
 
+# ---------------- films 헤더 메뉴 (--menu-test) ----------------
+MENU_WIDTHS = [1440, 1024, 768, 600, 599, 390, 360, 320]
+MENU_STATE_JS = r"""(() => { const nav = document.getElementById('navbar'), btn = nav.querySelector('.menu-btn'), r = (e) => e.getBoundingClientRect();
+  const links = [...nav.querySelectorAll('.menu a')].map(a => { const b = r(a), s = getComputedStyle(a);
+    const vis = b.width > 0 && b.height > 0 && b.left >= -0.5 && b.right <= innerWidth + 0.5 && b.top >= -0.5 && b.bottom <= innerHeight + 0.5 && getComputedStyle(nav.querySelector('.menu')).visibility !== 'hidden';
+    return {text: a.textContent.replace(/\s*\(opens in a new tab\)/, '').trim(), href: a.getAttribute('href'), target: a.target, vis, h: Math.round(b.height), font: s.fontSize}; });
+  const lg = r(nav.querySelector('.logo img'));
+  return {wide: document.documentElement.scrollWidth - innerWidth, btn: btn ? getComputedStyle(btn).display !== 'none' : false,
+    btnBox: btn ? [Math.round(r(btn).width), Math.round(r(btn).height), Math.round(innerWidth - r(btn).right)] : null,
+    expanded: btn ? btn.getAttribute('aria-expanded') : null, open: nav.classList.contains('is-open'),
+    logo: lg.left >= 0 && lg.right <= innerWidth && lg.width > 0, links,
+    mainInert: document.querySelector('main').inert, lock: getComputedStyle(document.documentElement).overflow}; })()"""
+
+
+def menu_test(out=None):
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(_Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = "http://127.0.0.1:%d/films.html" % srv.server_address[1]
+    chrome, cdp = launch_chrome()
+    res = []
+    want = [["Films", "#films", ""], ["In Development", "https://scenaversepro.com/merecinema/", ""], ["Contact", "#contact", ""],
+            ["Watch MC Films", "https://comemc.net", "_blank"]]
+    if out:
+        Path(out).mkdir(parents=True, exist_ok=True)
+
+    def ok(c, m, extra=None):
+        res.append(bool(c))
+        print(("통과 " if c else "실패 ") + m + ("" if c or extra is None else " — " + json.dumps(extra, ensure_ascii=False)[:500]))
+
+    def open_tab(w, js=True):
+        tid = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+        sid = cdp.call("Target.attachToTarget", {"targetId": tid, "flatten": True})["sessionId"]
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": 800, "deviceScaleFactor": 1, "mobile": w < 768}, sid)
+        cdp.call("Network.enable", {}, sid)
+        cdp.call("Network.setBlockedURLs", {"urls": BLOCKED}, sid)
+        if not js:
+            cdp.call("Emulation.setScriptExecutionDisabled", {"value": True}, sid)
+        cdp.call("Page.enable", {}, sid)
+        cdp.events = []
+        cdp.call("Page.navigate", {"url": url}, sid)
+        t0 = time.time()
+        while time.time() - t0 < 20 and not any(e.get("method") == "Page.loadEventFired" and e.get("sessionId") == sid for e in cdp.events):
+            cdp.call("Runtime.evaluate", {"expression": "1"}, sid)
+            time.sleep(0.2)
+        cdp.call("Page.bringToFront", {}, sid)
+        return tid, sid
+
+    def ev(sid, expr):
+        return cdp.call("Runtime.evaluate", {"expression": expr, "awaitPromise": True, "returnByValue": True}, sid)["result"].get("value")
+
+    def key(sid, k, code, vk, shift=False):
+        for typ in ("keyDown", "keyUp"):
+            cdp.call("Input.dispatchKeyEvent", {"type": typ, "key": k, "code": code, "windowsVirtualKeyCode": vk, "modifiers": 8 if shift else 0}, sid)
+
+    def snap(sid, w, name, freeze=True):
+        if out:
+            if freeze:
+                ev(sid, FREEZE_JS)
+            d = cdp.call("Page.captureScreenshot", {"format": "png"}, sid)   # 보이는 화면 그대로(스크롤 위치 포함)
+            (Path(out) / name).write_bytes(base64.b64decode(d["data"]))
+
+    try:
+        for w in MENU_WIDTHS:
+            tid, sid = open_tab(w)
+            s = ev(sid, MENU_STATE_JS)
+            mobile = w <= 599
+            ok(s["wide"] == 0 and s["logo"], "%d 가로 넘침 0 · 로고 전체 보임" % w, s)
+            ok([[l["text"], l["href"], l["target"]] for l in s["links"]] == want, "%d 메뉴 순서·링크·창(In Development 같은 창)" % w, s["links"])
+            snap(sid, w, "menu-%d-top.png" % w)
+            if not mobile:
+                ok(not s["btn"] and all(l["vis"] for l in s["links"]), "%d 한 줄 메뉴 4개 보임 · 버튼 없음" % w, s)
+                ev(sid, "window.scrollTo(0, innerHeight * 1.2)")
+                time.sleep(0.4)
+                snap(sid, w, "menu-%d-scrolled.png" % w)
+                cdp.call("Target.closeTarget", {"targetId": tid})
+                continue
+            ok(s["btn"] and s["btnBox"][:2] == [44, 44] and s["expanded"] == "false" and not any(l["vis"] for l in s["links"]),
+               "%d 메뉴 버튼 44×44 · 닫힘(메뉴 숨김) · 오른쪽 여백 %s" % (w, s["btnBox"] and s["btnBox"][2]), s)
+            ev(sid, "document.querySelector('.menu-btn').click()")
+            time.sleep(0.4)
+            s = ev(sid, MENU_STATE_JS)
+            ok(s["open"] and s["expanded"] == "true" and all(l["vis"] and l["h"] >= 56 for l in s["links"]) and s["mainInert"] and s["lock"] == "hidden" and s["wide"] == 0,
+               "%d 열기: 4개 보임(줄 56px 이상, 글자 %s) · main inert · 스크롤 잠금 · 넘침 0" % (w, s["links"][1]["font"]), s)
+            snap(sid, w, "menu-%d-open.png" % w)
+            ev(sid, "document.querySelector('.menu-btn').focus()")
+            seq = []
+            for _ in range(5):
+                key(sid, "Tab", "Tab", 9)
+                seq.append(ev(sid, "document.activeElement.className || document.activeElement.textContent.trim().slice(0, 20)"))
+            ok(seq[:4] == ["Films", "In Development", "Contact", "Watch MC Films (open"] and ev(sid, "document.activeElement === document.body || !!document.activeElement.closest('#navbar')"),
+               "%d Tab: 버튼 → 메뉴 4개 → 그다음은 브라우저(뒤 페이지는 inert라 못 들어감)" % w, seq)
+            key(sid, "Escape", "Escape", 27)
+            time.sleep(0.3)
+            s = ev(sid, MENU_STATE_JS)
+            ok(not s["open"] and s["expanded"] == "false" and not s["mainInert"] and s["lock"] != "hidden" and ev(sid, "document.activeElement.className") == "menu-btn",
+               "%d Esc로 닫힘 · 초점 버튼 · inert·잠금 풀림" % w, s)
+            ev(sid, "document.querySelector('.menu-btn').click()")
+            time.sleep(0.3)
+            ev(sid, "document.querySelector('.menu a[href=\"#contact\"]').click()")
+            time.sleep(3.0)   # 부드러운 스크롤 + 지연 이미지 자리
+            s = ev(sid, MENU_STATE_JS)
+            y = ev(sid, "[Math.round(document.getElementById('contact').getBoundingClientRect().top), Math.round(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1]")
+            ok(not s["open"] and (abs(y[0] - 64) <= 2 or (y[1] and 0 <= y[0] < 800)), "%d 메뉴판 Contact → 닫히고 #contact로 이동(위 %s, 페이지 끝 %s)" % (w, y[0], y[1]), s)
+            snap(sid, w, "menu-%d-scrolled.png" % w)
+            ev(sid, "document.querySelector('.menu-btn').click()")
+            time.sleep(0.4)
+            snap(sid, w, "menu-%d-scrolled-open.png" % w)
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 700, "height": 800, "deviceScaleFactor": 1, "mobile": True}, sid)
+            time.sleep(0.4)
+            s = ev(sid, MENU_STATE_JS)
+            ok(not s["open"] and not s["mainInert"] and not s["btn"] and all(l["vis"] for l in s["links"]), "%d 열린 채 700으로 넓어지면 닫히고 한 줄 메뉴" % w, s)
+            cdp.call("Target.closeTarget", {"targetId": tid})
+            # JS 없음
+            tid, sid = open_tab(w, js=False)
+            s = ev(sid, MENU_STATE_JS)
+            ok(not s["btn"] and all(l["vis"] for l in s["links"]) and s["wide"] == 0, "%d JS 없음: 버튼 없이 메뉴 4개 모두 보임 · 넘침 0" % w, s)
+            snap(sid, w, "menu-%d-nojs.png" % w, freeze=False)   # 스크립트가 꺼져 있어 멈춤 스크립트도 못 돌림
+            cdp.call("Target.closeTarget", {"targetId": tid})
+    finally:
+        chrome.kill()
+        srv.shutdown()
+    print("menu-test: 통과 %d · 실패 %d" % (res.count(True), res.count(False)) + (" · 캡처 → %s" % out if out else ""))
+    return 1 if res.count(False) else 0
+
+
 # ---------------- 자동 재생 확인 (--autoplay-test) ----------------
 YT_HOSTS = ("youtube.com", "youtube-nocookie.com", "ytimg.com", "googlevideo.com")
 
@@ -1130,6 +1258,8 @@ def same_dom(other):
 def main(argv):
     def opt(name, default=None):
         return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
+    if "--menu-test" in argv:
+        return menu_test(opt("--shots"))
     if "--youtube" in argv:
         return youtube_all()
     if "--live" in argv:

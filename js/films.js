@@ -21,6 +21,32 @@
   addEventListener("resize", onScroll);
   onScroll();
 
+  /* 휴대폰(599 이하) 메뉴 버튼 — 열면 메뉴판(같은 ul), 뒤 페이지는 스크롤·키보드 막음(inert). 닫기: 버튼·Esc·메뉴 링크·600 이상으로 넓어짐
+     명세 docs/specs/2026-12-10-films-menu-in-development.md */
+  var menuBtn = nav.querySelector(".menu-btn");
+  var narrow = matchMedia("(max-width: 599px)");
+  function setMenu(open, focusBtn) {
+    if (nav.classList.contains("is-open") === open) return;
+    nav.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.documentElement.classList.toggle("menu-open", open);
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== nav && el.tagName !== "SCRIPT") el.inert = open;
+    });
+    if (focusBtn) menuBtn.focus();
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) setMenu(false, true);
+    });
+    nav.querySelector(".menu").addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    var onNarrow = function () { if (!narrow.matches) setMenu(false); };
+    if (narrow.addEventListener) narrow.addEventListener("change", onNarrow); else narrow.addListener(onNarrow);
+  }
+
   /* 첫 화면 배경 영상: PC + 움직임 줄이기 꺼짐일 때만 재생(휴대폰·움직임 줄이기 = 정지 이미지, 영상 안 받음) */
   var video = document.querySelector(".intro-video");
   function syncVideo() {

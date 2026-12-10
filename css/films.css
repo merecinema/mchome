@@ -28,6 +28,8 @@
   --a-nav-h: 80px;
   --a-ease: cubic-bezier(.2,.6,.2,1);
   --a-i-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 2h6v6M10 2L2 10' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  --a-i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 7h16M2 13h16' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  --a-i-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4l12 12M16 4L4 16' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
   --a-i-yt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z'/%3E%3C/svg%3E");
   --a-i-ig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='.6' fill='%23000'/%3E%3C/svg%3E");
 }
@@ -58,8 +60,38 @@ main [lang="ko"] { font-style: normal; font-synthesis: none; }   /* 한글 기�
 .menu a:hover { color: var(--a-accent); }
 .ext { width: 10px; height: 10px; background: currentColor; -webkit-mask: var(--a-i-ext) center / contain no-repeat; mask: var(--a-i-ext) center / contain no-repeat; }
 @media (max-width: 768px) { .logo img { height: 28px; } .menu { gap: 16px; } .menu a { font-size: 11px; letter-spacing: .1em; } }
-@media (max-width: 360px) { .menu { gap: 12px; } .menu a { letter-spacing: .06em; } }
-@media (prefers-reduced-motion: reduce) { .nav, .logo img, .menu a { transition: none; } }
+/* 메뉴 버튼 + 메뉴판(599 이하, 12-10 In Development 추가 — docs/specs/2026-12-10-films-menu-in-development.md). 메뉴 ul은 한 벌을 판으로 씀 */
+.menu-btn { display: none; }
+@media (max-width: 599px) {
+  .menu-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .menu-btn__i { width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--a-i-menu) center / contain no-repeat; mask: var(--a-i-menu) center / contain no-repeat; }
+  .nav.is-open .menu-btn__i { -webkit-mask-image: var(--a-i-close); mask-image: var(--a-i-close); }
+  .menu-btn:active .menu-btn__i { opacity: .6; }
+  .nav .menu-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+  .nav.is-open { background: var(--a-paper); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--a-ink); }
+  .nav.is-open .logo img { filter: invert(1); }
+  html:not(.no-js) .menu {
+    position: fixed; top: var(--a-nav-h); left: 0; right: 0; height: calc(100vh - var(--a-nav-h)); height: calc(100dvh - var(--a-nav-h));
+    flex-direction: column; gap: 0; padding: 32px var(--a-pad) calc(32px + env(safe-area-inset-bottom, 0px));
+    background: var(--a-paper); color: var(--a-ink); overflow-y: auto; overscroll-behavior: contain;
+    opacity: 0; transform: translateY(-8px); visibility: hidden;
+    transition: opacity .2s var(--a-ease), transform .2s var(--a-ease), visibility 0s linear .2s;
+  }
+  html:not(.no-js) .nav.is-open .menu { opacity: 1; transform: none; visibility: visible; transition: opacity .25s var(--a-ease), transform .25s var(--a-ease), visibility 0s; }
+  html:not(.no-js) .menu a { display: flex; width: 100%; min-height: 56px; gap: 8px; font-family: var(--a-serif); font-size: 32px; font-weight: 300; line-height: 1.1; letter-spacing: -.01em; text-transform: none; }
+  html:not(.no-js) .menu a:active { color: var(--a-accent); }
+  html:not(.no-js) .nav .menu a:focus-visible { outline: 2px solid var(--a-ink); outline-offset: 4px; }
+  html:not(.no-js) .menu .ext { width: 14px; height: 14px; }
+  html.menu-open { overflow: hidden; }   /* 열린 동안 뒤 페이지 스크롤 잠금 */
+  /* JS가 없을 때: 버튼 없이 가로 메뉴를 로고 아래로 줄바꿈 — 링크 4개 모두 눌리게 */
+  html.no-js .menu-btn { display: none; }
+  html.no-js .nav { position: relative; background: #141311; }   /* 줄바꿈한 메뉴가 첫 화면 제목을 덮지 않게 — 첫 화면과 같은 바탕 위 */
+  html.no-js .nav-inner { flex-wrap: wrap; height: auto; min-height: var(--a-nav-h); }
+  html.no-js .menu { flex-wrap: wrap; gap: 0 12px; }
+  html.no-js .menu a { letter-spacing: .06em; }
+}
+@media (max-width: 360px) { html:not(.no-js) .menu a { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .nav, .logo img, .menu a, html:not(.no-js) .menu, html:not(.no-js) .nav.is-open .menu { transition: none; } }
 
 /* ===== 첫 화면 — 화면 높이 100%(넘치면 길어짐), 내용은 아래에 붙임 ===== */
 .intro { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: end; padding: calc(var(--a-nav-h) + 32px) 0 64px; color: #fff; overflow: hidden; background: #141311; }
