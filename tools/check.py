@@ -60,9 +60,9 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 LIVE_BASE = "https://merecinema.net"
 
 # 공개되는 루트 항목. 이 밖의 루트 파일·폴더는 배포 제외 목록(PRIVATE)에 있어야 한다.
-PUBLIC_TOP = {"index.html", "films.html", "financing.html", "mcglobal.html", "scenaverse.html",
+PUBLIC_TOP = {"index.html", "films.html", "financing.html", "mcglobal.html",
               "navera8d336375db73d1fa65da898d41e508f.html",   # 네이버 사이트 소유 확인
-              "css", "js", "images", "videos", "scenaverse",
+              "css", "js", "images", "videos",
               "_routes.json"}                                  # Pages 설정 파일(공개 안 됨)
 IGNORE_TOP = {".git", ".DS_Store", "__pycache__"}
 ALLOWED_VIDEOS = {"Nature_Water_2K.mp4"}   # 사용자 결정(11-30): 이후 영상 파일 추가 금지 — 영상은 YouTube

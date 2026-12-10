@@ -70,7 +70,6 @@ PAGES = {
     "films.html":      ["head", "films-menu", "films-intro", "copyright", "films", "company", "office", "player-controls"],
     "financing.html":  ["head"],
     "mcglobal.html":   ["head", "copyright", "works"],
-    "scenaverse.html": ["copyright"],          # 파비콘이 다른 별도 앱이라 head 공용 안 씀
 }
 
 # 시안 원본(사이트 루트 기준 경로로 쓴 페이지) → 보기 파일 docs/mockup/<이름>.html. 배포 제외(docs/)
