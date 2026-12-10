@@ -63,7 +63,7 @@ main [lang="ko"] { font-style: normal; font-synthesis: none; }   /* 한글 기�
 /* 메뉴 버튼 + 메뉴판(599 이하, 12-10 In Development 추가 — docs/specs/2026-12-10-films-menu-in-development.md). 메뉴 ul은 한 벌을 판으로 씀 */
 .menu-btn { display: none; }
 @media (max-width: 599px) {
-  .menu-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .menu-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: -14px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .menu-btn__i { width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--a-i-menu) center / contain no-repeat; mask: var(--a-i-menu) center / contain no-repeat; }
   .nav.is-open .menu-btn__i { -webkit-mask-image: var(--a-i-close); mask-image: var(--a-i-close); }
   .menu-btn:active .menu-btn__i { opacity: .6; }
@@ -86,7 +86,7 @@ main [lang="ko"] { font-style: normal; font-synthesis: none; }   /* 한글 기�
   /* JS가 없을 때: 버튼 없이 가로 메뉴를 로고 아래로 줄바꿈 — 링크 4개 모두 눌리게 */
   html.no-js .menu-btn { display: none; }
   html.no-js .nav { position: relative; background: #141311; }   /* 줄바꿈한 메뉴가 첫 화면 제목을 덮지 않게 — 첫 화면과 같은 바탕 위 */
-  html.no-js .nav-inner { flex-wrap: wrap; height: auto; min-height: var(--a-nav-h); }
+  html.no-js .nav-inner { flex-wrap: wrap; height: auto; min-height: var(--a-nav-h); padding-top: 18px; padding-bottom: 6px; }   /* 메뉴가 여러 줄이어도 로고는 보통 헤더와 같은 높이(Designy D9) */
   html.no-js .menu { flex-wrap: wrap; gap: 0 12px; }
   html.no-js .menu a { letter-spacing: .06em; }
 }
