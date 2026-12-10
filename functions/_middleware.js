@@ -4,7 +4,7 @@
 // 경로 목록은 _routes.json과 같아야 한다 — tools/check.py가 둘을 대조한다.
 const PRIVATE = [
   "/docs/", "/data/", "/tools/", "/partials/", "/functions/", "/.claude/",
-  "/README.md", "/.htaccess", "/.gitignore", "/.gitattributes",
+  "/README.md", "/.gitignore", "/.gitattributes",
 ];
 
 export async function onRequest(context) {

@@ -5,13 +5,12 @@ MereCinema 홈페이지. 정적 사이트(HTML/CSS + 짧은 JS). **Cloudflare Pa
 ## 구조
 ```
 MChome/
-├── index.html · films.html · financing.html · mcglobal.html · scenaverse.html   # 공개 페이지
-├── css/ (style·films·player·film-popup·office·mcglobal) · js/ (films·player·mcglobal) · images/ · videos/ · scenaverse/  # 공개 자원
-│   (css/office.css는 옛 films용 — 지금 어느 페이지도 안 씀. mcglobal 보호 대상이라 mcglobal 팝업 전환 때 정리)
+├── index.html · films.html · financing.html · mcglobal.html   # 공개 페이지
+├── css/ (style·films·player·film-popup·mcglobal) · js/ (films·player·mcglobal) · images/ · videos/  # 공개 자원
 ├── images/films/          # films 포스터 <id>.jpg(1000×1360 sRGB) + -400/-800 축소본, 차기작·첫 화면 정지 이미지, 공유 이미지 og-<해시>.jpg
 ├── partials/              # 공통 부분 원본 (배포 제외) — 여기만 고친다
-│   ├── head.html          #   charset·viewport·파비콘 (scenaverse 제외 4페이지)
-│   ├── copyright.html     #   © 문구 (films·mcglobal·scenaverse)
+│   ├── head.html          #   charset·viewport·파비콘 (4페이지)
+│   ├── copyright.html     #   © 문구 (films·mcglobal)
 │   ├── office.html        #   사무실 사진 3장 (지금 films만 — mcglobal은 전환 전까지 자체 마크업)
 │   ├── films-menu.html    #   films 메뉴
 │   ├── films-intro.html   #   films 첫 화면 슬로건 + 옛 소개 4문단(글자 그대로)

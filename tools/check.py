@@ -17,7 +17,7 @@
   4. 표시 주석 영역이 원본과 불일치(build.py --check)    9. 영상 파일: videos/ 허용 목록 밖 파일, mcglobal의 자체 영상
   5. 필수 표시 주석 누락(build.PAGES)                  경고(실패 아님): 파일 이름 공백, 미사용 이미지, 채널 업로드 대기 작품
  10. films 데이터(data/films.json) 형식·영상 채널(@MereCinema_Seoul)·포스터 파일(이름 규칙·크기·비율·sRGB)·구조화 데이터·페이지 크기
- 11. mcglobal 보호(films 공개·mcglobal 팝업 전환 전까지): css/mcglobal.css·js/mcglobal.js·css/office.css가 HEAD와 바이트 동일,
+ 11. mcglobal 보호(films 공개·mcglobal 팝업 전환 전까지): css/mcglobal.css·js/mcglobal.js가 HEAD와 바이트 동일,
      data/works.json이 HEAD와 같으면 mcglobal.html과 그 build 결과도 HEAD와 바이트 동일. 의도한 mcglobal 작업이면 --allow-mcglobal(경고로)
  12. 금지 스타일(디자인 명세 0장): 2px 이상 한쪽 테두리(border-top/bottom/left/right/inline/block), inset 그림자 2px 이상
      css/films.css(A안)·시안 CSS(docs/mockup/)는 1px 한쪽 선·inset 그림자도 오류(시안 명세 2-4)
@@ -72,7 +72,7 @@ ALLOWED_VIDEOS = {"Nature_Water_2K.mp4"}   # 사용자 결정(11-30): 이후 영
 LIVE_PRIVATE_SAMPLES = ["/docs/STATUS.md", "/docs/specs/2026-11-30-mcglobal-redesign.md", "/data/works.json",
                         "/data/films.json", "/data/company.json",
                         "/tools/build.py", "/partials/head.html", "/functions/_middleware.js",
-                        "/README.md", "/.htaccess", "/.gitignore", "/.gitattributes"]
+                        "/README.md", "/.gitignore", "/.gitattributes"]
 
 
 def pages():
@@ -118,7 +118,7 @@ def css_files():
     return seen
 
 
-PROTECTED = ["css/mcglobal.css", "js/mcglobal.js", "css/office.css"]   # 11번: films 작업이 mcglobal을 건드리지 않게
+PROTECTED = ["css/mcglobal.css", "js/mcglobal.js"]   # 11번: films 작업이 mcglobal을 건드리지 않게
 STYLE_FREE = ("scenaverse/",)                                       # 12번 제외(별도 앱)
 STYLE_STRICT = ("docs/mockup/", "css/films.css")                   # 12번: 1px 한쪽 선도 금지(시안 명세 2-4, A안 채택 후 films.css)
 

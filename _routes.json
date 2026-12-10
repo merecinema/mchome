@@ -7,7 +7,7 @@
     "/partials", "/partials/*",
     "/functions", "/functions/*",
     "/.claude", "/.claude/*",
-    "/README.md", "/.htaccess", "/.gitignore", "/.gitattributes"
+    "/README.md", "/.gitignore", "/.gitattributes"
   ],
   "exclude": []
 }
