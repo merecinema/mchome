@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="475" height="70" viewBox="-2 5 475 70" role="img" aria-label="Shoobi Doobi">
+<title>Shoobi Doobi</title>
+<!-- A 흥얼 Hum · 흰 바탕용(글자 Deep Navy). 모양은 a-wordmark-white.svg와 같음. -->
+<defs>
+  <path id="s" d="M23.43 36.86A11 8 0 1 0 15 50A11 8 0 1 1 6.57 63.14"/>
+  <path id="h" d="M4 14V66M4 50A16 16 0 0 1 36 50V66"/>
+  <circle id="o" cx="20" cy="50" r="16"/>
+  <g id="b"><path d="M4 14V66"/><circle cx="20" cy="50" r="16"/></g>
+  <g id="d"><path d="M36 14V66"/><circle cx="20" cy="50" r="16"/></g>
+  <path id="i" d="M4 34V66"/>
+</defs>
+<g fill="none" stroke="#0B1425" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <use href="#s" x="0" y="2"/>
+  <use href="#h" x="39" y="-2"/>
+  <use href="#o" x="88" y="-6"/>
+  <use href="#o" x="136" y="-8"/>
+  <use href="#b" x="185" y="-3"/>
+  <use href="#i" x="234" y="3"/>
+  <use href="#d" x="268" y="1"/>
+  <use href="#o" x="317" y="-5"/>
+  <use href="#o" x="365" y="-8"/>
+  <use href="#b" x="414" y="-3"/>
+  <use href="#i" x="463" y="3"/>
+</g>
+<g fill="#02C6F8">
+  <circle cx="238" cy="17" r="5.5"/>
+  <circle cx="467" cy="17" r="5.5"/>
+</g>
+</svg>

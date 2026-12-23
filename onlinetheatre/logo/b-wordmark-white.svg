@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="705" height="79" viewBox="-2 -6 705 79" role="img" aria-label="Shoobi Doobi">
+<title>Shoobi Doobi</title>
+<!-- B 크레딧 Credits · 어두운 바탕용. 엔딩 크레딧처럼 가늘고 넓게 벌린 대문자(대문자 높이 60, 선 굵기 6, 끝 자름).
+     모든 글자가 반듯이 서 있고 마지막 I 하나만 아쿠아로 튀어 오름 = 마지막 박자 「bi!」. 글꼴 없이 선으로 그림. -->
+<g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter">
+  <path d="M33.11 18.76A16 13.5 0 1 0 20 40A17 13.5 0 1 1 6.07 61.24"/>
+  <path d="M63 10V70M105 10V70M63 39H105"/>
+  <circle cx="157" cy="40" r="28"/>
+  <circle cx="235" cy="40" r="28"/>
+  <path d="M287 10V70M287 13H306A13.5 13.5 0 0 1 306 40H287M287 40H309A13.5 13.5 0 0 1 309 67H287"/>
+  <path d="M348.5 10V70"/>
+  <path d="M410.5 10V70M410.5 13H427.5A27 27 0 0 1 427.5 67H410.5"/>
+  <circle cx="506.5" cy="40" r="28"/>
+  <circle cx="584.5" cy="40" r="28"/>
+  <path d="M636.5 10V70M636.5 13H655.5A13.5 13.5 0 0 1 655.5 40H636.5M636.5 40H658.5A13.5 13.5 0 0 1 658.5 67H636.5"/>
+</g>
+<path d="M698 -4V56" fill="none" stroke="#02C6F8" stroke-width="6"/>
+</svg>

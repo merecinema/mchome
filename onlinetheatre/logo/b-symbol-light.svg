@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-label="Shoobi Doobi">
+<title>Shoobi Doobi</title>
+<!-- B 크레딧 Credits 심벌 · 흰 판. 모양은 b-symbol-dark.svg와 같음. -->
+<rect width="100" height="100" fill="#FFFFFF"/>
+<path d="M51.47 39.3A14 11.25 0 1 0 40 57A15 11.25 0 1 1 27.71 74.7" fill="none" stroke="#0B1425" stroke-width="11" stroke-linecap="butt"/>
+<path d="M74.5 15V71" fill="none" stroke="#02C6F8" stroke-width="11"/>
+</svg>

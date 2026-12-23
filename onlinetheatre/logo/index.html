@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoobi Doobi 로고 시안 (잠정 이름) — COMEMC mockup</title>
+<!--
+  Shoobi Doobi 로고 시안 고르기 (Designy, 2026-12-24)
+  · 로고는 모두 이 폴더의 SVG 파일을 <img>로 불러 씀(단일 소스 — 이 페이지에 로고 모양을 다시 그리지 않음)
+  · 외부 글꼴 없음. 이 페이지의 글자는 시안 장치(회색 띠·설명)와 머리 띠 자리 표시뿐
+  · 금지 스타일: 강조선(한쪽 굵은 테두리·inset 그림자) 없음. 테두리는 사방 같은 1px 회색만
+-->
+<link rel="icon" href="a-symbol-dark.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#0B1425; --night:#060A14; --aqua:#02C6F8; --on-aqua:#0B1425;
+  --t2:rgba(255,255,255,.76); --t3:rgba(255,255,255,.6); --line:rgba(255,255,255,.16);
+  --f:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --serif:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#DCDCDC;color:#222;font:14px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block}
+a{color:#0A58CA}
+
+/* ===== 시안 장치 ===== */
+.mk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px 24px;background:#EDEDED;font-size:13px}
+.mk-bar b{font-size:14px}
+.mk-bar .sp{flex:1}
+.sec{padding:32px 24px 40px}
+.sec:nth-of-type(even){background:#E6E6E6}
+.sec>h2,.sec>p{max-width:1240px;margin-left:auto;margin-right:auto}
+.sec>h2{margin-top:0;margin-bottom:4px;font-size:16px}
+.sec>p{margin-top:0;margin-bottom:18px;color:#555;font-size:13px}
+.tag{display:inline-block;background:#FFE14D;padding:3px 8px;border-radius:4px;font-size:12.5px;font-weight:700;color:#222}
+.cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stack{max-width:1240px;margin:0 auto;display:grid;gap:12px}
+.lab{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12.5px;font-weight:700;color:#333}
+.lab span{font-weight:400;color:#666}
+
+/* ===== 한눈에 ===== */
+.hero{display:grid;gap:18px;justify-items:center;padding:44px 20px 28px;border-radius:14px;background:var(--night);color:#fff;text-align:center}
+.hero .wm{width:100%;max-width:300px;height:auto}
+.hero .sym{width:96px;height:96px;border-radius:22px}
+.hero p{margin:0;font-size:13px;line-height:1.6;color:var(--t2)}
+.hero h3{margin:0;font-size:15px}
+
+/* ===== 바탕별 워드마크 ===== */
+.tile{display:grid;place-items:center;min-height:150px;padding:28px 20px;border-radius:12px}
+.tile img{max-width:100%;height:auto}
+.tile.big img{width:100%;max-width:340px}
+.tile.small img{width:auto}
+.night{background:var(--night)}
+.navy{background:var(--navy)}
+.white{background:#FFFFFF}
+.paper{background:#F2F3F5}
+.tile .row{display:flex;flex-direction:column;align-items:center;gap:18px}
+
+/* 워드마크 높이(머리 띠 기준 20~28px) — 글자 크기가 세 안에서 비슷해 보이도록 안마다 다름 */
+.h-a{height:26px}.h-b{height:24px}.h-c{height:26px}
+.m .h-a{height:22px}.m .h-b{height:20px}.m .h-c{height:22px}
+.h20.h-a,.h20.h-c{height:20px}.h20.h-b{height:20px}
+
+/* ===== 머리 띠 ===== */
+.hbar{display:flex;align-items:center;gap:24px;height:72px;padding:0 32px;border-radius:10px;overflow:hidden}
+.hbar img,.mbar img{flex:none;width:auto}
+.hbar nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.hbar nav span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;font:500 15px/1 var(--f);color:var(--t2);white-space:nowrap}
+.hbar nav .on{color:#fff;background:rgba(255,255,255,.08)}
+.hbar nav .on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--aqua);box-shadow:0 0 8px var(--aqua)}
+.hbar nav .ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+.hbar.white nav span{color:#4A5468}
+.hbar.white nav .on{color:var(--navy);background:#EEF1F6}
+.hbar.white nav .on::before{box-shadow:none}
+.hbar.white nav .ghost{border-color:#C9CFDA;color:var(--navy)}
+.hbar.white{box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mcols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,390px));justify-content:space-between;gap:16px}
+.mbar{display:flex;align-items:center;gap:4px;height:60px;padding:0 6px 0 16px;border-radius:10px}
+.mbar .ib{display:grid;place-items:center;width:44px;height:44px;color:#fff}
+.mbar .ib:first-of-type{margin-left:auto}
+.mbar.white .ib{color:var(--navy)}
+.mbar.white{box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ib svg{width:22px;height:22px}
+
+/* ===== 심벌 ===== */
+.symrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 36px;padding:28px 28px 22px;border-radius:12px}
+.symrow figure{margin:0;display:grid;justify-items:center;gap:10px}
+.symrow figcaption{font-size:12px;color:#666;white-space:nowrap}
+.symrow.night figcaption{color:var(--t3)}
+.symrow .app{border-radius:22.37%}
+.symrow .x512{width:256px;height:256px}
+.symblock{display:grid;gap:10px}
+
+/* 브라우저 탭 흉내(바탕 밝기로만 구분) */
+.chrome{display:flex;flex-wrap:wrap;gap:6px;padding:8px 8px 0;border-radius:10px 10px 0 0}
+.chrome .tb{display:flex;align-items:center;gap:8px;min-width:200px;height:36px;padding:0 14px;border-radius:8px 8px 0 0;font-size:12.5px}
+.chrome.lt{background:#DFE1E5}.chrome.lt .tb{color:#3C4043}.chrome.lt .tb.on{background:#FFFFFF}
+.chrome.dk{background:#202124}.chrome.dk .tb{color:#BDC1C6}.chrome.dk .tb.on{background:#35363A;color:#E8EAED}
+.chrome-wrap{display:grid;gap:12px}
+.homescr{display:flex;flex-wrap:wrap;gap:28px;padding:28px;border-radius:12px;background:linear-gradient(160deg,#2B3A55,#121A2B 60%,#0B1425)}
+.homescr figure{margin:0;display:grid;justify-items:center;gap:6px;width:76px}
+.homescr img{width:60px;height:60px;border-radius:22.37%;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.homescr figcaption{font-size:11.5px;color:#fff;text-align:center;white-space:nowrap}
+
+/* ===== 크레딧 화면 안 ===== */
+.ctx{position:relative;display:grid;grid-template-rows:72px 1fr;min-height:420px;border-radius:12px;overflow:hidden;color:#fff;
+  background:radial-gradient(60% 70% at 50% 0,rgba(200,225,255,.07),transparent 70%),var(--night)}
+.ctx .hbar{border-radius:0;background:transparent}
+.ctx .mid{display:grid;place-items:center;align-content:center;gap:40px;padding:12px 24px 40px;text-align:center}
+.rel{display:inline-flex;align-items:center;gap:12px;min-height:72px;padding:0 40px;border-radius:999px;background:var(--aqua);color:var(--on-aqua);font:700 26px/1 var(--f);box-shadow:0 20px 80px rgba(2,198,248,.3)}
+.cred{display:grid;gap:12px;justify-items:center}
+.cred .pre{font:600 12px/1 var(--f);letter-spacing:.26em;text-transform:uppercase;color:var(--t2)}
+.cred .ttl{font:400 64px/1 var(--serif);opacity:.9}
+
+.memo{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;font-size:13.5px;line-height:1.75}
+.memo h3{margin:0 0 6px;font-size:14px}
+.memo ul{margin:0;padding-left:18px}
+
+@media (max-width:899px){
+  .cols{grid-template-columns:1fr}
+  .mcols{grid-template-columns:minmax(0,390px);justify-content:center}
+  .hbar{padding:0 16px;gap:12px}
+  .hbar nav span:not(.ghost){display:none}
+  .symrow{gap:20px 24px;padding:20px}
+  .symrow .x512{width:180px;height:180px}
+  .rel{font-size:20px;min-height:60px;padding:0 24px}
+  .cred .ttl{font-size:40px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="mk-bar">
+  <b>Shoobi Doobi 로고 시안 (잠정 이름)</b>
+  <span>A 흥얼 Hum · B 크레딧 Credits · C 스크린 Scope(파격안) — 로고는 모두 글꼴 없이 선으로 그린 SVG</span>
+  <span class="sp"></span>
+  <a href="README.md">README(컨셉·장단점·추천)</a>
+  <a href="../portal/portal-c.html">포털 C 시안</a>
+</div>
+
+<!-- 1. 한눈에 -->
+<section class="sec">
+  <h2>1. 세 안 한눈에</h2>
+  <p>바탕 #060A14(포털 홈 크레딧 바탕) · 워드마크 + 정사각 심벌</p>
+  <div class="cols">
+    <div class="hero">
+      <span class="tag">A · 흥얼 Hum — 추천</span>
+      <img class="wm" src="a-wordmark-white.svg" alt="Shoobi Doobi (A)">
+      <img class="sym" src="a-symbol-dark.svg" alt="">
+      <p>글자가 흥얼거리듯 위아래로 흔들리고, i 점 두 개가 아쿠아 음표로 튄다.</p>
+    </div>
+    <div class="hero">
+      <span class="tag">B · 크레딧 Credits</span>
+      <img class="wm" src="b-wordmark-white.svg" alt="Shoobi Doobi (B)">
+      <img class="sym" src="b-symbol-dark.svg" alt="">
+      <p>엔딩 크레딧처럼 반듯한 대문자. 마지막 I 하나만 아쿠아로 튀어 오른다.</p>
+    </div>
+    <div class="hero">
+      <span class="tag">C · 스크린 Scope (파격안)</span>
+      <img class="wm" src="c-wordmark-white.svg" alt="Shoobi Doobi (C)">
+      <img class="sym" src="c-symbol-dark.svg" alt="">
+      <p>길게 끄는 「oo」가 와이드 스크린 하나가 된다. sh▭bi d▭bi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 바탕별 워드마크 -->
+<section class="sec">
+  <h2>2. 가로 워드마크 · 바탕별</h2>
+  <p>위에서부터 #060A14 · #0B1425 · 흰 바탕. 아래 칸은 같은 바탕에서 높이 20px(가장 작은 머리 띠 크기)</p>
+  <div class="cols">
+    <div>
+      <p class="lab">A <span>흥얼</span></p>
+      <div class="stack">
+        <div class="tile big night"><img src="a-wordmark-white.svg" alt="Shoobi Doobi"></div>
+        <div class="tile big navy"><img src="a-wordmark-white.svg" alt="Shoobi Doobi"></div>
+        <div class="tile big white"><img src="a-wordmark-navy.svg" alt="Shoobi Doobi"></div>
+        <div class="tile small navy"><div class="row"><img class="h20 h-a" src="a-wordmark-white.svg" alt="Shoobi Doobi"></div></div>
+        <div class="tile small white"><div class="row"><img class="h20 h-a" src="a-wordmark-navy.svg" alt="Shoobi Doobi"></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab">B <span>크레딧</span></p>
+      <div class="stack">
+        <div class="tile big night"><img src="b-wordmark-white.svg" alt="Shoobi Doobi"></div>
+        <div class="tile big navy"><img src="b-wordmark-white.svg" alt="Shoobi Doobi"></div>
+        <div class="tile big white"><img src="b-wordmark-navy.svg" alt="Shoobi Doobi"></div>
+        <div class="tile small navy"><div class="row"><img class="h20 h-b" src="b-wordmark-white.svg" alt="Shoobi Doobi"></div></div>
+        <div class="tile small white"><div class="row"><img class="h20 h-b" src="b-wordmark-navy.svg" alt="Shoobi Doobi"></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab">C <span>스크린 · 파격안</span></p>
+      <div class="stack">
+        <div class="tile big night"><img src="c-wordmark-white.svg" alt="Shoobi Doobi"></div>
+        <div class="tile big navy"><img src="c-wordmark-white.svg" alt="Shoobi Doobi"></div>
+        <div class="tile big white"><img src="c-wordmark-navy.svg" alt="Shoobi Doobi"></div>
+        <div class="tile small navy"><div class="row"><img class="h20 h-c" src="c-wordmark-white.svg" alt="Shoobi Doobi"></div></div>
+        <div class="tile small white"><div class="row"><img class="h20 h-c" src="c-wordmark-navy.svg" alt="Shoobi Doobi"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 머리 띠 -->
+<section class="sec">
+  <h2>3. 머리 띠에 넣은 모습</h2>
+  <p>데스크톱 72px 띠: 로고 높이 A 26 · B 24 · C 26px. 모바일 390×60 띠: A 22 · B 20 · C 22px. 메뉴 글자는 디자인 명세 머리 v1 자리 표시(Following · My tickets · Sign in)</p>
+  <div class="stack">
+    <p class="lab">데스크톱 · #060A14(포털 홈)</p>
+    <div class="hbar night"><img class="h-a" src="a-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+    <div class="hbar night"><img class="h-b" src="b-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+    <div class="hbar night"><img class="h-c" src="c-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+    <p class="lab" style="margin-top:12px">데스크톱 · #0B1425(스튜디오·계정·문서 화면)</p>
+    <div class="hbar navy"><img class="h-a" src="a-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+    <div class="hbar navy"><img class="h-b" src="b-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+    <div class="hbar navy"><img class="h-c" src="c-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+    <p class="lab" style="margin-top:12px">데스크톱 · 흰 바탕(인쇄 명세·메일 머리 등)</p>
+    <div class="hbar white"><img class="h-a" src="a-wordmark-navy.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+    <div class="hbar white"><img class="h-b" src="b-wordmark-navy.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+    <div class="hbar white"><img class="h-c" src="c-wordmark-navy.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+  </div>
+  <p class="lab" style="max-width:1240px;margin:24px auto 8px">모바일 390 · #060A14 / 흰 바탕 (왼쪽부터 A · B · C)</p>
+  <div class="mcols m">
+    <div class="stack"><div class="mbar night"><img class="h-a" src="a-wordmark-white.svg" alt="Shoobi Doobi"><span class="ib"><svg><use href="#ic-search"/></svg></span><span class="ib"><svg><use href="#ic-menu"/></svg></span></div>
+      <div class="mbar white"><img class="h-a" src="a-wordmark-navy.svg" alt="Shoobi Doobi"><span class="ib"><svg><use href="#ic-search"/></svg></span><span class="ib"><svg><use href="#ic-menu"/></svg></span></div></div>
+    <div class="stack"><div class="mbar night"><img class="h-b" src="b-wordmark-white.svg" alt="Shoobi Doobi"><span class="ib"><svg><use href="#ic-search"/></svg></span><span class="ib"><svg><use href="#ic-menu"/></svg></span></div>
+      <div class="mbar white"><img class="h-b" src="b-wordmark-navy.svg" alt="Shoobi Doobi"><span class="ib"><svg><use href="#ic-search"/></svg></span><span class="ib"><svg><use href="#ic-menu"/></svg></span></div></div>
+    <div class="stack"><div class="mbar night"><img class="h-c" src="c-wordmark-white.svg" alt="Shoobi Doobi"><span class="ib"><svg><use href="#ic-search"/></svg></span><span class="ib"><svg><use href="#ic-menu"/></svg></span></div>
+      <div class="mbar white"><img class="h-c" src="c-wordmark-navy.svg" alt="Shoobi Doobi"><span class="ib"><svg><use href="#ic-search"/></svg></span><span class="ib"><svg><use href="#ic-menu"/></svg></span></div></div>
+  </div>
+</section>
+
+<!-- 4. 심벌 크기별 -->
+<section class="sec">
+  <h2>4. 정사각 심벌 · 크기별</h2>
+  <p>512는 화면 폭 때문에 절반(256)으로 표시 — 벡터라 512에서도 모양은 같음. 180은 앱 아이콘(모서리는 기기가 깎는 모양으로 흉내). 32 · 16은 실제 픽셀 크기</p>
+  <div class="stack">
+    <div class="symblock">
+      <p class="lab">A <span>흥얼 — 어두운 판 / 흰 판</span></p>
+      <div class="symrow night">
+        <figure><img class="x512" src="a-symbol-dark.svg" alt=""><figcaption>512</figcaption></figure>
+        <figure><img class="app" src="a-symbol-dark.svg" width="180" height="180" alt=""><figcaption>180 앱 아이콘</figcaption></figure>
+        <figure><img src="a-symbol-dark.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+        <figure><img src="a-symbol-dark.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="a-symbol-dark.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      </div>
+      <div class="symrow paper">
+        <figure><img class="x512" src="a-symbol-light.svg" alt=""><figcaption>512</figcaption></figure>
+        <figure><img class="app" src="a-symbol-light.svg" width="180" height="180" alt=""><figcaption>180 앱 아이콘</figcaption></figure>
+        <figure><img src="a-symbol-light.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+        <figure><img src="a-symbol-light.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="a-symbol-light.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      </div>
+    </div>
+    <div class="symblock">
+      <p class="lab">B <span>크레딧 — 어두운 판 / 흰 판</span></p>
+      <div class="symrow night">
+        <figure><img class="x512" src="b-symbol-dark.svg" alt=""><figcaption>512</figcaption></figure>
+        <figure><img class="app" src="b-symbol-dark.svg" width="180" height="180" alt=""><figcaption>180 앱 아이콘</figcaption></figure>
+        <figure><img src="b-symbol-dark.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+        <figure><img src="b-symbol-dark.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="b-symbol-dark.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      </div>
+      <div class="symrow paper">
+        <figure><img class="x512" src="b-symbol-light.svg" alt=""><figcaption>512</figcaption></figure>
+        <figure><img class="app" src="b-symbol-light.svg" width="180" height="180" alt=""><figcaption>180 앱 아이콘</figcaption></figure>
+        <figure><img src="b-symbol-light.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+        <figure><img src="b-symbol-light.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="b-symbol-light.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      </div>
+    </div>
+    <div class="symblock">
+      <p class="lab">C <span>스크린 · 파격안 — 어두운 판 / 흰 판</span></p>
+      <div class="symrow night">
+        <figure><img class="x512" src="c-symbol-dark.svg" alt=""><figcaption>512</figcaption></figure>
+        <figure><img class="app" src="c-symbol-dark.svg" width="180" height="180" alt=""><figcaption>180 앱 아이콘</figcaption></figure>
+        <figure><img src="c-symbol-dark.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+        <figure><img src="c-symbol-dark.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="c-symbol-dark.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      </div>
+      <div class="symrow paper">
+        <figure><img class="x512" src="c-symbol-light.svg" alt=""><figcaption>512</figcaption></figure>
+        <figure><img class="app" src="c-symbol-light.svg" width="180" height="180" alt=""><figcaption>180 앱 아이콘</figcaption></figure>
+        <figure><img src="c-symbol-light.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+        <figure><img src="c-symbol-light.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="c-symbol-light.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 파비콘·홈 화면 -->
+<section class="sec">
+  <h2>5. 브라우저 탭(16px)과 휴대폰 홈 화면(60px)</h2>
+  <p>탭 바는 밝은 모드 / 어두운 모드 흉내. 파비콘은 어두운 판 심벌</p>
+  <div class="stack">
+    <div class="chrome-wrap">
+      <div class="chrome lt">
+        <span class="tb on"><img src="a-symbol-dark.svg" width="16" height="16" alt="">A · Shoobi Doobi</span>
+        <span class="tb"><img src="b-symbol-dark.svg" width="16" height="16" alt="">B · Shoobi Doobi</span>
+        <span class="tb"><img src="c-symbol-dark.svg" width="16" height="16" alt="">C · Shoobi Doobi</span>
+      </div>
+      <div class="chrome dk">
+        <span class="tb on"><img src="a-symbol-dark.svg" width="16" height="16" alt="">A · Shoobi Doobi</span>
+        <span class="tb"><img src="b-symbol-dark.svg" width="16" height="16" alt="">B · Shoobi Doobi</span>
+        <span class="tb"><img src="c-symbol-dark.svg" width="16" height="16" alt="">C · Shoobi Doobi</span>
+      </div>
+    </div>
+    <div class="homescr">
+      <figure><img src="a-symbol-dark.svg" alt=""><figcaption>A</figcaption></figure>
+      <figure><img src="b-symbol-dark.svg" alt=""><figcaption>B</figcaption></figure>
+      <figure><img src="c-symbol-dark.svg" alt=""><figcaption>C</figcaption></figure>
+      <figure><img src="a-symbol-light.svg" alt=""><figcaption>A 흰 판</figcaption></figure>
+      <figure><img src="b-symbol-light.svg" alt=""><figcaption>B 흰 판</figcaption></figure>
+      <figure><img src="c-symbol-light.svg" alt=""><figcaption>C 흰 판</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 크레딧 화면 안 -->
+<section class="sec">
+  <h2>6. 포털 홈(엔딩 크레딧) 안에서</h2>
+  <p>품격 있는 크레딧 + 흥겨운 이름의 반전이 어떻게 보이는지. 영화 제목 글꼴은 시안용 대체 세리프(실제는 Instrument Serif), 제목·영화관 이름은 자리 표시</p>
+  <div class="stack">
+    <div class="ctx">
+      <div class="hbar"><img class="h-a" src="a-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+      <div class="mid"><span class="rel">Release your films <svg width="26" height="26"><use href="#ic-arrow"/></svg></span>
+        <div class="cred"><span class="pre">MereCinema</span><span class="ttl">The Arch of Salt</span></div></div>
+    </div>
+    <div class="ctx">
+      <div class="hbar"><img class="h-b" src="b-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+      <div class="mid"><span class="rel">Release your films <svg width="26" height="26"><use href="#ic-arrow"/></svg></span>
+        <div class="cred"><span class="pre">MereCinema</span><span class="ttl">The Arch of Salt</span></div></div>
+    </div>
+    <div class="ctx">
+      <div class="hbar"><img class="h-c" src="c-wordmark-white.svg" alt="Shoobi Doobi"><nav><span class="on">Following</span><span>My tickets</span><span class="ghost">Sign in</span></nav></div>
+      <div class="mid"><span class="rel">Release your films <svg width="26" height="26"><use href="#ic-arrow"/></svg></span>
+        <div class="cred"><span class="pre">MereCinema</span><span class="ttl">The Arch of Salt</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>시안 메모</h2>
+  <div class="memo">
+    <div><h3>그리는 방식</h3><ul>
+      <li>글자는 글꼴 없이 직선·원·타원 호로 직접 그렸다(외부 글꼴 링크 없음, 어느 기기에서나 같은 모양)</li>
+      <li>A·C 소문자: x높이 40 · 어센더 60 격자, 선 굵기 A 8 · C 10, 끝 둥글게</li>
+      <li>B 대문자: 대문자 높이 60, 선 굵기 6, 끝 자름(크레딧 글자의 날카로움)</li>
+      <li>파일마다 흰 글자(어두운 바탕용) · 네이비 글자(흰 바탕용) 두 벌, 심벌은 어두운 판 · 흰 판 두 벌</li></ul></div>
+    <div><h3>색</h3><ul>
+      <li>기본 팔레트만: 글자 White 또는 Deep Navy #0B1425, 포인트 Cyber Aqua #02C6F8</li>
+      <li>아쿠아는 점·짧은 획 하나(음표·튀어 오른 I)에만 — 넓은 면에 쓰지 않음</li>
+      <li>흰 바탕에서도 아쿠아 포인트는 그대로(장식 요소. 읽어야 하는 글자는 네이비)</li></ul></div>
+    <div><h3>피한 것</h3><ul>
+      <li>약물 연상(잎사귀·연기·캡슐 모양) 없음. C의 스크린은 모서리를 다 말지 않아 캡슐로 안 보이게</li>
+      <li>재생 삼각형·빨간 둥근 사각(유튜브), 점 격자(MUBI), 굵은 붉은 대문자(넷플릭스) 없음</li>
+      <li>맑은시네마 로고는 따라 하지 않음 — 같은 팔레트로만 관계를 보여 줌</li></ul></div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-label="Shoobi Doobi">
+<title>Shoobi Doobi</title>
+<!-- C 스크린 Scope 심벌 · 흰 판. 모양은 c-symbol-dark.svg와 같음. -->
+<rect width="100" height="100" fill="#FFFFFF"/>
+<g fill="none" stroke="#0B1425" stroke-width="9">
+  <rect x="17.5" y="26.5" width="45" height="15" rx="4"/>
+  <rect x="17.5" y="58.5" width="45" height="15" rx="4"/>
+</g>
+<g fill="#02C6F8">
+  <circle cx="80" cy="39" r="7"/>
+  <circle cx="80" cy="71" r="7"/>
+</g>
+</svg>
