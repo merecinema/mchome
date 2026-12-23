@@ -31,6 +31,7 @@
 | 셀럽 이름 별도 노출 안 함 — 셀럽 띠·팝업 Talent 줄 없음(마케티 검토: 과시·오인·퍼블리시티권 위험). 작품 제목 속 공식 캠페인명은 유지 (11-30) | 사용자 |
 | 작품 데이터 → build가 정적 HTML 생성, 팝업 = `<dialog>` + 클릭 시 `youtube-nocookie` iframe, 필터 = `aria-pressed` 버튼 | Programmy(P1·P3) |
 | 공통 부분 단일 소스: head·© 문구(5페이지 전환 완료). © = "© 2026 MereCinema, Inc. All rights reserved."(scenaverse ", Inc." 추가) | Programmy(P2) |
+| films 헤더 로고 = 슬로건 뺀 워드마크 `images/mc_wordmark_white.png`(480×85, `tools/build.py --wordmark`로 메인 로고에서 잘라냄), 폭 160/132/120px. 첫 화면 제목 `clamp(30px,5vw,72px)`. 슬로건은 큰 제목으로 한 번만 (12-23, 명세 `docs/specs/2026-12-23-films-header-logo.md`, 28f1477 운영 반영 확인) | 사용자 요청 · Designy 추천 |
 | CSS·JS `?v=` = 파일 내용 해시 자동, `css/logosha.css` → `css/mcglobal.css` | Programmy(P8·캐시) |
 | 영상 파일 추가 금지(check.py 오류) | Programmy(P5) |
 
