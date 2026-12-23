@@ -445,9 +445,9 @@ svg.i{width:22px;height:22px;flex:none}
 
 <!-- ② 영화 상세: 스크린으로 다가감 -->
 <section class="screen-sec s2" data-screen="s2" id="s2">
-  <span class="mk-tag">② 영화 상세 · 같은 공간에서 스크린이 가까워짐(2관 천화 · 19세)</span>
+  <span class="mk-tag">② 영화 상세 · 같은 공간에서 스크린이 가까워짐(3관 가능한 변화들 · 19세)</span>
   <div class="mk-ctrl" role="group" aria-label="시안 조작"><span>관람권</span><button class="mk-btn" type="button" data-owned="0" aria-pressed="true">없음</button><button class="mk-btn" type="button" data-owned="1" aria-pressed="false">있음</button><button class="mk-btn" type="button" data-reset>처음으로</button></div>
-  <div class="scene" data-init="near" data-hall="1" tabindex="-1" role="region" aria-label="상영관"></div>
+  <div class="scene" data-init="near" data-hall="2" tabindex="-1" role="region" aria-label="상영관"></div>
 </section>
 <div class="mk-m">
   <figure><figcaption>② 모바일 390 · 관람권 없음</figcaption><iframe data-src="?only=s2" width="390" height="800" title="② 모바일"></iframe></figure>
@@ -546,10 +546,10 @@ const MK=(()=>{
 /* ===== 영화 자료(기획서 4-1) ===== */
 const FILMS=[
   {ko:'사랑의 고고학',en:'Archaeology of love',y:2023,rt:163,r:15,until:'2027.06.30',g:['#2a1c20','#7d4f45','#d6ab84'],st:{t:'ok',label:'이어 보기',sub:'01:12:30'}},
-  {ko:'천화(遷化)',en:'A Living Being',y:2018,rt:113,r:19,until:'2027.06.30',g:['#0c1a18','#38544c','#a3b4a3']},
-  {ko:'가능한 변화들',en:'Possible Changes',y:2005,rt:114,r:12,until:'2027.06.30',g:['#0b1425','#1c3657','#6b8bb0'],st:{t:'wait',label:'입금 대기',sub:'파란토끼'}},
+  {ko:'천화(遷化)',en:'A Living Being',y:2018,rt:113,r:15,until:'2027.06.30',g:['#0c1a18','#38544c','#a3b4a3']},
+  {ko:'가능한 변화들',en:'Possible Changes',y:2005,rt:114,r:19,until:'2027.06.30',g:['#0b1425','#1c3657','#6b8bb0'],st:{t:'wait',label:'입금 대기',sub:'파란토끼'}},
   {ko:'한강블루스',en:'Han River',y:2016,rt:86,r:12,until:'2027.01.31',soon:true,g:['#051c26','#0e4a60','#4aaec4']},
-  {ko:'짐작보다 따뜻하게',en:'Warm After All',y:2016,rt:88,r:19,until:'2027.06.30',g:['#26170e','#83461f','#dc9d55']},
+  {ko:'짐작보다 따뜻하게',en:'Warm After All',y:2016,rt:88,r:15,until:'2027.06.30',g:['#26170e','#83461f','#dc9d55']},
 ];
 let N=+(MK.P.get('count')||5);
 const list=()=>Array.from({length:N},(_,i)=>i<5?FILMS[i]:{...FILMS[i%5],ko:'(제목 자리)',en:'Title',st:null,soon:false});

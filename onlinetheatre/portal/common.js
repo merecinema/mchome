@@ -62,7 +62,7 @@ const EARLY=[
   {id:'salt',t:'Salt Wind',c:'haneul',y:2026,rt:24,r:12,off:1,g:['#1a1410','#6e5640','#e3c9a0'],sx:'30%',fx:'62%'},
   {id:'moon',t:'Paper Moon Protocol',c:'lumen',y:2026,rt:41,r:12,off:3,g:['#0a0f1f','#2b3a6b','#9fb3e8'],sx:'72%',fx:'22%'},
   {id:'arch',t:'Archaeology of Love',c:'mere',y:2023,rt:163,r:15,off:5,g:['#2a1c20','#7d4f45','#d6ab84']},
-  {id:'poss',t:'Possible Changes',c:'mere',y:2005,rt:114,r:12,off:5,g:['#0b1425','#1c3657','#6b8bb0'],fx:'70%'},
+  {id:'being',t:'A Living Being',c:'mere',y:2018,rt:113,r:15,off:5,g:['#0c1a18','#38544c','#a3b4a3'],fx:'70%'},
   {id:'han',t:'Han River',c:'mere',y:2016,rt:86,r:12,off:5,g:['#051c26','#0e4a60','#4aaec4'],fx:'46%'},
   {id:'ferry',t:'Night Ferry',c:'haneul',y:2025,rt:17,r:12,off:7,g:['#08121a','#173445','#7fb0c2'],sx:'40%',fx:'72%'},
 ];
