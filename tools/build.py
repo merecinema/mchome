@@ -44,6 +44,8 @@
         + 중간본 images/_src/films/<id>.jpg(git 제외). --trim = 원본 px 기준 위·아래에서 자를 양(합 = 남는 높이 차),
         없으면 가운데 기준. 출력 마지막 줄을 films.json의 poster_source에 붙인다. 교체 후 <id>-400/-800.jpg를 지우고 build.
     python3 tools/build.py --video-still   # 첫 화면 배경 영상의 정지 이미지(images/films/intro-still.jpg) 다시 만들기(qlmanage)
+    python3 tools/build.py --wordmark      # films 헤더 워드마크(images/mc_wordmark_white.png)를 슬로건 포함 로고에서 다시 잘라 만들기
+        (알파 기준 행 스캔 → 워드마크↔슬로건 사이 가장 넓은 투명 띠 위쪽만, 사방 4px, Lanczos 480px, 흰색+알파 PNG — 원본은 읽기만)
 """
 import datetime
 import hashlib
@@ -55,6 +57,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,6 +128,11 @@ OG_SIZE = (1200, 630)
 OG_LAYOUT = "og-v2 5 posters 199x270 gap 24 #000"   # 바꾸면 공유 이미지 파일 이름(해시)이 바뀌어 다시 만든다
 INTRO_STILL = "images/films/intro-still.jpg"
 INTRO_VIDEO = "videos/Nature_Water_2K.mp4"
+# films 헤더 워드마크(12-23, docs/specs/2026-12-23-films-header-logo.md 4절): 슬로건 포함 로고에서 워드마크만 잘라 냄
+WORDMARK_SRC = "images/mc_logo_white.png"
+WORDMARK_OUT = "images/mc_wordmark_white.png"
+WORDMARK_PAD = 4          # 원본 기준 사방 투명 여백(px)
+WORDMARK_WIDTH = 480      # 출력 폭(표시 최대 160px × 3)
 SRGB_ICC = "/System/Library/ColorSync/Profiles/sRGB Profile.icc"
 GENERIC_CMYK_ICC = "/System/Library/ColorSync/Profiles/Generic CMYK Profile.icc"
 VER_RE = re.compile(r'((?:href|src)=")((?![a-z]+:|//)[^"?#]+\.(?:css|js))(?:\?v=[^"]*)?(")')
@@ -993,8 +1001,149 @@ def make_og(dest):
     print("이미지  %s (%d KB)" % (dest.relative_to(ROOT), dest.stat().st_size // 1024))
 
 
+# ---------------- films 헤더 워드마크 (--wordmark) ----------------
+def png_read(path):
+    """8비트·비월 PNG(회색·RGB·회색+알파·RGBA) → (폭, 높이, 채널 수, 필터 해제한 행 목록)"""
+    data = Path(path).read_bytes()
+    pos, idat = 8, b""
+    while pos < len(data):
+        ln = int.from_bytes(data[pos:pos + 4], "big")
+        typ, chunk = data[pos + 4:pos + 8], data[pos + 8:pos + 8 + ln]
+        if typ == b"IHDR":
+            w, h = int.from_bytes(chunk[0:4], "big"), int.from_bytes(chunk[4:8], "big")
+            depth, ctype, interlace = chunk[8], chunk[9], chunk[12]
+        elif typ == b"IDAT":
+            idat += chunk
+        pos += 12 + ln
+    if depth != 8 or interlace or ctype not in (0, 2, 4, 6):
+        raise SystemExit("지원하지 않는 PNG 형식: %s (8비트·비월만)" % path)
+    bpp = {0: 1, 2: 3, 4: 2, 6: 4}[ctype]
+    raw = zlib.decompress(idat)
+    stride = w * bpp
+    rows, prev = [], bytearray(stride)
+    for y in range(h):
+        f = raw[y * (stride + 1)]
+        cur = bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for i in range(stride):
+            a = cur[i - bpp] if i >= bpp else 0
+            b = prev[i]
+            c = prev[i - bpp] if i >= bpp else 0
+            if f == 1:
+                cur[i] = (cur[i] + a) & 255
+            elif f == 2:
+                cur[i] = (cur[i] + b) & 255
+            elif f == 3:
+                cur[i] = (cur[i] + ((a + b) >> 1)) & 255
+            elif f == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                cur[i] = (cur[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append(bytes(cur))
+        prev = cur
+    return w, h, bpp, rows
+
+
+def png_write_gray_alpha(path, w, h, alpha):
+    """흰색(#FFFFFF) + 알파 PNG(회색+알파, 8비트). alpha = 행 목록(bytes). 행마다 Up/None 중 작은 필터"""
+    out, prev = bytearray(), bytes(w * 2)
+    for row in alpha:
+        line = bytes(v for a in row for v in (255, a))
+        up = bytes((line[i] - prev[i]) & 255 for i in range(len(line)))
+        out += b"\x02" + up if sum(min(v, 256 - v) for v in up) < sum(min(v, 256 - v) for v in line) else b"\x00" + line
+        prev = line
+
+    def chunk(typ, body):
+        return len(body).to_bytes(4, "big") + typ + body + zlib.crc32(typ + body).to_bytes(4, "big")
+    ihdr = w.to_bytes(4, "big") + h.to_bytes(4, "big") + bytes([8, 4, 0, 0, 0])
+    Path(path).write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(out), 9)) + chunk(b"IEND", b""))
+
+
+def lanczos_weights(n_in, n_out, a=3):
+    """1차원 Lanczos(a=3) 축소 가중치: 출력 칸마다 (시작 위치, 가중치 목록)"""
+    import math
+    scale = n_in / n_out
+    support = a * max(scale, 1.0)
+    res = []
+    for o in range(n_out):
+        center = (o + 0.5) * scale
+        lo, hi = max(0, int(math.floor(center - support))), min(n_in, int(math.ceil(center + support)))
+        ws = []
+        for i in range(lo, hi):
+            x = (i + 0.5 - center) / max(scale, 1.0)
+            if x == 0:
+                v = 1.0
+            elif abs(x) < a:
+                px = math.pi * x
+                v = a * math.sin(px) * math.sin(px / a) / (px * px)
+            else:
+                v = 0.0
+            ws.append(v)
+        s = sum(ws) or 1.0
+        res.append((lo, [v / s for v in ws]))
+    return res
+
+
+def make_wordmark():
+    """슬로건 포함 로고 → 워드마크만: 알파 > 0 행의 덩어리 중 가장 넓은 투명 띠(워드마크↔슬로건) 위쪽만 남기고,
+    그 부분의 알파 경계 상자 + 사방 WORDMARK_PAD → Lanczos로 폭 WORDMARK_WIDTH. 글자색은 흰색 고정(알파만 축소)"""
+    w, h, bpp, rows = png_read(ROOT / WORDMARK_SRC)
+    if bpp not in (2, 4):
+        raise SystemExit("알파가 없는 PNG: " + WORDMARK_SRC)
+    alpha = [row[bpp - 1::bpp] for row in rows]
+    colors = set()
+    for row in rows:
+        for x in range(w):
+            if row[x * bpp + bpp - 1]:
+                colors.add(bytes(row[x * bpp:x * bpp + bpp - 1]))
+    filled = [any(r) for r in alpha]
+    runs, y = [], 0                     # 알파 > 0 행이 이어진 구간 [시작, 끝)
+    while y < h:
+        if filled[y]:
+            s = y
+            while y < h and filled[y]:
+                y += 1
+            runs.append((s, y))
+        else:
+            y += 1
+    print("원본 %s %d×%d, 불투명 픽셀 색 %s" % (WORDMARK_SRC, w, h, ", ".join(sorted("#" + c.hex().upper() for c in colors)) or "없음"))
+    for s, e in runs:
+        xs = [x for yy in range(s, e) for x in range(w) if alpha[yy][x]]
+        print("  글자 행 덩어리 y %d–%d (높이 %d), x %d–%d" % (s, e - 1, e - s, min(xs), max(xs)))
+    if len(runs) < 2:
+        raise SystemExit("워드마크와 슬로건 사이 투명 띠를 찾지 못함")
+    gaps = [(runs[i + 1][0] - runs[i][1], i) for i in range(len(runs) - 1)]
+    gap, gi = max(gaps)
+    top, bottom = runs[0][0], runs[gi][1]
+    print("  자르는 띠: y %d–%d (투명 %d행) 위쪽만" % (runs[gi][1], runs[gi + 1][0] - 1, gap))
+    xs = [x for yy in range(top, bottom) for x in range(w) if alpha[yy][x]]
+    left, right = min(xs), max(xs) + 1
+    print("  워드마크 경계 상자: x %d–%d, y %d–%d (%d×%d)" % (left, right - 1, top, bottom - 1, right - left, bottom - top))
+    for s, e in runs[gi + 1:]:
+        print("  슬로건 행 높이: %dpx (y %d–%d)" % (e - s, s, e - 1))
+    x0, y0 = max(0, left - WORDMARK_PAD), max(0, top - WORDMARK_PAD)
+    x1, y1 = min(w, right + WORDMARK_PAD), min(h, bottom + WORDMARK_PAD)
+    cw, ch = x1 - x0, y1 - y0
+    ow, oh = WORDMARK_WIDTH, max(1, round(ch * WORDMARK_WIDTH / cw))
+    crop = [[alpha[yy][xx] for xx in range(x0, x1)] for yy in range(y0, y1)]
+    wx, wy = lanczos_weights(cw, ow), lanczos_weights(ch, oh)
+    horiz = [[sum(v * r[lo + k] for k, v in enumerate(ws)) for lo, ws in wx] for r in crop]
+    out = []
+    for lo, ws in wy:
+        out.append(bytes(min(255, max(0, round(sum(v * horiz[lo + k][x] for k, v in enumerate(ws))))) for x in range(ow)))
+    dest = ROOT / WORDMARK_OUT
+    png_write_gray_alpha(dest, ow, oh, out)
+    print("  자른 크기(원본 기준, 여백 포함): %d×%d → 출력 %d×%d, 비율 %.2f:1, %d바이트(%.1f KB)"
+          % (cw, ch, ow, oh, ow / oh, dest.stat().st_size, dest.stat().st_size / 1024))
+    ratio = ow / oh
+    if not 5 <= ratio <= 7.5:
+        print("  주의: 비율이 5:1~7.5:1 밖 — 명세 3절 높이 다시 계산 필요(Designy)")
+    return 0
+
+
 # ---------------- 실행 ----------------
 def main(argv):
+    if "--wordmark" in argv:
+        return make_wordmark()
     if "--poster" in argv:
         i = argv.index("--poster")
         trim = None
