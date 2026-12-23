@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal A · Marquee — COMEMC portal mockup</title>
+<!--
+  포털 시안 A 「간판 하나」 The Marquee — 안전안
+  한 줄 콘셉트: 2005년 유튜브 첫 화면 그대로. 검색창 아래 큰 간판 하나(Release your films), 그 아래 방금 개봉한 영화들.
+  초기: 간판이 화면 위쪽을 크게 차지하고, 영화 6편을 두 줄 큰 카드로(빈 곳이 아니라 「크게 건 것」처럼).
+  성장 후: 간판이 한 줄로 낮아지고 피드가 4열로 촘촘해지며 Latest / Rising / Following 정렬이 생긴다.
+  공통(common.css·common.js): 시안 장치·가상 자료·영화관 안 영화 페이지·창작자 첫 화면.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hahmlet:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== 시안 A 전용 ===== */
+.pa{background:var(--navy)}
+/* 간판: 거리의 유일한 불빛 */
+.pa .hero{position:relative;display:grid;place-items:center;padding:104px 24px 112px;overflow:hidden;transition:padding .5s var(--ease)}
+.pa .hero::before{content:"";position:absolute;left:50%;top:50%;width:1000px;height:460px;transform:translate(-50%,-34%);background:radial-gradient(closest-side,rgba(2,198,248,.2),transparent);pointer-events:none}
+.pa .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:radial-gradient(40% 100% at 50% 100%,rgba(2,198,248,.07),transparent 70%);pointer-events:none}
+.pa .hero .release{position:relative;min-height:92px;padding:0 52px 0 58px;font-size:34px;box-shadow:0 18px 70px rgba(2,198,248,.3)}
+.pa .hero.grown{padding:40px 24px 44px}
+.pa .hero.grown::before{height:240px;opacity:.7}
+.pa .hero.grown .release{min-height:64px;padding:0 34px 0 38px;font-size:22px;box-shadow:0 12px 40px rgba(2,198,248,.22)}
+/* 피드 */
+.pa .feed{max-width:1376px;margin:0 auto;padding:0 32px 48px}
+.pa .fhead{display:flex;align-items:center;gap:16px;min-height:44px;margin:0 0 22px}
+.pa .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 32px}
+.pa .grid.grown{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.card{display:grid;align-content:start;gap:16px;text-decoration:none;color:inherit;border-radius:14px}
+.card:focus-visible{outline-offset:6px}
+.card .th{position:relative;display:block;border-radius:14px;overflow:hidden;background:var(--navy2)}
+.card .th .still{transition:transform .8s var(--ease)}
+.card:hover .th .still{transform:scale(1.035)}
+.card .dur{position:absolute;right:12px;bottom:12px;z-index:1;padding:5px 8px;border-radius:6px;background:rgba(4,8,16,.78);font:600 13px/1 var(--f);font-variant-numeric:tabular-nums}
+.card .cb{display:flex;gap:14px;align-items:flex-start}
+.card .cb .av{width:40px;height:40px;font-size:15px}
+.card strong{display:block;font:400 32px/1.08 var(--f-title);letter-spacing:.005em}
+.card .cn{display:block;margin-top:6px;color:var(--t2);font-size:15px;font-weight:500}
+.card .mt{display:flex;align-items:center;gap:8px;margin-top:3px;color:var(--t3);font-size:14px}
+.grid.grown .card{gap:12px}
+.grid.grown .card .th{border-radius:10px}
+.grid.grown .card .dur{right:8px;bottom:8px;font-size:12px}
+.grid.grown .card .cb{gap:11px}
+.grid.grown .card .cb .av{width:32px;height:32px;font-size:13px}
+.grid.grown .card strong{font-size:22px;line-height:1.1}
+.grid.grown .card .cn{font-size:14px;margin-top:4px}
+.grid.grown .card .mt{font-size:13px}
+
+@media (max-width:899px){
+  .pa .hero{padding:52px 16px 56px}
+  .pa .hero::before{width:520px;height:300px}
+  .pa .hero .release{width:100%;min-height:72px;padding:0 20px;font-size:23px}
+  .pa .hero.grown{padding:16px 16px 22px}
+  .pa .hero.grown .release{min-height:56px;font-size:18px}
+  .pa .feed{padding:0 0 32px}
+  .pa .fhead{padding:0 16px;margin-bottom:16px}
+  .pa .fhead .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .pa .grid{grid-template-columns:1fr;gap:32px}
+  .card{gap:14px;border-radius:0}
+  .card .th{border-radius:0}
+  .card .cb{padding:0 16px;gap:12px}
+  .card .cb .av{width:36px;height:36px}
+  .card strong{font-size:27px}
+  .pa .grid.grown{grid-template-columns:1fr 1fr;gap:24px 10px;padding:0 12px}
+  .grid.grown .card .th{border-radius:8px}
+  .grid.grown .card .cb{padding:0}
+  .grid.grown .card .cb .av{display:none}
+  .grid.grown .card strong{font-size:19px}
+  .grid.grown .card .cn{font-size:13px}
+  .grid.grown .card .mt{font-size:12px;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="mk-bar">
+  <b>포털 A · 간판 하나 The Marquee (안전안)</b>
+  <span>2005년 유튜브 첫 화면 그대로: 검색창 아래 큰 간판 하나, 그 아래 방금 개봉한 영화들.</span>
+  <span class="sp"></span>
+  <button class="mk-btn" type="button" data-rm-toggle aria-pressed="false">움직임 줄이기 미리 보기</button>
+  <a href="index.html">포털 시안 목록</a><a href="portal-b.html">B안</a><a href="portal-c.html">C안</a>
+</div>
+
+<!-- ① 메인 -->
+<section data-screen="s1" id="s1">
+  <div class="mk-head"><b>① 메인</b>
+    <span class="grp"><span>상태</span><button class="mk-btn" type="button" data-set-state="early">초기 · 6편 3곳</button><button class="mk-btn" type="button" data-set-state="grown">성장 후 · 60편 30곳</button></span>
+    <span>카드를 누르면 그 영화관(스킨) 안 영화 페이지로 · Release your films를 누르면 창작자 첫 화면</span>
+  </div>
+  <div class="pa" id="home"></div>
+</section>
+<div class="mk-m">
+  <figure><figcaption>① 모바일 390 · 초기</figcaption><iframe data-src="?only=s1" width="390" height="844" loading="lazy" title="① 모바일 초기"></iframe></figure>
+  <figure><figcaption>① 모바일 390 · 성장 후</figcaption><iframe data-src="?only=s1&state=grown" width="390" height="844" loading="lazy" title="① 모바일 성장 후"></iframe></figure>
+</div>
+
+<!-- ② 영화관 안 영화 페이지 -->
+<section data-screen="s2" id="s2">
+  <div class="mk-head"><b>② 카드를 누른 뒤 · 영화관(스킨) 안 영화 페이지</b>
+    <span class="grp"><span>영화관</span><button class="mk-btn" type="button" data-set-film="arch">MereCinema · 스킨 A 로비</button><button class="mk-btn" type="button" data-set-film="salt">Studio Haneul · 스킨 B</button><button class="mk-btn" type="button" data-set-film="moon">Lumen Lab · 스킨 C</button></span>
+    <span>위 띠(포털 · 영화관 이름 · Follow)는 모든 스킨에 공통, 아래는 영화관이 고른 스킨</span>
+  </div>
+  <div id="film-static"></div>
+</section>
+<div class="mk-m">
+  <figure><figcaption>② 모바일 390 · 스킨 A</figcaption><iframe data-src="?only=s2&film=arch" width="390" height="844" loading="lazy" title="② 모바일 스킨 A"></iframe></figure>
+  <figure><figcaption>② 모바일 390 · 스킨 B</figcaption><iframe data-src="?only=s2&film=salt" width="390" height="844" loading="lazy" title="② 모바일 스킨 B"></iframe></figure>
+  <figure><figcaption>② 모바일 390 · 스킨 C</figcaption><iframe data-src="?only=s2&film=moon" width="390" height="844" loading="lazy" title="② 모바일 스킨 C"></iframe></figure>
+</div>
+
+<!-- ③ 창작자 첫 화면 -->
+<section data-screen="s3" id="s3">
+  <div class="mk-head"><b>③ Release your films를 누른 뒤 · 영화관 만들기 1단계</b><span>이름을 쓰면 오른쪽 간판에 바로 걸림 · 스킨을 고르면 간판 모양이 바뀜</span></div>
+  <div id="make-static"></div>
+</section>
+<div class="mk-m">
+  <figure><figcaption>③ 모바일 390</figcaption><iframe data-src="?only=s3" width="390" height="844" loading="lazy" title="③ 모바일"></iframe></figure>
+</div>
+
+<section class="mk-memo" aria-label="시안 메모">
+  <div>
+    <div><h3>A안 장치</h3><ul>
+      <li>주인공은 아쿠아 간판 하나(92px). 화면에서 아쿠아 면은 이것뿐이고, 뒤로 빛이 번져 「어두운 거리의 유일한 불빛」</li>
+      <li>영화 카드 = 유튜브 영상 카드: 스틸 16:9 · 러닝타임 · 영화관 동그라미와 이름(=채널) · 연도·등급·개봉일</li>
+      <li>제목은 Instrument Serif(영화 타이틀 느낌), 나머지는 Inter</li>
+      <li>조회수·판매 수·별점 없음. 「Featured」·「Staff picks」 없음</li></ul></div>
+    <div><h3>초기 ↔ 성장 후</h3><ul>
+      <li>초기: 간판 크게, 영화 2열 큰 카드(스틸 약 660px), 정렬 탭 없이 「Just released」 하나</li>
+      <li>성장 후: 간판 64px 한 줄, 4열(모바일 2열), Latest / Rising / Following</li>
+      <li>19세 작품은 로그인 전 피드에서 빠짐(시안은 로그인 전 기준이라 맑은시네마 5편 중 3편만 보임)</li></ul></div>
+    <div><h3>가상 자료</h3><ul>
+      <li>Studio Haneul · Lumen Lab과 성장 후 영화관·제목은 모두 가상 예시</li>
+      <li>스틸은 영화별 색 3개 자리 표시(스킨 시안과 같은 값)</li></ul></div>
+  </div>
+</section>
+
+<script src="common.js"></script>
+<script>
+(()=>{
+const {ic,films,styleOf,rt,av,runtime,head,tabs,FOOT}=PORTAL;
+const card=f=>`<a class="card" href="#" data-film="${f.id}">
+  <span class="th" data-fly><span class="still" style="${styleOf(f)}"></span><span class="dur">${runtime(f.rt)}</span></span>
+  <span class="cb">${av(f.cin)}<span><strong>${f.t}</strong><span class="cn">${f.cin.name}</span><span class="mt">${f.y} · ${rt(f.r)} · ${f.date}</span></span></span></a>`;
+PORTAL.init({home(el,state,order){
+  const L=films(state,order),g=state==='grown';
+  el.innerHTML=`${head()}
+  <section class="hero ${state}"><button class="release" type="button" data-release>Release your films ${ic('i-arrow')}</button></section>
+  <section class="feed" aria-labelledby="fh">
+    <div class="fhead">${g?`<h2 class="vh" id="fh">Films</h2>${tabs(order)}`:`<h2 class="lbl" id="fh">Just released</h2>`}</div>
+    <div class="grid ${state}">${L.map(card).join('')}</div>
+  </section>${FOOT}`;
+}});
+})();
+</script>
+</body>
+</html>

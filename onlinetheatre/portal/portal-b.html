@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal B · Pre-show — COMEMC portal mockup</title>
+<!--
+  포털 시안 B 「예고편 상영」 Pre-show
+  한 줄 콘셉트: 극장 본편 전 예고편 시간처럼, 큰 스크린 하나에 방금 개봉한 영화의 예고편이 한 편씩(무음) 걸린다.
+  간판(Release your films)은 스크린 위, 스크린 아래에는 필름 띠(전체 편수 = 칸 수).
+  초기: 6편이 스크린에서 차례로(영화가 적어도 늘 한 편이 화면 가득).
+  성장 후: 스크린에는 정렬(Latest/Rising/Following) 앞 8편, 나머지는 아래 5열 격자.
+  예고편 재생은 시안에서 스틸 천천히 다가가기로 대신한다(소리 자동 재생 없음).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hahmlet:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== 시안 B 전용 ===== */
+.pb{background:radial-gradient(70% 46% at 50% 36%,#0F1B32,transparent 70%),var(--navy)}
+.pb .cta{display:grid;place-items:center;padding:52px 24px 48px}
+.pb .cta .release{min-height:80px;padding:0 44px 0 50px;font-size:29px;box-shadow:0 16px 60px rgba(2,198,248,.28)}
+.pb .cta.grown{padding:26px 24px 28px}
+.pb .cta.grown .release{min-height:60px;padding:0 32px 0 36px;font-size:20px}
+.pb .reel{max-width:1240px;margin:0 auto;padding:0 32px}
+.pb .rhead{display:flex;align-items:center;gap:12px;min-height:44px;margin-bottom:14px}
+/* 스크린 */
+.pb .screen{--glow:rgba(2,198,248,.18);position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 60px 140px -40px var(--glow);transition:box-shadow 1.2s ease;touch-action:pan-y}
+.pb .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.pb .slide.on{opacity:1}
+.pb .slide .still{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.pb .slide.on .still{animation:kb 16s ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.4%,-1%)}}
+.pb .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(4,8,16,.9) 0%,rgba(4,8,16,.38) 36%,transparent 58%),linear-gradient(180deg,rgba(4,8,16,.5),transparent 16%)}
+.pb .hit{position:absolute;inset:0;z-index:1;border-radius:6px}
+.pb .hit:focus-visible{outline-offset:-4px}
+.pb .segs{position:absolute;left:24px;right:24px;top:18px;z-index:2;display:flex;gap:5px;pointer-events:none}
+.pb .segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.pb .segs b{display:block;height:100%;width:0;background:#fff}
+.pb .segs i.done b{width:100%}
+.pb .segs i.on b{animation:seg 7s linear forwards}
+.pb .screen:hover .segs i.on b,.pb .screen:focus-within .segs i.on b{animation-play-state:paused}
+@keyframes seg{to{width:100%}}
+.rm .pb .segs i.on b{width:100%}
+.pb .cap{position:absolute;left:44px;right:120px;bottom:40px;z-index:2;display:grid;gap:10px;justify-items:start;pointer-events:none}
+.pb .cap>*{animation:capIn .7s var(--ease) both}
+.pb .cap>*:nth-child(2){animation-delay:.06s}.pb .cap>*:nth-child(3){animation-delay:.12s}.pb .cap>*:nth-child(4){animation-delay:.18s}
+@keyframes capIn{from{opacity:0;transform:translateY(12px)}}
+.pb .cap .cin{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.pb .cap h2{margin:0;max-width:15ch;font:400 86px/.96 var(--f-title);letter-spacing:.004em;text-wrap:balance}
+.pb .cap .mt{display:flex;align-items:center;gap:10px;color:var(--t2);font-size:15px}
+.pb .cap .btn{margin-top:10px;pointer-events:auto;background:#fff;color:var(--navy)}
+.pb .cap .btn:hover{background:#E6EEF7}
+.pb .arw{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:rgba(4,8,16,.5);backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:0;transform:translateY(-50%);transition:opacity .25s,background .2s}
+.pb .arw svg{width:26px;height:26px}
+.pb .screen:hover .arw,.pb .arw:focus-visible{opacity:1}
+.pb .arw:hover{background:rgba(4,8,16,.75)}
+.pb .prev{left:18px}.pb .next{right:18px}
+.pb .snd{position:absolute;right:22px;bottom:34px;z-index:3;background:rgba(4,8,16,.5);backdrop-filter:blur(6px)}
+.pb .snd[aria-pressed="true"]{background:rgba(255,255,255,.18)}
+/* 필름 띠: 칸 수 = 스크린에 걸리는 편수 */
+.pb .strip{position:relative;margin-top:28px;padding:24px 0;background:#04070E}
+.pb .strip::before,.pb .strip::after{content:"";position:absolute;left:0;right:0;height:8px;background:radial-gradient(circle,rgba(255,255,255,.13) 2.3px,transparent 2.9px) 0 50%/22px 8px repeat-x}
+.pb .strip::before{top:7px}.pb .strip::after{bottom:7px}
+.pb .frames{display:flex;gap:10px;max-width:1240px;margin:0 auto;padding:4px 32px;overflow-x:auto;scrollbar-width:none}
+.pb .frames::-webkit-scrollbar{display:none}
+.pb .fr{flex:0 0 calc((100% - 70px)/8);min-width:120px;display:grid;gap:9px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer;opacity:.56;transition:opacity .3s}
+.pb .frames.few .fr{flex-basis:calc((100% - 50px)/6)}
+.pb .fr:hover{opacity:.8}
+.pb .fr[aria-current="true"]{opacity:1}
+.pb .fr .still{border-radius:3px}
+.pb .fr .t{display:flex;align-items:center;gap:8px;min-height:20px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb .fr .t::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+.pb .fr[aria-current="true"] .t::before{background:var(--aqua);box-shadow:0 0 8px var(--aqua)}
+/* 성장 후: 나머지 격자 */
+.pb .rest{max-width:1240px;margin:0 auto;padding:52px 32px 40px}
+.pb .rest .lbl{margin-bottom:22px}
+.pb .rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 18px}
+.mini{display:grid;align-content:start;gap:10px;text-decoration:none;color:inherit;border-radius:8px}
+.mini .th{display:block;border-radius:8px;overflow:hidden}
+.mini .th .still{transition:transform .8s var(--ease)}
+.mini:hover .th .still{transform:scale(1.04)}
+.mini strong{display:block;font:400 21px/1.1 var(--f-title)}
+.mini .cn{display:flex;align-items:center;gap:8px;margin-top:5px;color:var(--t2);font-size:13.5px;font-weight:500}
+.mini .cn .av{width:20px;height:20px;font-size:10px}
+.mini .mt{display:flex;align-items:center;gap:7px;margin-top:3px;color:var(--t3);font-size:12.5px}
+.mini .mt .rt{height:18px;padding:0 5px;font-size:10px}
+
+@media (max-width:899px){
+  .pb .cta{padding:22px 16px 24px}
+  .pb .cta .release{width:100%;min-height:68px;padding:0 20px;font-size:22px}
+  .pb .cta.grown{padding:12px 16px 16px}
+  .pb .cta.grown .release{min-height:56px;font-size:18px}
+  .pb .reel{padding:0}
+  .pb .rhead{padding:0 16px;margin-bottom:10px}
+  .pb .rhead .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .pb .screen{aspect-ratio:4/5;border-radius:0}
+  .pb .hit{border-radius:0}
+  .pb .segs{left:14px;right:14px;top:12px;gap:4px}
+  .pb .cap{left:20px;right:20px;bottom:24px;gap:8px}
+  .pb .cap h2{font-size:50px}
+  .pb .cap .btn{min-height:48px}
+  .pb .arw{display:none}
+  .pb .snd{top:24px;bottom:auto;right:8px;background:transparent;backdrop-filter:none}
+  .pb .strip{margin-top:0;padding:22px 0}
+  .pb .frames{padding:4px 16px}
+  .pb .fr,.pb .frames.few .fr{flex:0 0 136px;min-width:0}
+  .pb .rest{padding:36px 12px 28px}
+  .pb .rest .lbl{margin-left:4px}
+  .pb .rgrid{grid-template-columns:1fr 1fr;gap:24px 10px}
+  .mini strong{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="mk-bar">
+  <b>포털 B · 예고편 상영 Pre-show</b>
+  <span>본편 전 예고편 시간처럼, 큰 스크린에 방금 개봉한 영화의 예고편이 한 편씩(무음) 걸린다.</span>
+  <span class="sp"></span>
+  <button class="mk-btn" type="button" data-rm-toggle aria-pressed="false">움직임 줄이기 미리 보기</button>
+  <a href="index.html">포털 시안 목록</a><a href="portal-a.html">A안</a><a href="portal-c.html">C안</a>
+</div>
+
+<!-- ① 메인 -->
+<section data-screen="s1" id="s1">
+  <div class="mk-head"><b>① 메인</b>
+    <span class="grp"><span>상태</span><button class="mk-btn" type="button" data-set-state="early">초기 · 6편 3곳</button><button class="mk-btn" type="button" data-set-state="grown">성장 후 · 60편 30곳</button></span>
+    <span>스크린은 7초마다 다음 편(마우스를 올리면 멈춤) · ← → 키·화살표·필름 띠·스와이프 · 스크린이나 Enter를 누르면 그 영화관으로</span>
+  </div>
+  <div class="pb" id="home"></div>
+</section>
+<div class="mk-m">
+  <figure><figcaption>① 모바일 390 · 초기 — 좌우로 밀어 다음 편</figcaption><iframe data-src="?only=s1" width="390" height="844" loading="lazy" title="① 모바일 초기"></iframe></figure>
+  <figure><figcaption>① 모바일 390 · 성장 후</figcaption><iframe data-src="?only=s1&state=grown" width="390" height="844" loading="lazy" title="① 모바일 성장 후"></iframe></figure>
+</div>
+
+<!-- ② 영화관 안 영화 페이지 -->
+<section data-screen="s2" id="s2">
+  <div class="mk-head"><b>② 스크린을 누른 뒤 · 영화관(스킨) 안 영화 페이지</b>
+    <span class="grp"><span>영화관</span><button class="mk-btn" type="button" data-set-film="arch">MereCinema · 스킨 A 로비</button><button class="mk-btn" type="button" data-set-film="salt">Studio Haneul · 스킨 B</button><button class="mk-btn" type="button" data-set-film="moon">Lumen Lab · 스킨 C</button></span>
+    <span>세 포털 시안 공통 화면</span>
+  </div>
+  <div id="film-static"></div>
+</section>
+<div class="mk-m">
+  <figure><figcaption>② 모바일 390 · 스킨 A</figcaption><iframe data-src="?only=s2&film=arch" width="390" height="844" loading="lazy" title="② 모바일 스킨 A"></iframe></figure>
+  <figure><figcaption>② 모바일 390 · 스킨 B</figcaption><iframe data-src="?only=s2&film=salt" width="390" height="844" loading="lazy" title="② 모바일 스킨 B"></iframe></figure>
+  <figure><figcaption>② 모바일 390 · 스킨 C</figcaption><iframe data-src="?only=s2&film=moon" width="390" height="844" loading="lazy" title="② 모바일 스킨 C"></iframe></figure>
+</div>
+
+<!-- ③ 창작자 첫 화면 -->
+<section data-screen="s3" id="s3">
+  <div class="mk-head"><b>③ Release your films를 누른 뒤 · 영화관 만들기 1단계</b><span>세 포털 시안 공통 화면</span></div>
+  <div id="make-static"></div>
+</section>
+<div class="mk-m">
+  <figure><figcaption>③ 모바일 390</figcaption><iframe data-src="?only=s3" width="390" height="844" loading="lazy" title="③ 모바일"></iframe></figure>
+</div>
+
+<section class="mk-memo" aria-label="시안 메모">
+  <div>
+    <div><h3>B안 장치</h3><ul>
+      <li>스크린 하나 = 극장 본편 전 예고편 시간. 영화가 6편뿐이어도 늘 한 편이 화면 가득</li>
+      <li>스크린 위 막대 = 편수와 순서(스토리처럼), 아래 필름 띠 = 바로 고르기. 지금 편은 밝게 + 아쿠아 점</li>
+      <li>스크린 빛이 그 영화 색으로 바닥에 번짐(그림자 색 전환 1.2초)</li>
+      <li>소리 자동 재생 없음. 소리 단추를 눌렀을 때만</li></ul></div>
+    <div><h3>초기 ↔ 성장 후</h3><ul>
+      <li>초기: 스크린에 6편 전부, 필름 띠 6칸, 아래 격자 없음</li>
+      <li>성장 후: 간판이 낮아지고, 스크린에는 고른 정렬 앞 8편, 나머지 52편은 5열(모바일 2열) 격자</li>
+      <li>모바일 스크린은 4:5(세로 화면에서 크게). 실제 예고편은 가운데를 잘라 채우거나 스틸로 대신(Programmy 참고: 데이터 절약 모드)</li></ul></div>
+    <div><h3>움직임 줄이기</h3><ul>
+      <li>자동 넘김·다가가기·자막 올라옴 없음. 넘김은 화살표·필름 띠·키보드로만</li>
+      <li>마우스를 올리거나 키보드 초점이 스크린 안에 있으면 자동 넘김 멈춤</li></ul></div>
+  </div>
+</section>
+
+<script src="common.js"></script>
+<script>
+(()=>{
+const {ic,films,styleOf,rt,av,meta,runtime,head,tabs,FOOT,rm}=PORTAL;
+const mini=f=>`<a class="mini" href="#" data-film="${f.id}"><span class="th" data-fly><span class="still" style="${styleOf(f)}"></span></span>
+  <span><strong>${f.t}</strong><span class="cn">${av(f.cin)}${f.cin.name}</span><span class="mt">${f.y} · ${runtime(f.rt)} · ${rt(f.r)}</span></span></a>`;
+const cap=f=>`<span class="cin">${av(f.cin)}${f.cin.name}</span><h2>${f.t}</h2><span class="mt">${meta(f)} · ${rt(f.r)} · ${f.date}</span><button class="btn" type="button" data-enter>Enter ${ic('i-arrow')}</button>`;
+PORTAL.init({home(el,state,order){
+  const L=films(state,order),g=state==='grown',R=g?L.slice(0,8):L,rest=g?L.slice(8):[];
+  el.innerHTML=`${head()}
+  <section class="cta ${state}"><button class="release" type="button" data-release>Release your films ${ic('i-arrow')}</button></section>
+  <section class="reel" aria-roledescription="carousel" aria-label="Trailers">
+    <div class="rhead">${g?tabs(order):'<h2 class="lbl">Just released</h2>'}</div>
+    <div class="screen">
+      ${R.map(f=>`<div class="slide"><span class="still" style="${styleOf(f)}"></span></div>`).join('')}
+      <div class="shade"></div>
+      <a class="hit" href="#" data-film="${R[0].id}"><span class="vh"></span></a>
+      <div class="segs" aria-hidden="true">${R.map(()=>'<i><b></b></i>').join('')}</div>
+      <div class="cap"></div>
+      <button class="arw prev" type="button" aria-label="Previous">${ic('i-prev')}</button>
+      <button class="arw next" type="button" aria-label="Next">${ic('i-next')}</button>
+      <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound">${ic('i-mute')}</button>
+    </div>
+  </section>
+  <div class="strip"><div class="frames${R.length<=6?' few':''}" role="group" aria-label="Choose a trailer">
+    ${R.map((f,i)=>`<button class="fr" type="button" data-i="${i}"><span class="still" style="${styleOf(f)}"></span><span class="t">${f.t}</span></button>`).join('')}
+  </div></div>
+  ${g?`<section class="rest" aria-labelledby="rh"><h2 class="lbl" id="rh">More films</h2><div class="rgrid">${rest.map(mini).join('')}</div></section>`:''}
+  ${FOOT}`;
+
+  const scr=el.querySelector('.screen'),slides=[...scr.querySelectorAll('.slide')],segs=[...scr.querySelectorAll('.segs i')],
+        frs=[...el.querySelectorAll('.fr')],hit=scr.querySelector('.hit'),capEl=scr.querySelector('.cap');
+  let cur=-1;
+  const go=i=>{i=(i+R.length)%R.length;if(i===cur)return;cur=i;const f=R[i];
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    segs.forEach((s,k)=>{s.classList.remove('on');s.classList.toggle('done',k<i);});
+    void scr.offsetWidth;segs[i].classList.add('on');
+    frs.forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    hit.dataset.film=f.id;hit.querySelector('.vh').textContent=f.t+' — '+f.cin.name;
+    capEl.innerHTML=cap(f);
+    scr.style.setProperty('--glow',`color-mix(in srgb, ${f.g[2]} 38%, transparent)`);
+    const fr=frs[i];if(fr&&!rm()){const box=fr.parentElement;box.scrollTo({left:fr.offsetLeft-box.clientWidth/2+fr.clientWidth/2,behavior:'smooth'});}
+  };
+  scr.querySelector('.segs').addEventListener('animationend',()=>go(cur+1));
+  scr.querySelector('.prev').addEventListener('click',e=>{e.stopPropagation();go(cur-1);});
+  scr.querySelector('.next').addEventListener('click',e=>{e.stopPropagation();go(cur+1);});
+  const snd=scr.querySelector('.snd');
+  snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',on);snd.innerHTML=ic(on?'i-vol':'i-mute');PORTAL.toast(on?'시안 — 예고편 소리 켬':'시안 — 소리 끔');});
+  capEl.addEventListener('click',e=>{if(e.target.closest('[data-enter]'))hit.click();});
+  frs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+  scr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();}});
+  let x0=null,swiped=false;
+  scr.addEventListener('pointerdown',e=>{x0=e.clientX;swiped=false;});
+  scr.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){swiped=true;go(cur+(dx<0?1:-1));}});
+  hit.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();swiped=false;}},true);
+  go(0);
+}});
+})();
+</script>
+</body>
+</html>
