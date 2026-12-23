@@ -59,6 +59,27 @@
 .pc .fin{display:grid;place-items:center;min-height:72vh;padding:40px 24px}
 .pc .fin .release{min-height:84px;padding:0 46px 0 52px;font-size:30px;box-shadow:0 16px 60px rgba(2,198,248,.26)}
 .pc .pfoot{position:relative}
+/* 개인 맞춤(로그인 관객만, 12-24): 이유 한 줄 + Not interested — 둘 다 늘 보임(마우스 올림에 기대지 않음) */
+.pc .ent{gap:2px;align-content:center}
+.pc .by{flex-wrap:wrap;justify-content:center}
+.pc .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px}
+.pc .why{font:500 13px/1.3 var(--f);color:var(--t3)}
+.ni{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--t3);font:600 13px/1 var(--f);cursor:pointer;transition:color .2s,background .2s}
+.ni:hover,.ni:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
+.ni svg{width:16px;height:16px}
+.pc .gone{display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;color:var(--t3);font-size:14px}
+.pc .ent.hid{min-height:0;padding:8px 24px}
+.pc .lines>li{display:grid;grid-template-columns:1fr 44px;align-items:center;gap:4px}
+.pc .lines>li.hid{grid-template-columns:1fr}
+.pc .lines>li[hidden]{display:none}
+.pc .cc small{display:block;margin-top:6px;font:500 12px/1.3 var(--f);letter-spacing:0;text-transform:none;color:var(--t3)}
+.pc .lines .ni{width:44px;padding:0;justify-content:center}
+.pc .more{display:flex;justify-content:center;padding:32px 0 0}
+/* 팔로우한 영화관 줄(로그인 + 팔로우 있을 때만) */
+.pc .frow{max-width:1240px;margin:0 auto;padding:56px 32px 24px}
+.pc .frow .lbl{margin-bottom:20px}
+.pc .frow-sc{display:grid;grid-auto-flow:column;grid-auto-columns:280px;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.pc .frow-sc>*{scroll-snap-align:start}
 /* Roll 단추: 화면 오른쪽 아래에 붙어 따라옴 */
 .pc .rollwrap{position:sticky;bottom:28px;z-index:6;height:0;display:flex;justify-content:flex-end;padding-right:28px}
 .pc .rollbtn{transform:translateY(-100%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:999px;background:rgba(6,10,20,.7);backdrop-filter:blur(8px);color:#fff;font:600 14px/1 var(--f);cursor:pointer;transition:background .2s}
@@ -84,6 +105,12 @@
   .pc .hrel{display:none;padding:0 16px;font-size:14px}
   .pc.past .hrel{display:inline-flex}
   .pc.past .phd .m-only,.pc.past .phd .btn-ghost{display:none}
+  .pc.past .phd .m-signin{display:inline-grid}
+  .pc .frow{padding:40px 16px 16px}
+  .pc .frow-sc{grid-auto-columns:72vw;gap:16px}
+  .pc .lines>li{grid-template-columns:1fr}
+  .pc .lines .ni{justify-self:center;width:auto;padding:0 12px}
+  .pc .lines .ni span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
 }
 </style>
 </head>
@@ -99,14 +126,16 @@
 <!-- ① 메인 -->
 <section data-screen="s1" id="s1">
   <div class="mk-head"><b>① 메인</b>
-    <span class="grp"><span>상태</span><button class="mk-btn" type="button" data-set-state="early">초기 · 6편 3곳</button><button class="mk-btn" type="button" data-set-state="grown">성장 후 · 60편 30곳</button></span>
-    <span>내려 보면 크레딧이 올라감 · 오른쪽 아래 Roll = 저절로 올라감 · 제목을 누르면 그 영화관으로</span>
+    <span class="grp"><span>편수</span><button class="mk-btn" type="button" data-set-state="n0">0</button><button class="mk-btn" type="button" data-set-state="n1">1</button><button class="mk-btn" type="button" data-set-state="early">6</button><button class="mk-btn" type="button" data-set-state="n30">30</button><button class="mk-btn" type="button" data-set-state="grown">60(성장 후)</button></span>
+    <span class="grp"><span>관객</span><button class="mk-btn" type="button" data-set-login="0">로그아웃 · 신작 순</button><button class="mk-btn" type="button" data-set-login="1">로그인 · 개인 맞춤</button></span>
+    <span>내려 보면 크레딧이 올라감 · Roll = 저절로 · 제목 = 그 영화관으로 · 로그인이면 이유 줄과 Not interested</span>
   </div>
   <div class="pc" id="home"></div>
 </section>
 <div class="mk-m">
-  <figure><figcaption>① 모바일 390 · 초기 — 내려 보기</figcaption><iframe data-src="?only=s1" width="390" height="844" loading="lazy" title="① 모바일 초기"></iframe></figure>
-  <figure><figcaption>① 모바일 390 · 성장 후</figcaption><iframe data-src="?only=s1&state=grown" width="390" height="844" loading="lazy" title="① 모바일 성장 후"></iframe></figure>
+  <figure><figcaption>① 모바일 390 · 6편 · 로그아웃</figcaption><iframe data-src="?only=s1" width="390" height="844" loading="lazy" title="① 모바일 6편 로그아웃"></iframe></figure>
+  <figure><figcaption>① 모바일 390 · 6편 · 로그인(개인 맞춤)</figcaption><iframe data-src="?only=s1&login=1" width="390" height="844" loading="lazy" title="① 모바일 6편 로그인"></iframe></figure>
+  <figure><figcaption>① 모바일 390 · 60편 · 로그인</figcaption><iframe data-src="?only=s1&state=grown&login=1" width="390" height="844" loading="lazy" title="① 모바일 성장 후 로그인"></iframe></figure>
 </div>
 
 <!-- ② 영화관 안 영화 페이지 -->
@@ -132,6 +161,15 @@
   <figure><figcaption>③ 모바일 390</figcaption><iframe data-src="?only=s3" width="390" height="844" loading="lazy" title="③ 모바일"></iframe></figure>
 </div>
 
+<!-- ④ 관심사 고르기(H7) — 12-24 개인 맞춤 피드 결정 -->
+<section data-screen="s4" id="s4">
+  <div class="mk-head"><b>④ 처음 로그인한 뒤 · 관심사 고르기(H7)</b><span>칩 하나 이상 고르면 Continue 켜짐 · Skip = 신작 순으로 시작 · 내 계정 Settings에서 다시 고침 · 칩 목록은 자리 표시</span></div>
+  <div id="ints-static"></div>
+</section>
+<div class="mk-m">
+  <figure><figcaption>④ 모바일 390</figcaption><iframe data-src="?only=s4" width="390" height="844" loading="lazy" title="④ 모바일"></iframe></figure>
+</div>
+
 <section class="mk-memo" aria-label="시안 메모">
   <div>
     <div><h3>C안 장치</h3><ul>
@@ -139,10 +177,17 @@
       <li>영화 한 편 = 크레딧 한 장: 영화관 이름(채널) → 큰 제목 → 연도·러닝타임·등급. 창작자 이름이 화면의 주인공</li>
       <li>화면 가운데 온 줄이 밝아지고 그 영화의 스틸이 뒤에 비침(크레딧 뒤에 마지막 장면이 깔리듯)</li>
       <li>마지막 장 = 다시 Release your films(크레딧 다음 줄은 당신의 영화). 스크롤하면 머리에 작은 Release 단추가 붙음</li></ul></div>
-    <div><h3>초기 ↔ 성장 후</h3><ul>
-      <li>초기: 6장이 한 화면에 하나씩. 크레딧은 원래 여백이 많아 편수가 적어도 비어 보이지 않음</li>
-      <li>성장 후: 정렬 Latest / Rising / Following, 앞 6편은 큰 장, 나머지 54편은 엔딩 크레딧 두 단 목록(줄 높이 56px)</li>
+    <div><h3>편수별 모양 (디자인 명세 3-3, 12-24)</h3><ul>
+      <li>0편: 오프닝 장 + 바닥만(마지막 장·Roll·아래 화살표 없음)</li>
+      <li>1~6편: 모두 큰 장. 7편부터: 앞 6편 큰 장(= 피드 첫 구역, 새 영화 최소 노출 자리) + 나머지 두 단 목록</li>
+      <li>31편부터: 목록은 24줄씩, More로 다음 24줄(바닥·마지막 장에 늘 닿게 끝없는 스크롤 안 씀)</li>
       <li>썸네일이 없어 스틸이 없는 영화도 똑같이 대접받음(자료 부담 가장 적음)</li></ul></div>
+    <div><h3>개인 맞춤 피드 (12-24 행복지기님 결정)</h3><ul>
+      <li>로그인: 순서 = 개인 맞춤 + 새 영화를 첫 구역에 섞음. 장마다 이유 한 줄과 Not interested(→ Hidden · Undo)</li>
+      <li>로그아웃: 개인 기록 없이 신작 순 + 새 영화 노출. 이유 줄·Not interested·탭 없음</li>
+      <li>7편 이상 + 로그인이면 탭 For you · Latest · Following(이름 자리 표시). Most viewed·Trending·조회수·판매 수 없음</li>
+      <li>팔로우한 영화관 줄: 목록 다음, 마지막 장 앞(로그인 + 팔로우 있을 때만, 영화 카드 부품)</li>
+      <li>④ 처음 로그인 뒤 관심사 고르기 1장(Skip 가능). 내 계정 Settings에서 같은 칩으로 다시 고침</li></ul></div>
     <div><h3>위험과 푸는 방법</h3><ul>
       <li>낯섦 → 한 장에 정보 셋뿐이고, 누를 수 있는 것은 제목 하나</li>
       <li>그림으로 고르기 어려움 → 가운데 온 줄·마우스 올린 줄·초점 받은 줄의 스틸이 화면 가득 뒤에 깔림</li>
@@ -154,23 +199,54 @@
 <script src="common.js"></script>
 <script>
 (()=>{
-const {ic,films,styleOf,rt,av,meta,head,tabs,FOOT,rm}=PORTAL;
-const ent=f=>`<li class="ent"><a href="#" data-film="${f.id}"><span class="pre">${av(f.cin)}${f.cin.name}</span><span class="ttl" data-fly>${f.t}</span><span class="by">${meta(f)} · ${rt(f.r)}</span></a></li>`;
-const line=f=>`<li><a class="cr" href="#" data-film="${f.id}"><span class="ct" data-fly>${f.t}</span><span class="cc">${f.cin.name}</span></a></li>`;
-PORTAL.init({home(el,state,order){
-  const L=films(state,order),g=state==='grown',big=g?L.slice(0,6):L,rest=g?L.slice(6):[];
+const {ic,films,styleOf,rt,av,meta,headV1,card,chipsOf,FOOT,rm}=PORTAL;
+/* 시안 가상 값: 이 관객이 팔로우한 영화관(개인 맞춤·팔로우 줄 확인용) */
+const FOL=new Set(['mere','g4','g11']);
+const BIG=6,PAGE=24;   /* 큰 장 = 피드 첫 구역(new_guarantee_slots 6), 두 단 목록은 24줄씩 More */
+/* 이유 한 줄(자리 표시 — 문구 확정은 마케티). 서버가 이유 코드를 주고 화면은 en.json reason.* 를 씀 */
+const why=f=>FOL.has(f.c)?'From a cinema you follow':f.off<=1?'New release':'Matches your interests';
+/* 개인 맞춤 순서(시안 흉내): 팔로우한 영화관 → 관심사 점수, 그 위에 새 영화를 첫 구역 짝수 칸에 섞음(최소 노출 보장) */
+const personal=L=>{const s=[...L].sort((a,b)=>(FOL.has(b.c)-FOL.has(a.c))||(a.score-b.score));
+  const nw=s.filter(f=>f.off<=1),old=s.filter(f=>f.off>1),out=[];
+  while(out.length<BIG&&(nw.length||old.length))out.push((out.length%2===1&&nw.length)?nw.shift():(old.shift()||nw.shift()));
+  return [...out,...nw,...old];};
+const ordered=(state,order)=>{const L=films(state,'latest');
+  if(order==='following')return L.filter(f=>FOL.has(f.c));
+  if(order==='foryou')return personal(L);
+  return L;};
+const niBtn=compact=>compact?`<button class="ni" type="button" data-ni>${ic('i-hide')}<span class="vh">Not interested</span></button>`:`<button class="ni" type="button" data-ni>Not interested</button>`;
+const ent=(f,login)=>`<li class="ent"><a href="#" data-film="${f.id}"><span class="pre">${av(f.cin)}${f.cin.name}</span><span class="ttl" data-fly>${f.t}</span><span class="by">${meta(f)} · ${rt(f.r)}${chipsOf(f)}</span></a>${login?`<div class="ctl"><span class="why">${why(f)}</span>${niBtn(false)}</div>`:''}</li>`;
+const line=(f,login,i)=>`<li${i>=PAGE?' hidden':''}><a class="cr" href="#" data-film="${f.id}"><span class="ct" data-fly>${f.t}</span><span class="cc">${f.cin.name} ${rt(f.r)}${login?`<small>${why(f)}</small>`:''}</span></a>${login?niBtn(true):''}</li>`;
+const TABS=[['foryou','For you'],['latest','Latest'],['following','Following']];   /* 탭 이름은 자리 표시(마케티). Most viewed·Trending·Rising 없음 */
+PORTAL.init({order0:login=>login?'foryou':'latest',home(el,state,order,login){
+  const L=ordered(state,order),n=films(state).length,big=L.slice(0,BIG),rest=L.slice(BIG);
+  const fol=login&&order!=='following'?films(state).filter(f=>FOL.has(f.c)).slice(0,12):[];
   const hrel=`<button class="release hrel" type="button" data-release tabindex="-1">Release your films</button>`;
   el.classList.remove('past');
   el.innerHTML=`<div class="bg" aria-hidden="true"><span class="still"></span><span class="still"></span><span class="veil"></span></div>
-  ${head('compact',hrel)}
-  <section class="open"><button class="release" type="button" data-release>Release your films ${ic('i-arrow')}</button><span class="cue" aria-hidden="true">${ic('i-down')}</span></section>
-  ${g?`<div class="tabsrow">${tabs(order)}</div>`:''}
-  <h2 class="vh">Films</h2>
-  <ol class="roll ${state}">${big.map(ent).join('')}</ol>
-  ${g?`<section class="crew" aria-label="More films"><ol class="lines">${rest.map(line).join('')}</ol></section>`:''}
-  <section class="fin"><button class="release" type="button" data-release>Release your films ${ic('i-arrow')}</button></section>
-  <div class="rollwrap"><button class="rollbtn" type="button" aria-pressed="false">${ic('i-play')}<span>Roll</span></button></div>
+  ${headV1('compact',hrel,login)}
+  <section class="open"><button class="release" type="button" data-release>Release your films ${ic('i-arrow')}</button>${n?`<span class="cue" aria-hidden="true">${ic('i-down')}</span>`:''}</section>
+  ${login&&n>BIG?`<div class="tabsrow"><div class="tabs" role="group" aria-label="Order">${TABS.map(([k,t])=>`<button type="button" data-order="${k}" aria-pressed="${order===k}">${t}</button>`).join('')}</div></div>`:''}
+  ${n?`<h2 class="vh">Films</h2><ol class="roll ${n>BIG?'grown':''}">${big.map(f=>ent(f,login)).join('')}</ol>`:''}
+  ${rest.length?`<section class="crew" aria-label="More films"><ol class="lines">${rest.map((f,i)=>line(f,login,i)).join('')}</ol>${rest.length>PAGE?'<div class="more"><button class="btn btn-ghost" type="button" data-more>More</button></div>':''}</section>`:''}
+  ${fol.length?`<section class="frow" aria-labelledby="frh"><h2 class="lbl" id="frh">Following</h2><div class="frow-sc">${fol.map(card).join('')}</div></section>`:''}
+  ${n?`<section class="fin"><button class="release" type="button" data-release>Release your films ${ic('i-arrow')}</button></section>
+  <div class="rollwrap"><button class="rollbtn" type="button" aria-pressed="false">${ic('i-play')}<span>Roll</span></button></div>`:''}
   ${FOOT}`;
+  /* Not interested → 그 장이 접히고 Hidden · Undo 한 줄. Undo면 되돌림 / More → 다음 24줄 */
+  const onClick=e=>{
+    const b=e.target.closest('[data-ni]');
+    if(b){const li=b.closest('li'),kids=[...li.childNodes];kids.forEach(k=>k.remove());li._k=kids;li.classList.add('hid');
+      li.insertAdjacentHTML('beforeend','<div class="gone"><span>Hidden</span><button class="btn btn-quiet btn-sm" type="button" data-undo>Undo</button></div>');
+      li.querySelector('[data-undo]').focus({preventScroll:true});return;}
+    const u=e.target.closest('[data-undo]');
+    if(u){const li=u.closest('li');li.textContent='';li._k.forEach(k=>li.appendChild(k));li.classList.remove('hid');const nb=li.querySelector('[data-ni]');if(nb)nb.focus({preventScroll:true});return;}
+    const m=e.target.closest('[data-more]');
+    if(m){const hs=[...el.querySelectorAll('.lines>li[hidden]')];hs.slice(0,PAGE).forEach(x=>x.hidden=false);
+      const first=hs[0]&&hs[0].querySelector('.cr');if(first)first.focus({preventScroll:true});if(hs.length<=PAGE)m.parentElement.remove();}
+  };
+  el.addEventListener('click',onClick);
+  if(!n)return ()=>el.removeEventListener('click',onClick);
 
   /* 뒤에 비치는 스틸(두 장 교차) */
   const layers=[...el.querySelectorAll('.bg .still')];let li=0,curId=null;
@@ -194,7 +270,7 @@ PORTAL.init({home(el,state,order){
   rb.addEventListener('click',()=>{if(raf){stop();return;}if(rm())return;last=0;acc=0;rb.setAttribute('aria-pressed','true');rb.innerHTML=ic('i-pause')+'<span>Roll</span>';raf=requestAnimationFrame(step);});
   const halt=e=>{if(e.target instanceof Node&&rb.contains(e.target))return;stop();};
   ['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,halt,{passive:true}));
-  return ()=>{io.disconnect();io2.disconnect();stop();['wheel','touchstart','keydown','pointerdown'].forEach(t=>removeEventListener(t,halt));};
+  return ()=>{io.disconnect();io2.disconnect();stop();el.removeEventListener('click',onClick);['wheel','touchstart','keydown','pointerdown'].forEach(t=>removeEventListener(t,halt));};
 }});
 })();
 </script>

@@ -4,7 +4,9 @@
    · 가상 자료: 초기(영화 6편·영화관 3곳) / 성장 후(영화 60편·영화관 30곳)
    · 영화 카드 → 영화관(스킨) 안 영화 페이지로 들어가는 연결 1단계
    · Release your films → 창작자 첫 화면(영화관 만들기 1단계)
-   각 시안은 PORTAL.init({home(el,state,order){… return cleanup}}) 하나만 넘긴다.
+   각 시안은 PORTAL.init({home(el,state,order,login){… return cleanup}, order0?}) 하나만 넘긴다.
+   12-24 디자인 명세 반영: 확정 머리 headV1, 편수 상태 n0·n1·early·n30·grown, 로그인 상태, 영화 카드 card(),
+   상태 칩 chipsOf(), H7 관심사 고르기 intsHTML(), 창작자 주소 자리 (portal)/@handle.
    ===================================================================== */
 (()=>{
 const SPRITE=`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -19,6 +21,7 @@ const SPRITE=`<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8L13 19V5L7.8 9.2H4z" fill="currentColor"/><path d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8L13 19V5L7.8 9.2H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 12s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 19.5l15-15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>`;
 document.body.insertAdjacentHTML('afterbegin',SPRITE);
@@ -72,8 +75,10 @@ const norm=f=>({...f,cin:CIN[f.c],date:new Date(2026,11,23-f.off).toLocaleDateSt
 const E=EARLY.map(norm),ALL=[...E,...GEN.map(norm)].sort((a,b)=>a.off-b.off);
 const FOLLOW=new Set(['mere','haneul','lumen','g4','g11']);
 const BY=Object.fromEntries(ALL.map(f=>[f.id,f]));
+/* 편수 상태: n0(0편) · n1(1편) · early(6편) · n30(30편) · grown(60편) — C안 명세의 편수별 모양 확인용(12-24) */
+const STATES=['n0','n1','early','n30','grown'];
 const films=(state='early',order='latest')=>{
-  let L=state==='grown'?[...ALL]:[...E];
+  let L=state==='grown'?[...ALL]:state==='n30'?ALL.slice(0,30):state==='n1'?E.slice(0,1):state==='n0'?[]:[...E];
   if(order==='rising')L.sort((a,b)=>a.score-b.score);
   if(order==='following')L=L.filter(f=>FOLLOW.has(f.c));
   return L;
@@ -89,16 +94,40 @@ const av=c=>`<span class="av" style="--c1:${c.c[0]};--c2:${c.c[1]}" aria-hidden=
 const runtime=m=>m>=60?`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`:`${m}m`;
 const meta=f=>`${f.y} · ${runtime(f.rt)}`;
 const FOOT=`<footer class="pfoot"><nav aria-label="Legal"><a href="#" data-toast="시안 — 약관">Terms</a><a href="#" data-toast="시안 — 처리방침"><b>Privacy</b></a><a href="#" data-toast="시안 — 환불 규정">Refunds</a><a href="#" data-toast="시안 — FAQ">FAQ</a></nav><p>(Business information — same items as the SCENAVERSE footer)</p></footer>`;
+/* 포털 이름은 미정(공개 전 마케티 후보로 — STATUS #9). comemc.net = 맑은시네마 영화관이므로 시안 글자는 자리 표시 NAME */
+const NAME='PORTAL';
+/* 확정 머리(디자인 명세 4-1, v1): 로고 자리 · Following · My tickets · (창작자) Studio · Sign in / 계정. 검색은 1차 제외라 없음 */
+const headV1=(cls='',extra='',login=false)=>`<header class="phd v1 ${cls}">
+  <a class="wm" href="#" data-toast="시안 — 포털 첫 화면">${NAME}</a>
+  <div class="phd-end">${extra}<nav class="pnav" aria-label="Main"><a href="#" data-toast="시안 — 내 계정 Following 탭(H2)">Following</a><a href="#" data-toast="시안 — 내 계정 My tickets 탭(H2)">My tickets</a>${login?'<a href="#" data-toast="시안 — 스튜디오(창작자 계정에만 보임)">Studio</a>':''}</nav>${login
+    ?`<button class="icon-btn" type="button" aria-label="Account" data-toast="시안 — 계정 메뉴(My · Studio · Sign out)">${ic('i-user')}</button>`
+    :`<a class="btn btn-ghost btn-sm" href="#" data-toast="시안 — 로그인(H3)">Sign in</a><button class="icon-btn m-signin" type="button" aria-label="Sign in" data-toast="시안 — 로그인(H3)">${ic('i-user')}</button>`}</div>
+</header>`;
 const head=(cls='',extra='')=>`<header class="phd ${cls}">
-  <a class="wm" href="#" data-toast="시안 — 포털 첫 화면">COMEMC</a>
+  <a class="wm" href="#" data-toast="시안 — 포털 첫 화면">${NAME}</a>
   <form class="search" role="search">${ic('i-search')}<input type="search" aria-label="Search" placeholder="Search films and cinemas"></form>
   <div class="phd-end">${extra}<button class="icon-btn m-only" type="button" aria-label="Search" data-toast="시안 — 검색">${ic('i-search')}</button><a class="btn btn-ghost btn-sm" href="#" data-toast="시안 — 로그인">Sign in</a></div>
 </header>`;
 document.addEventListener('submit',e=>{if(e.target.matches('.search')){e.preventDefault();toast('시안 — 검색 결과');}});
+/* 상태 칩(Free · New · Live · GV) — 장 위 상태 값. 색은 점으로만(강조선 없음) */
+const GV_AT=new Date(2026,11,30,21,0).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+const chipsOf=f=>{const c=[];if(f.off<=1)c.push('<span class="sc new">New</span>');if(f.id==='moon')c.push(`<span class="sc gv">GV ${GV_AT}</span>`);if(f.id==='ferry')c.push('<span class="sc live">Live</span>');if(f.id==='salt'||f.id==='han'||f.id==='f3')c.push('<span class="sc">Free</span>');return c.join('');};
+/* 영화 카드 부품(partial film-card 자리) — 팔로우 줄·내 계정·스튜디오가 같이 씀 */
+const card=f=>`<a class="fcard" href="#" data-film="${f.id}"><span class="still" style="${styleOf(f)}" data-fly><span class="fc-chips">${chipsOf(f)}</span></span><span class="fc-cin">${av(f.cin)}<span>${f.cin.name}</span></span><span class="fc-t">${f.t}</span><span class="fc-m">${meta(f)} ${rt(f.r)}</span></a>`;
+/* H7 관심사 고르기(처음 로그인 뒤 1장, 건너뛰기 가능) — 칩 목록은 자리 표시(목록 확정은 플래니·마케티) */
+const INTS={Genre:['Drama','Comedy','Documentary','Animation','Thriller','Horror','Sci-fi','Romance','Experimental','Music'],Mood:['Quiet','Dark','Funny','Tense','Hopeful','Strange'],Language:['English','Korean','Japanese','French','Spanish','No dialogue']};
+const intsHTML=()=>`<div class="ints"><div class="ints-top"><span class="wm">${NAME}</span></div>
+  <form class="ints-in" novalidate><h1>Your interests</h1>
+  ${Object.entries(INTS).map(([g,L])=>`<fieldset class="chipset"><legend>${g}</legend><div>${L.map(x=>`<button type="button" class="chipt" aria-pressed="false">${x}</button>`).join('')}</div></fieldset>`).join('')}
+  <div class="ibar"><button type="button" class="btn btn-quiet" data-toast="시안 — 건너뜀: 신작 순 + 새 영화 노출로 시작">Skip</button><button type="submit" class="btn btn-aqua" disabled>Continue</button></div>
+  </form></div>`;
+const bindInts=el=>{const go=el.querySelector('[type=submit]');
+  el.querySelectorAll('.chipt').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');go.disabled=!el.querySelector('.chipt[aria-pressed="true"]');}));
+  el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();toast('시안 — 저장 → 원래 가려던 화면으로');});};
 const tabs=(order,withFollow=true)=>`<div class="tabs" role="group" aria-label="Sort">${[['latest','Latest'],['rising','Rising'],...(withFollow?[['following','Following']]:[])].map(([k,n])=>`<button type="button" data-order="${k}" aria-pressed="${order===k}">${n}</button>`).join('')}</div>`;
 
 /* ===== 영화관(스킨) 안 영화 페이지 ===== */
-const pbar=f=>`<div class="pbar"><button class="icon-btn" type="button" data-close aria-label="Back">${ic('i-back')}</button><span class="wm">COMEMC</span><span class="sep" aria-hidden="true">/</span><span class="cin">${av(f.cin)}<span>${f.cin.name}</span></span><button class="btn btn-ghost btn-sm follow" type="button" data-follow aria-pressed="false">Follow</button></div>`;
+const pbar=f=>`<div class="pbar"><button class="icon-btn" type="button" data-close aria-label="Back">${ic('i-back')}</button><span class="wm">${NAME}</span><span class="sep" aria-hidden="true">/</span><span class="cin">${av(f.cin)}<span>${f.cin.name}</span></span><button class="btn btn-ghost btn-sm follow" type="button" data-follow aria-pressed="false">Follow</button></div>`;
 const price=`<span class="price">(price)<small>(viewing period)</small></span>`;
 const filmPage=f=>{const st=styleOf(f),c=f.cin;
   if(c.skin==='b')return `<div class="sk-b"><div class="hero"><span class="still" style="${st}"></span></div><div class="in">
@@ -118,12 +147,12 @@ const filmPage=f=>{const st=styleOf(f),c=f.cin;
 
 /* ===== 창작자 첫 화면 ===== */
 const makeHTML=()=>`<div class="make">
-  <div class="make-top"><span class="wm">COMEMC</span><ol class="steps" aria-label="Steps"><li aria-current="step"><i></i>Cinema</li><li><i></i>Film</li><li><i></i>Release</li></ol><button class="icon-btn x" type="button" data-close aria-label="Close">${ic('i-close')}</button></div>
+  <div class="make-top"><span class="wm">${NAME}</span><ol class="steps" aria-label="Steps"><li aria-current="step"><i></i>Cinema</li><li><i></i>Film</li><li><i></i>Release</li></ol><button class="icon-btn x" type="button" data-close aria-label="Close">${ic('i-close')}</button></div>
   <div class="make-lay">
     <form class="mform" novalidate>
       <h1>Your cinema</h1>
       <label class="fld"><span>Cinema name</span><input name="nm" maxlength="40" autocomplete="organization" placeholder="Northlight Pictures"></label>
-      <label class="fld"><span>Address</span><span class="addr"><b>comemc.net/</b><input name="slug" maxlength="30" placeholder="northlight" autocapitalize="off" spellcheck="false"></span></label>
+      <label class="fld"><span>Address</span><span class="addr"><b>(portal)/@</b><input name="slug" maxlength="30" placeholder="northlight" autocapitalize="off" spellcheck="false"></span></label>
       <fieldset class="skins"><legend>Skin</legend><div class="opts">
         ${[['a','Lobby'],['b','Showtimes'],['c','House Lights']].map(([k,n],i)=>`<label><input type="radio" name="skin" value="${k}"${i?'':' checked'}><span class="sth ${k}" aria-hidden="true"></span><span class="nm">${n}</span></label>`).join('')}
       </div></fieldset>
@@ -139,7 +168,7 @@ const makeHTML=()=>`<div class="make">
 const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').slice(0,30);
 const bindMake=el=>{const nm=el.querySelector('[name=nm]'),sl=el.querySelector('[name=slug]'),pv=el.querySelector('.mprev');let touched=false;
   const up=()=>{const v=nm.value.trim();el.querySelectorAll('[data-pv]').forEach(n=>{n.textContent=v||'Your cinema';n.style.opacity=v?1:.42;});
-    if(!touched)sl.value=slugify(v);el.querySelector('[data-url]').textContent='comemc.net/'+(sl.value||'…');};
+    if(!touched)sl.value=slugify(v);el.querySelector('[data-url]').textContent='(portal)/@'+(sl.value||'…');};
   nm.addEventListener('input',up);sl.addEventListener('input',()=>{touched=true;up();});
   el.querySelectorAll('[name=skin]').forEach(r=>r.addEventListener('change',()=>{pv.dataset.skin=r.value;}));
   el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();toast('시안 — 다음 단계: 2 Film(영화 올리기)');});
@@ -180,11 +209,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv();});
 
 /* ===== 시작 ===== */
 const init=opts=>{
-  let state=P.get('state')==='grown'?'grown':'early',order='latest',clean=null;
+  /* order0(login): 시안이 기본 순서를 정함(C: 로그인 = 개인 맞춤 foryou, 로그아웃 = latest). 없으면 latest */
+  const o0=()=>opts.order0?opts.order0(login):'latest';
+  let state=STATES.includes(P.get('state'))?P.get('state'):'early',login=P.get('login')==='1',order,clean=null;order=o0();
   const home=document.getElementById('home');
-  const render=()=>{if(!home)return;if(clean)clean();clean=opts.home(home,state,order)||null;};
+  const render=()=>{if(!home)return;if(clean)clean();clean=opts.home(home,state,order,login)||null;};
   const sb=[...document.querySelectorAll('[data-set-state]')];
-  sb.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.setState===state);b.addEventListener('click',()=>{state=b.dataset.setState;order='latest';press(sb,b);render();});});
+  sb.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.setState===state);b.addEventListener('click',()=>{state=b.dataset.setState;order=o0();press(sb,b);render();});});
+  const lb=[...document.querySelectorAll('[data-set-login]')];
+  lb.forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.setLogin==='1')===login);b.addEventListener('click',()=>{login=b.dataset.setLogin==='1';order=o0();press(lb,b);render();});});
   if(home)home.addEventListener('click',e=>{const o=e.target.closest('[data-order]');if(!o)return;order=o.dataset.order;render();
     const t=home.querySelector(`[data-order="${order}"]`);if(t)t.focus({preventScroll:true});});
   document.addEventListener('mk-rm',render);
@@ -196,7 +229,9 @@ const init=opts=>{
     fb.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.setFilm===first);b.addEventListener('click',()=>{put(b.dataset.setFilm);press(fb,b);});});}
   const ms=document.getElementById('make-static');
   if(ms){ms.innerHTML=makeHTML();bindMake(ms);}
+  const is=document.getElementById('ints-static');
+  if(is){is.innerHTML=intsHTML();bindInts(is);}
 };
 
-window.PORTAL={P,rm,toast,ic,films,cinemas,byId:id=>BY[id],styleOf,rt,av,runtime,meta,head,tabs,FOOT,init};
+window.PORTAL={P,rm,toast,ic,films,cinemas,byId:id=>BY[id],styleOf,rt,av,runtime,meta,head,headV1,tabs,card,chipsOf,FOOT,init};
 })();
