@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 고르기 — 맑은시네마 온라인 상영관</title>
+<style>
+:root{--navy:#0B1425;--navy2:#111C31;--aqua:#02C6F8;--t2:rgba(255,255,255,.76);--t3:rgba(255,255,255,.6);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--navy);color:#fff;font:400 16px/1.6 -apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:48px 40px 80px}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header img{width:132px;height:auto}
+header span{color:var(--t3);font-size:14px}
+h1{margin:40px 0 6px;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.lead{margin:0;color:var(--t2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.card{display:flex;flex-direction:column;background:var(--navy2);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .25s,background .25s}
+.card:hover{transform:translateY(-4px);background:#16233D}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
+.body{padding:22px 22px 24px;display:grid;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--t2)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.card h2{margin:0;font-size:22px;font-weight:800}
+.card h2 small{font-size:14px;font-weight:500;color:var(--t3);margin-left:6px}
+.card p{margin:0;color:var(--t2);font-size:15px}
+.go{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:var(--aqua);color:var(--navy);font-weight:800;font-size:15px}
+.rec{background:rgba(2,198,248,.12)}
+.rec .go{background:var(--aqua)}
+.badge{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:5px 10px;border-radius:999px;background:var(--aqua);color:var(--navy);font-size:12px;font-weight:800}
+
+/* 미니 그림 */
+.ta{background:radial-gradient(70% 60% at 50% 0,rgba(2,198,248,.14),transparent 70%),#0B1425;display:flex;align-items:center;justify-content:center;gap:6%}
+.ta i{width:20%;aspect-ratio:1000/1360;background:linear-gradient(168deg,var(--a),var(--b));box-shadow:0 0 0 6px #0E182C,0 14px 30px rgba(0,0,0,.6)}
+.ta b{position:absolute;top:10%;left:0;right:0;text-align:center;font:800 18px/1 'Arial Narrow',sans-serif;letter-spacing:.12em;text-shadow:0 0 10px rgba(2,198,248,.8)}
+.tb{background:linear-gradient(90deg,rgba(6,11,22,.95) 40%,rgba(6,11,22,.4)),linear-gradient(180deg,#7d4f45,#2a1c20);padding:9% 9%;display:grid;align-content:center;gap:9%}
+.tb i{display:block;height:9px;border-radius:2px;background:#F2EEE6;opacity:.5}
+.tb i:first-child{opacity:1;width:70%}.tb i:nth-child(2){width:52%}.tb i:nth-child(3){width:62%}.tb i:nth-child(4){width:44%}
+.tc{background:radial-gradient(60% 50% at 50% 38%,rgba(163,180,163,.28),transparent 70%),#020409}
+.tc .s{position:absolute;left:22%;right:22%;top:14%;aspect-ratio:16/9;background:linear-gradient(180deg,#0c1a18,#38544c 70%,#0c1a18);box-shadow:0 0 40px rgba(163,180,163,.35)}
+.tc .r{position:absolute;left:-4%;right:-4%;height:24%;bottom:0;background:radial-gradient(ellipse 42% 64% at 50% 64%,#03050A 99%,transparent) 0 0/34px 50% repeat-x,radial-gradient(ellipse 42% 64% at 50% 64%,#010203 99%,transparent) 17px 100%/46px 60% repeat-x}
+.tc .d{position:absolute;left:50%;top:5%;transform:translateX(-50%);display:flex;gap:6px}
+.tc .d i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.3)}
+.tc .d i:first-child{background:var(--aqua);box-shadow:0 0 6px var(--aqua)}
+/* D안: 왼쪽 로비(A) → 가운데 상영관 문 → 오른쪽 객석(C) */
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .thumb{flex:0 0 48%;aspect-ratio:16/8}
+.card.wide .body{align-content:center;padding:28px 32px}
+.td{display:flex;background:#020409}
+.td .lob{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:9%;padding-top:8%;background:radial-gradient(80% 60% at 50% 0,rgba(2,198,248,.16),transparent 70%),#0B1425}
+.td .lob b{position:absolute;top:12%;left:0;right:0;text-align:center;font:800 15px/1 'Arial Narrow',sans-serif;letter-spacing:.12em;text-shadow:0 0 10px rgba(2,198,248,.8)}
+.td .lob i{width:24%;aspect-ratio:1000/1360;background:linear-gradient(168deg,var(--a),var(--b));box-shadow:0 12px 26px rgba(0,0,0,.6)}
+.td .dr{position:relative;flex:0 0 13%;display:flex;align-items:flex-end;justify-content:center;background:#0B1425}
+.td .dr span{display:flex;width:100%;height:74%;padding:6px 6px 0;background:#0E182C;border-radius:4px 4px 0 0}
+.td .dr span i{flex:1;background:linear-gradient(90deg,#17243F,#203154)}
+.td .dr span i+i{background:linear-gradient(270deg,#17243F,#203154);transform:perspective(200px) rotateY(-50deg);transform-origin:100% 50%;opacity:.7}
+.td .hl{position:relative;flex:1.2;background:radial-gradient(60% 50% at 50% 38%,rgba(163,180,163,.26),transparent 70%),#020409}
+.td .hl .s{position:absolute;left:14%;right:14%;top:18%;aspect-ratio:16/9;background:linear-gradient(180deg,#0c1a18,#38544c 70%,#0c1a18);box-shadow:0 0 40px rgba(163,180,163,.35)}
+.td .hl .r{position:absolute;left:-4%;right:-4%;height:26%;bottom:0;background:radial-gradient(ellipse 42% 64% at 50% 64%,#03050A 99%,transparent) 0 0/30px 50% repeat-x,radial-gradient(ellipse 42% 64% at 50% 64%,#010203 99%,transparent) 15px 100%/40px 60% repeat-x}
+.td .hl .w{position:absolute;top:30%;width:5px;height:9px;border-radius:3px 3px 2px 2px;background:#FFE2BC;box-shadow:0 0 10px 3px rgba(255,214,160,.4)}
+
+table{width:100%;border-collapse:separate;border-spacing:0 4px;margin-top:44px;font-size:14.5px}
+caption{text-align:left;font-weight:800;font-size:18px;margin-bottom:10px}
+th,td{padding:12px 16px;text-align:left;vertical-align:top}
+thead th{color:var(--t3);font-weight:600;font-size:13px}
+tbody tr{background:var(--navy2)}
+tbody th{color:var(--t2);font-weight:600;white-space:nowrap}
+tbody td:nth-child(4){background:rgba(2,198,248,.08)}
+.note{margin-top:24px;color:var(--t3);font-size:13.5px}
+
+@media (max-width:899px){
+  .wrap{padding:28px 16px 56px}
+  h1{font-size:24px;margin-top:28px}
+  .cards{grid-template-columns:1fr;gap:18px}
+  .card.wide{flex-direction:column}
+  .card.wide .thumb{flex:none;aspect-ratio:16/10}
+  .card.wide .body{padding:22px 22px 24px}
+  .tablewrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
+  table{min-width:820px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="assets/mc_logo_white.png" alt="맑은시네마" width="1200" height="300"><span>온라인 상영관 시안 · 2026-12-23 · Designy</span></header>
+  <h1>시안 중 하나를 골라 주세요</h1>
+  <p class="lead">세 안 모두 「영화관에 온 느낌」이 기준이고, C안이 가장 강합니다. 각 시안은 ① 상영 중 ② 영화 상세 ③ 관람권 구매 ④ 상영 순서로 이어지고, 화면마다 아래에 모바일(390) 모양이 함께 있습니다.</p>
+
+  <div class="cards">
+    <a class="card" href="online-cinema-a.html">
+      <div class="thumb ta" aria-hidden="true"><b>NOW SHOWING</b><i style="--a:#2a1c20;--b:#d6ab84"></i><i style="--a:#0c1a18;--b:#a3b4a3"></i><i style="--a:#0b1425;--b:#6b8bb0"></i></div>
+      <div class="body">
+        <span class="tag">A안</span>
+        <h2>로비<small>The Lobby</small></h2>
+        <p>극장 로비에 들어서면 벽에 지금 상영작 포스터가 크게 걸려 있다.</p>
+        <span class="go">A안 보기</span>
+      </div>
+    </a>
+    <a class="card" href="online-cinema-b.html">
+      <div class="thumb tb" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="body">
+        <span class="tag">B안</span>
+        <h2>상영 시간표<small>Now Showing</small></h2>
+        <p>포스터 대신 극장 전광판과 종이 인쇄물. 활자로 고르고, 티켓을 발권받는다.</p>
+        <span class="go">B안 보기</span>
+      </div>
+    </a>
+    <a class="card rec" href="online-cinema-c.html">
+      <div class="thumb tc" aria-hidden="true"><span class="d"><i></i><i></i><i></i><i></i><i></i></span><span class="s"></span><span class="r"></span></div>
+      <div class="body">
+        <span class="badge">Designy 추천</span>
+        <span class="tag">C안 · 파격안</span>
+        <h2>암전<small>House Lights Down</small></h2>
+        <p>목록이 없다. 들어오는 순간 불 꺼진 객석이고, 관 하나에 영화 한 편이 걸려 있다.</p>
+        <span class="go">C안 보기</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="tablewrap">
+  <table>
+    <caption>시안 비교</caption>
+    <thead><tr><th></th><th>A 로비</th><th>B 상영 시간표</th><th>C 암전</th></tr></thead>
+    <tbody>
+      <tr><th>첫 화면</th><td>조명 아래 큰 포스터 액자 벽</td><td>큰 활자 전광판, 가리키면 배경이 스틸로</td><td>객석에서 본 스크린 하나, 관 번호와 점</td></tr>
+      <tr><th>영화 고르기</th><td>한눈에 보고 누름</td><td>줄을 가리키고 누름</td><td>옆 관으로 걸어가며 마주함</td></tr>
+      <tr><th>관람권</th><td>매표소 창구에서 나오는 흰 티켓</td><td>발권기 종이 티켓 + 검표 도장</td><td>객석 아래에서 올라오는 세로 티켓, 절취선 뜯김</td></tr>
+      <tr><th>재생 들어가기</th><td>상영관 문이 열리고 어두워짐</td><td>티켓 반쪽이 뜯기고 막이 걷힘</td><td>암전 → 스크린이 화면 전체로, 멈추면 조명 반</td></tr>
+      <tr><th>영화관 느낌</th><td>중</td><td>중상</td><td>최상</td></tr>
+      <tr><th>처음 온 관객의 쉬움</th><td>높음</td><td>중</td><td>낮음 (관 번호·점·화살표·손에 든 티켓으로 보완)</td></tr>
+      <tr><th>필요한 자료</th><td>포스터 필수</td><td>스틸 위주, 가장 적음</td><td>가로 스틸 필수(포스터 없어도 됨)</td></tr>
+      <tr><th>만들기 난도</th><td>하</td><td>중</td><td>상 (한 공간의 상태 전환)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">추천 이유(C안): 상영작이 10편 이내라는 점을 가장 잘 살립니다. 한 번에 한 편과 마주하고, 재생·일시정지가 곧 극장 조명이 되어 다른 OTT와 확실히 다릅니다. 만드는 속도가 가장 중요하면 A안이 안전합니다.</p>
+</div>
+</body>
+</html>
