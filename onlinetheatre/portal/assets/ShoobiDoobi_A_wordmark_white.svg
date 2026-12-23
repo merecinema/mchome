@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="475" height="70" viewBox="-2 5 475 70" role="img" aria-label="Shoobi Doobi">
+<title>Shoobi Doobi</title>
+
+<g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(0 2)"><path d="M23.43 36.86A11 8 0 1 0 15 50A11 8 0 1 1 6.57 63.14"/></g>
+  <g transform="translate(39 -2)"><path d="M4 14V66M4 50A16 16 0 0 1 36 50V66"/></g>
+  <g transform="translate(88 -6)"><circle cx="20" cy="50" r="16"/></g>
+  <g transform="translate(136 -8)"><circle cx="20" cy="50" r="16"/></g>
+  <g transform="translate(185 -3)"><g><path d="M4 14V66"/><circle cx="20" cy="50" r="16"/></g></g>
+  <g transform="translate(234 3)"><path d="M4 34V66"/></g>
+  <g transform="translate(268 1)"><g><path d="M36 14V66"/><circle cx="20" cy="50" r="16"/></g></g>
+  <g transform="translate(317 -5)"><circle cx="20" cy="50" r="16"/></g>
+  <g transform="translate(365 -8)"><circle cx="20" cy="50" r="16"/></g>
+  <g transform="translate(414 -3)"><g><path d="M4 14V66"/><circle cx="20" cy="50" r="16"/></g></g>
+  <g transform="translate(463 3)"><path d="M4 34V66"/></g>
+</g>
+<g fill="#02C6F8">
+  <circle cx="238" cy="17" r="5.5"/>
+  <circle cx="467" cy="17" r="5.5"/>
+</g>
+</svg>

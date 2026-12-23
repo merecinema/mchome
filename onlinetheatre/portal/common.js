@@ -94,17 +94,18 @@ const av=c=>`<span class="av" style="--c1:${c.c[0]};--c2:${c.c[1]}" aria-hidden=
 const runtime=m=>m>=60?`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`:`${m}m`;
 const meta=f=>`${f.y} · ${runtime(f.rt)}`;
 const FOOT=`<footer class="pfoot"><nav aria-label="Legal"><a href="#" data-toast="시안 — 약관">Terms</a><a href="#" data-toast="시안 — 처리방침"><b>Privacy</b></a><a href="#" data-toast="시안 — 환불 규정">Refunds</a><a href="#" data-toast="시안 — FAQ">FAQ</a></nav><p>(Business information — same items as the SCENAVERSE footer)</p></footer>`;
-/* 포털 이름은 미정(공개 전 마케티 후보로 — STATUS #9). comemc.net = 맑은시네마 영화관이므로 시안 글자는 자리 표시 NAME */
-const NAME='PORTAL';
+/* 포털 로고: Shoobi Doobi A안(12-24 확정, 잠정 이름) 흰 글자 로고. 원본 docs/brand/shoobi-doobi-a/ → 시안용 사본 assets/
+   머리·띠의 로고는 모두 이 한 곳에서 나간다. 높이는 common.css .wm img */
+const LOGO='<img src="assets/ShoobiDoobi_A_wordmark_white.svg" width="475" height="70" alt="Shoobi Doobi">';
 /* 확정 머리(디자인 명세 4-1, v1): 로고 자리 · Following · My tickets · (창작자) Studio · Sign in / 계정. 검색은 1차 제외라 없음 */
 const headV1=(cls='',extra='',login=false)=>`<header class="phd v1 ${cls}">
-  <a class="wm" href="#" data-toast="시안 — 포털 첫 화면">${NAME}</a>
+  <a class="wm" href="#" data-toast="시안 — 포털 첫 화면">${LOGO}</a>
   <div class="phd-end">${extra}<nav class="pnav" aria-label="Main"><a href="#" data-toast="시안 — 내 계정 Following 탭(H2)">Following</a><a href="#" data-toast="시안 — 내 계정 My tickets 탭(H2)">My tickets</a>${login?'<a href="#" data-toast="시안 — 스튜디오(창작자 계정에만 보임)">Studio</a>':''}</nav>${login
     ?`<button class="icon-btn" type="button" aria-label="Account" data-toast="시안 — 계정 메뉴(My · Studio · Sign out)">${ic('i-user')}</button>`
     :`<a class="btn btn-ghost btn-sm" href="#" data-toast="시안 — 로그인(H3)">Sign in</a><button class="icon-btn m-signin" type="button" aria-label="Sign in" data-toast="시안 — 로그인(H3)">${ic('i-user')}</button>`}</div>
 </header>`;
 const head=(cls='',extra='')=>`<header class="phd ${cls}">
-  <a class="wm" href="#" data-toast="시안 — 포털 첫 화면">${NAME}</a>
+  <a class="wm" href="#" data-toast="시안 — 포털 첫 화면">${LOGO}</a>
   <form class="search" role="search">${ic('i-search')}<input type="search" aria-label="Search" placeholder="Search films and cinemas"></form>
   <div class="phd-end">${extra}<button class="icon-btn m-only" type="button" aria-label="Search" data-toast="시안 — 검색">${ic('i-search')}</button><a class="btn btn-ghost btn-sm" href="#" data-toast="시안 — 로그인">Sign in</a></div>
 </header>`;
@@ -116,7 +117,7 @@ const chipsOf=f=>{const c=[];if(f.off<=1)c.push('<span class="sc new">New</span>
 const card=f=>`<a class="fcard" href="#" data-film="${f.id}"><span class="still" style="${styleOf(f)}" data-fly><span class="fc-chips">${chipsOf(f)}</span></span><span class="fc-cin">${av(f.cin)}<span>${f.cin.name}</span></span><span class="fc-t">${f.t}</span><span class="fc-m">${meta(f)} ${rt(f.r)}</span></a>`;
 /* H7 관심사 고르기(처음 로그인 뒤 1장, 건너뛰기 가능) — 칩 목록은 자리 표시(목록 확정은 플래니·마케티) */
 const INTS={Genre:['Drama','Comedy','Documentary','Animation','Thriller','Horror','Sci-fi','Romance','Experimental','Music'],Mood:['Quiet','Dark','Funny','Tense','Hopeful','Strange'],Language:['English','Korean','Japanese','French','Spanish','No dialogue']};
-const intsHTML=()=>`<div class="ints"><div class="ints-top"><span class="wm">${NAME}</span></div>
+const intsHTML=()=>`<div class="ints"><div class="ints-top"><span class="wm">${LOGO}</span></div>
   <form class="ints-in" novalidate><h1>Your interests</h1>
   ${Object.entries(INTS).map(([g,L])=>`<fieldset class="chipset"><legend>${g}</legend><div>${L.map(x=>`<button type="button" class="chipt" aria-pressed="false">${x}</button>`).join('')}</div></fieldset>`).join('')}
   <div class="ibar"><button type="button" class="btn btn-quiet" data-toast="시안 — 건너뜀: 신작 순 + 새 영화 노출로 시작">Skip</button><button type="submit" class="btn btn-aqua" disabled>Continue</button></div>
@@ -127,7 +128,7 @@ const bindInts=el=>{const go=el.querySelector('[type=submit]');
 const tabs=(order,withFollow=true)=>`<div class="tabs" role="group" aria-label="Sort">${[['latest','Latest'],['rising','Rising'],...(withFollow?[['following','Following']]:[])].map(([k,n])=>`<button type="button" data-order="${k}" aria-pressed="${order===k}">${n}</button>`).join('')}</div>`;
 
 /* ===== 영화관(스킨) 안 영화 페이지 ===== */
-const pbar=f=>`<div class="pbar"><button class="icon-btn" type="button" data-close aria-label="Back">${ic('i-back')}</button><span class="wm">${NAME}</span><span class="sep" aria-hidden="true">/</span><span class="cin">${av(f.cin)}<span>${f.cin.name}</span></span><button class="btn btn-ghost btn-sm follow" type="button" data-follow aria-pressed="false">Follow</button></div>`;
+const pbar=f=>`<div class="pbar"><button class="icon-btn" type="button" data-close aria-label="Back">${ic('i-back')}</button><span class="wm">${LOGO}</span><span class="sep" aria-hidden="true">/</span><span class="cin">${av(f.cin)}<span>${f.cin.name}</span></span><button class="btn btn-ghost btn-sm follow" type="button" data-follow aria-pressed="false">Follow</button></div>`;
 const price=`<span class="price">(price)<small>(viewing period)</small></span>`;
 const filmPage=f=>{const st=styleOf(f),c=f.cin;
   if(c.skin==='b')return `<div class="sk-b"><div class="hero"><span class="still" style="${st}"></span></div><div class="in">
@@ -147,7 +148,7 @@ const filmPage=f=>{const st=styleOf(f),c=f.cin;
 
 /* ===== 창작자 첫 화면 ===== */
 const makeHTML=()=>`<div class="make">
-  <div class="make-top"><span class="wm">${NAME}</span><ol class="steps" aria-label="Steps"><li aria-current="step"><i></i>Cinema</li><li><i></i>Film</li><li><i></i>Release</li></ol><button class="icon-btn x" type="button" data-close aria-label="Close">${ic('i-close')}</button></div>
+  <div class="make-top"><span class="wm">${LOGO}</span><ol class="steps" aria-label="Steps"><li aria-current="step"><i></i>Cinema</li><li><i></i>Film</li><li><i></i>Release</li></ol><button class="icon-btn x" type="button" data-close aria-label="Close">${ic('i-close')}</button></div>
   <div class="make-lay">
     <form class="mform" novalidate>
       <h1>Your cinema</h1>

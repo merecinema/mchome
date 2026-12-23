@@ -56,8 +56,11 @@ svg.i{width:22px;height:22px;flex:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ===== 공통 부품 ===== */
-.wm{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;font:800 17px/1 var(--f);letter-spacing:.16em;color:#fff}
-.wm::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+/* 로고(Shoobi Doobi A안 흰 글자 로고, common.js LOGO) — 머리 띠 높이 데스크톱 26px · 모바일 22px.
+   아쿠아 점은 로고 안(i 위 점 두 개)에 있으므로 따로 붙이지 않는다 */
+.wm{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#fff;flex:none}
+.wm img{display:block;height:26px;width:auto}
+@media (max-width:899px){.wm img{height:22px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:600 15px/1 var(--f);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
 .btn:active{transform:scale(.98)}
 .btn-aqua{background:var(--aqua);color:var(--on-aqua)}
@@ -186,7 +189,7 @@ svg.i{width:22px;height:22px;flex:none}
 .fly{position:fixed;z-index:95;pointer-events:none;transition:left .62s var(--ease),top .62s var(--ease),width .62s var(--ease),height .62s var(--ease),border-radius .62s var(--ease),opacity .35s ease}
 /* 포털 띠: 영화관(스킨) 위에 늘 붙는 바깥 거리 표시 + 팔로우 */
 .pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:64px;padding:0 20px;background:rgba(11,20,37,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-family:var(--f)}
-.pbar .wm{font-size:14px}
+.pbar .wm img{height:20px}   /* 영화관 안에서는 포털이 조연 — 머리(26)보다 한 단 작게(예전 글자 14/17 비율). 모바일에서는 숨김 */
 .pbar .sep{color:var(--t3)}
 .pbar .cin{display:flex;align-items:center;gap:10px;min-width:0;font-weight:600;font-size:15px}
 .pbar .cin span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

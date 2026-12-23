@@ -14,8 +14,9 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding:48px 40px 80px}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.wm{display:inline-flex;align-items:center;gap:9px;font:800 17px/1 -apple-system,sans-serif;letter-spacing:.16em}
-.wm::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+/* 로고: common.css를 쓰지 않는 목록 페이지라 같은 값(26 / 모바일 22)을 따로 둔다 */
+.wm{display:inline-flex;align-items:center;flex:none}
+.wm img{display:block;height:26px;width:auto}
 header span{color:var(--t3);font-size:14px}
 header a{margin-left:auto;color:var(--t2);font-size:14px}
 h1{margin:40px 0 6px;font-size:30px;font-weight:800;letter-spacing:-.02em}
@@ -65,6 +66,7 @@ tbody td:nth-child(4){background:rgba(2,198,248,.08)}
 .small{margin-top:10px;color:var(--t3);font-size:13.5px}
 @media (max-width:899px){
   .wrap{padding:28px 16px 56px}
+  .wm img{height:22px}
   h1{font-size:24px;margin-top:28px}
   .cards{grid-template-columns:1fr;gap:18px}
   .tablewrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
@@ -75,7 +77,7 @@ tbody td:nth-child(4){background:rgba(2,198,248,.08)}
 </head>
 <body>
 <div class="wrap">
-  <header><span class="wm">COMEMC</span><span>영어 영화 포털 · 메인 화면 시안 · 2026-12-23 · Designy</span><a href="../index.html">영화관 스킨 시안(A·B·C) 보기</a></header>
+  <header><span class="wm"><img src="assets/ShoobiDoobi_A_wordmark_white.svg" width="475" height="70" alt="Shoobi Doobi"></span><span>영어 영화 포털 · 메인 화면 시안 · 2026-12-23 · Designy</span><a href="../index.html">영화관 스킨 시안(A·B·C) 보기</a></header>
   <h1>포털 메인 화면 시안 중 하나를 골라 주세요</h1>
   <p class="lead">포털은 영화관들이 모인 「바깥 거리」이고, 영화 카드를 누르면 그 영화관이 고른 스킨(로비·상영 시간표·암전) 안으로 들어갑니다. 세 안 모두 주인공은 Release your films 버튼 하나이고, 위쪽 회색 띠에서 「초기(6편·3곳) / 성장 후(60편·30곳)」를 바꿔 볼 수 있습니다. 화면마다 아래에 모바일(390) 모양이 함께 있습니다.</p>
 
