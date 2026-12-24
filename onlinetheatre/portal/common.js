@@ -7,6 +7,7 @@
    각 시안은 PORTAL.init({home(el,state,order,login){… return cleanup}, order0?}) 하나만 넘긴다.
    12-24 디자인 명세 반영: 확정 머리 headV1, 편수 상태 n0·n1·early·n30·grown, 로그인 상태, 영화 카드 card(),
    상태 칩 chipsOf(), H7 관심사 고르기 intsHTML(), 창작자 주소 자리 (portal)/@handle.
+   12-24 C안 (가) 보강: 가상 자료에 견본 스틸(still)·장르(gn), styleOf()가 --img-sm/--img-lg를 내보냄(A·B 카드도 그림이 들어감), 장르 칩 gn().
    ===================================================================== */
 (()=>{
 const SPRITE=`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -58,18 +59,23 @@ const W1=['Northlight','Harbor','Kite','Ember','Atlas','Quiet Field','Cobalt','S
 const W2=['Pictures','Films','Studio','Cinema','Lab','Works'];
 W1.forEach((w,i)=>{const h=(i*47+20)%360;CIN['g'+i]={id:'g'+i,name:w+' '+W2[i%6],skin:'abc'[i%3],c:[`hsl(${h} 62% 64%)`,`hsl(${(h+40)%360} 48% 22%)`]};});
 const CIDS=Object.keys(CIN);
+/* 장르 값(12-24 Q5, 메타 줄 장르 칩 1개) — H7 관심사 Genre 칩과 같은 목록(자리 표시, 확정은 플래니·마케티) */
+const GENRES=['Drama','Comedy','Documentary','Animation','Thriller','Horror','Sci-fi','Romance','Experimental','Music'];
+/* 견본 스틸(12-24, 작품명과 무관한 견본): assets/stills/<id>-lg.jpg(화면 가득) · -sm.jpg(목록·카드). 영화마다 스틸 1장 필수(Q3) */
 const EARLY=[
-  {id:'salt',t:'Salt Wind',c:'haneul',y:2026,rt:24,r:12,off:1,g:['#1a1410','#6e5640','#e3c9a0'],sx:'30%',fx:'62%'},
-  {id:'moon',t:'Paper Moon Protocol',c:'lumen',y:2026,rt:41,r:12,off:3,g:['#0a0f1f','#2b3a6b','#9fb3e8'],sx:'72%',fx:'22%'},
-  {id:'arch',t:'Archaeology of Love',c:'mere',y:2023,rt:163,r:15,off:5,g:['#2a1c20','#7d4f45','#d6ab84']},
-  {id:'being',t:'A Living Being',c:'mere',y:2018,rt:113,r:15,off:5,g:['#0c1a18','#38544c','#a3b4a3'],fx:'70%'},
-  {id:'han',t:'Han River',c:'mere',y:2016,rt:86,r:12,off:5,g:['#051c26','#0e4a60','#4aaec4'],fx:'46%'},
-  {id:'ferry',t:'Night Ferry',c:'haneul',y:2025,rt:17,r:12,off:7,g:['#08121a','#173445','#7fb0c2'],sx:'40%',fx:'72%'},
+  {id:'salt',t:'Salt Wind',c:'haneul',y:2026,rt:24,r:12,off:1,gn:'Comedy',still:'s11',g:['#1a1410','#6e5640','#e3c9a0'],sx:'30%',fx:'62%'},
+  {id:'moon',t:'Paper Moon Protocol',c:'lumen',y:2026,rt:41,r:12,off:3,gn:'Sci-fi',still:'s13',g:['#0a0f1f','#2b3a6b','#9fb3e8'],sx:'72%',fx:'22%'},
+  {id:'arch',t:'Archaeology of Love',c:'mere',y:2023,rt:163,r:15,off:5,gn:'Romance',still:'s09',g:['#2a1c20','#7d4f45','#d6ab84']},
+  {id:'being',t:'A Living Being',c:'mere',y:2018,rt:113,r:15,off:5,gn:'Drama',still:'s06',g:['#0c1a18','#38544c','#a3b4a3'],fx:'70%'},
+  {id:'han',t:'Han River',c:'mere',y:2016,rt:86,r:12,off:5,gn:'Drama',still:'s10',g:['#051c26','#0e4a60','#4aaec4'],fx:'46%'},
+  {id:'ferry',t:'Night Ferry',c:'haneul',y:2025,rt:17,r:12,off:7,gn:'Thriller',still:'sea',g:['#08121a','#173445','#7fb0c2'],sx:'40%',fx:'72%'},
 ];
+const REST=['s04','s05','s07','s08','s12','s14','s15','s16','s02','s03'];   /* 가상 영화(GEN)가 돌려 쓰는 나머지 스틸 */
 const TT=['The Last Ferry','Glass Orchard','Small Hours','Weather for Ghosts','Undertow','A Field in Winter','Signal Lost','Copper Sun','The Quiet Year','Second Moon','Driftwood','Ninety Days North','Ash and Honey','The Long Table','Blue Hour','Margins','Room Tone','Kites over Busan','The Cartographer','Neon Psalm','Afterimage','Salt Year','Thin Ice','Hollow Bells','Paper Tigers','Low Orbit','Seventeen Summers','Monsoon Letters','A Map of Rain','Lucid','The Night Shift','Orchard Road','Echo Chamber','Ten Thousand Doors','The Weight of Snow','Velvet Static','Harbor Lights','White Noise Lullaby','Last Train to Gangneung','Iron Garden','The Understudy','Moth','Fault Lines','Year of the Horse','Little Earthquakes','Open Water','Mirror Test','The Saltworks','Dear Machine','Ghost Light','Sundown','A Quiet Engine','Wildflower Protocol','The Projectionist'];
 const RTS=[14,22,96,108,31,87,124,9,73,118];
 const GEN=TT.map((t,k)=>{const h=hash(t),hu=h%360,s=26+h%22;
   return {id:'f'+k,t,c:CIDS[3+((k*7)%(CIDS.length-3))],y:2026-(k%9===4?1:0),rt:RTS[k%10],r:[12,15,12,15,12][k%5],off:Math.floor(k/3),
+    gn:GENRES[(h>>>4)%GENRES.length],still:REST[k%REST.length],
     g:[`hsl(${hu} ${s+8}% 8%)`,`hsl(${hu} ${s}% 27%)`,`hsl(${(hu+18)%360} ${s+10}% 64%)`],sx:(20+h%60)+'%',fx:(14+(h>>8)%70)+'%'};});
 const norm=f=>({...f,cin:CIN[f.c],date:new Date(2026,11,23-f.off).toLocaleDateString('en-US',{month:'short',day:'numeric'}),score:hash(f.id+'r')});
 const E=EARLY.map(norm),ALL=[...E,...GEN.map(norm)].sort((a,b)=>a.off-b.off);
@@ -86,13 +92,16 @@ const films=(state='early',order='latest')=>{
 const cinemas=state=>state==='grown'?CIDS.map(k=>CIN[k]):['mere','haneul','lumen'].map(k=>CIN[k]);
 
 /* ===== 표시 도우미 ===== */
-const styleOf=f=>`--g0:${f.g[0]};--g1:${f.g[1]};--g2:${f.g[2]};--sx:${f.sx||'64%'};--fx:${f.fx||'30%'}`;
+/* 스틸 변수: 그림이 있으면 --img-sm·--img-lg(어느 크기를 쓸지는 common.css .still), 색 3개는 그림이 없을 때의 대비용 */
+const STILL='assets/stills/';
+const styleOf=f=>`--g0:${f.g[0]};--g1:${f.g[1]};--g2:${f.g[2]};--sx:${f.sx||'64%'};--fx:${f.fx||'30%'}`+(f.still?`;--img-sm:url(${STILL}${f.still}-sm.jpg);--img-lg:url(${STILL}${f.still}-lg.jpg)`:'');
 /* 등급 자리: 나라별 진열 — 실제 값은 보는 나라의 등급 체계에서 옴. 시안 글자는 자리 표시 */
 const RT_PH={12:'13+',15:'16+',19:'18+'};
 const rt=r=>`<i class="rt" title="Rating (varies by country)">${RT_PH[r]||'(rating)'}</i>`;
 const av=c=>`<span class="av" style="--c1:${c.c[0]};--c2:${c.c[1]}" aria-hidden="true">${c.name[0]}</span>`;
 const runtime=m=>m>=60?`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`:`${m}m`;
 const meta=f=>`${f.y} · ${runtime(f.rt)}`;
+const gn=f=>f.gn?`<span class="gn">${f.gn}</span>`:'';   /* 장르 칩 1개(데이터 값) */
 const FOOT=`<footer class="pfoot"><nav aria-label="Legal"><a href="#" data-toast="시안 — 약관">Terms</a><a href="#" data-toast="시안 — 처리방침"><b>Privacy</b></a><a href="#" data-toast="시안 — 환불 규정">Refunds</a><a href="#" data-toast="시안 — FAQ">FAQ</a></nav><p>(Business information — same items as the SCENAVERSE footer)</p></footer>`;
 /* 포털 로고: Shoobi Doobi A안(12-24 확정, 잠정 이름) 흰 글자 로고. 원본 docs/brand/shoobi-doobi-a/ → 시안용 사본 assets/
    머리·띠의 로고는 모두 이 한 곳에서 나간다. 높이는 common.css .wm img */
@@ -114,9 +123,9 @@ document.addEventListener('submit',e=>{if(e.target.matches('.search')){e.prevent
 const GV_AT=new Date(2026,11,30,21,0).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 const chipsOf=f=>{const c=[];if(f.off<=1)c.push('<span class="sc new">New</span>');if(f.id==='moon')c.push(`<span class="sc gv">GV ${GV_AT}</span>`);if(f.id==='ferry')c.push('<span class="sc live">Live</span>');if(f.id==='salt'||f.id==='han'||f.id==='f3')c.push('<span class="sc">Free</span>');return c.join('');};
 /* 영화 카드 부품(partial film-card 자리) — 팔로우 줄·내 계정·스튜디오가 같이 씀 */
-const card=f=>`<a class="fcard" href="#" data-film="${f.id}"><span class="still" style="${styleOf(f)}" data-fly><span class="fc-chips">${chipsOf(f)}</span></span><span class="fc-cin">${av(f.cin)}<span>${f.cin.name}</span></span><span class="fc-t">${f.t}</span><span class="fc-m">${meta(f)} ${rt(f.r)}</span></a>`;
+const card=f=>`<a class="fcard" href="#" data-film="${f.id}"><span class="still" style="${styleOf(f)}" data-fly><span class="fc-chips">${chipsOf(f)}</span></span><span class="fc-cin">${av(f.cin)}<span>${f.cin.name}</span></span><span class="fc-t">${f.t}</span><span class="fc-m">${meta(f)} ${gn(f)}${rt(f.r)}</span></a>`;
 /* H7 관심사 고르기(처음 로그인 뒤 1장, 건너뛰기 가능) — 칩 목록은 자리 표시(목록 확정은 플래니·마케티) */
-const INTS={Genre:['Drama','Comedy','Documentary','Animation','Thriller','Horror','Sci-fi','Romance','Experimental','Music'],Mood:['Quiet','Dark','Funny','Tense','Hopeful','Strange'],Language:['English','Korean','Japanese','French','Spanish','No dialogue']};
+const INTS={Genre:GENRES,Mood:['Quiet','Dark','Funny','Tense','Hopeful','Strange'],Language:['English','Korean','Japanese','French','Spanish','No dialogue']};
 const intsHTML=()=>`<div class="ints"><div class="ints-top"><span class="wm">${LOGO}</span></div>
   <form class="ints-in" novalidate><h1>Your interests</h1>
   ${Object.entries(INTS).map(([g,L])=>`<fieldset class="chipset"><legend>${g}</legend><div>${L.map(x=>`<button type="button" class="chipt" aria-pressed="false">${x}</button>`).join('')}</div></fieldset>`).join('')}
@@ -234,5 +243,5 @@ const init=opts=>{
   if(is){is.innerHTML=intsHTML();bindInts(is);}
 };
 
-window.PORTAL={P,rm,toast,ic,films,cinemas,byId:id=>BY[id],styleOf,rt,av,runtime,meta,head,headV1,tabs,card,chipsOf,FOOT,init};
+window.PORTAL={P,rm,toast,ic,films,cinemas,byId:id=>BY[id],styleOf,rt,av,gn,runtime,meta,head,headV1,tabs,card,chipsOf,FOOT,init};
 })();
