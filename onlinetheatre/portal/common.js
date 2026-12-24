@@ -1,12 +1,12 @@
 /* =====================================================================
-   COMEMC 영어 포털 시안 — 세 시안이 함께 쓰는 스크립트(단일 소스)
+   Shoobi Doobi 포털 시안 — 세 시안이 함께 쓰는 스크립트(단일 소스)
    · 시안 전용 장치: 390 미리 보기 iframe(?only=), 움직임 줄이기 미리 보기, 알림
    · 가상 자료: 초기(영화 6편·영화관 3곳) / 성장 후(영화 60편·영화관 30곳)
    · 영화 카드 → 영화관(스킨) 안 영화 페이지로 들어가는 연결 1단계
    · Release your films → 창작자 첫 화면(영화관 만들기 1단계)
    각 시안은 PORTAL.init({home(el,state,order,login){… return cleanup}, order0?}) 하나만 넘긴다.
    12-24 디자인 명세 반영: 확정 머리 headV1, 편수 상태 n0·n1·early·n30·grown, 로그인 상태, 영화 카드 card(),
-   상태 칩 chipsOf(), H7 관심사 고르기 intsHTML(), 창작자 주소 자리 (portal)/@handle.
+   상태 칩 chipsOf(), H7 관심사 고르기 intsHTML(), 창작자 주소 자리 shoobidoobi.com/@handle.
    12-24 C안 (가) 보강: 가상 자료에 견본 스틸(still)·장르(gn), styleOf()가 --img-sm/--img-lg를 내보냄(A·B 카드도 그림이 들어감), 장르 칩 gn().
    ===================================================================== */
 (()=>{
@@ -162,7 +162,7 @@ const makeHTML=()=>`<div class="make">
     <form class="mform" novalidate>
       <h1>Your cinema</h1>
       <label class="fld"><span>Cinema name</span><input name="nm" maxlength="40" autocomplete="organization" placeholder="Northlight Pictures"></label>
-      <label class="fld"><span>Address</span><span class="addr"><b>(portal)/@</b><input name="slug" maxlength="30" placeholder="northlight" autocapitalize="off" spellcheck="false"></span></label>
+      <label class="fld"><span>Address</span><span class="addr"><b>shoobidoobi.com/@</b><input name="slug" maxlength="30" placeholder="northlight" autocapitalize="off" spellcheck="false"></span></label>
       <fieldset class="skins"><legend>Skin</legend><div class="opts">
         ${[['a','Lobby'],['b','Showtimes'],['c','House Lights']].map(([k,n],i)=>`<label><input type="radio" name="skin" value="${k}"${i?'':' checked'}><span class="sth ${k}" aria-hidden="true"></span><span class="nm">${n}</span></label>`).join('')}
       </div></fieldset>
@@ -178,7 +178,7 @@ const makeHTML=()=>`<div class="make">
 const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').slice(0,30);
 const bindMake=el=>{const nm=el.querySelector('[name=nm]'),sl=el.querySelector('[name=slug]'),pv=el.querySelector('.mprev');let touched=false;
   const up=()=>{const v=nm.value.trim();el.querySelectorAll('[data-pv]').forEach(n=>{n.textContent=v||'Your cinema';n.style.opacity=v?1:.42;});
-    if(!touched)sl.value=slugify(v);el.querySelector('[data-url]').textContent='(portal)/@'+(sl.value||'…');};
+    if(!touched)sl.value=slugify(v);el.querySelector('[data-url]').textContent='shoobidoobi.com/@'+(sl.value||'…');};
   nm.addEventListener('input',up);sl.addEventListener('input',()=>{touched=true;up();});
   el.querySelectorAll('[name=skin]').forEach(r=>r.addEventListener('change',()=>{pv.dataset.skin=r.value;}));
   el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();toast('시안 — 다음 단계: 2 Film(영화 올리기)');});
