@@ -66,7 +66,7 @@ LIVE_BASE = "https://merecinema.net"
 PUBLIC_TOP = {"index.html", "films.html", "financing.html", "mcglobal.html",
               "navera8d336375db73d1fa65da898d41e508f.html",   # 네이버 사이트 소유 확인
               "css", "js", "images", "videos",
-              "onlinetheatre",                                 # 온라인 상영관 시안 사본(12-23) — 원본 COMEMC/docs/mockup, COMEMC/tools/publish_mockups.py로만 갱신
+              "onlinetheatre",                                 # 온라인 상영관 시안 사본(12-23) — 원본 SHOOBIDOOBI/docs/mockup, SHOOBIDOOBI/tools/publish_mockups.py로만 갱신(12-24 COMEMC에서 이름 바꿈)
               "_routes.json"}                                  # Pages 설정 파일(공개 안 됨)
 IGNORE_TOP = {".git", ".DS_Store", "__pycache__"}
 ALLOWED_VIDEOS = {"Nature_Water_2K.mp4"}   # 사용자 결정(11-30): 이후 영상 파일 추가 금지 — 영상은 YouTube
